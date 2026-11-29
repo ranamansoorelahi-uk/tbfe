@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-skin="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zone Trader">
+<meta name="theme-color" content="#0E1320">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Zone Trader</title>
+<style>
+/* Zone Trader phone page: one column, the look of the Compact pages. No key, no code and no address is written in this file. */
+:root{
+  --bg:#0E1320; --card:#151C2C; --card2:#192235; --line:#222C42; --txt:#E9EEF7; --sec:#A3AEC2; --mut:#6B7891;
+  --acc:#4F8CFF; --green:#34D399; --red:#F87171; --amber:#FBBF24; --gold:#F2C14E; --track:#283349; --buy:#4F8CFF; --sell:#FF7A59;
+  --onacc:#FFFFFF; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+:root[data-skin="carbon"]{
+  --bg:#0B0B0C; --card:#151514; --card2:#1B1A18; --line:#27251F; --txt:#F6F2E8; --sec:#B5AE9E; --mut:#7C7669;
+  --acc:#E9B949; --green:#4ADE80; --red:#F87171; --amber:#FBBF24; --gold:#E9B949; --track:#2B2924; --buy:#60A5FA; --sell:#FB923C; --onacc:#15130F;
+}
+:root[data-skin="light"]{
+  --bg:#F3F5F9; --card:#FFFFFF; --card2:#F8FAFD; --line:#DFE4ED; --txt:#162033; --sec:#4D596F; --mut:#8590A4;
+  --acc:#2563EB; --green:#059669; --red:#DC2626; --amber:#D97706; --gold:#B7791F; --track:#E3E8F0; --buy:#2563EB; --sell:#EA580C;
+  --onacc:#FFFFFF; --shadow:0 8px 24px rgba(22,32,51,.10); color-scheme: light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font);font-size:15px;line-height:1.4}
+body{padding:0 max(12px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));min-height:100vh}
+button{font:inherit;color:inherit}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;display:inline-block}
+.ltr{direction:ltr;unicode-bidi:isolate;text-align:left}
+.lr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums} html[dir=rtl] .lr{text-align:right} html[dir=ltr] .lr{text-align:left}
+.up{color:var(--green)} .dn{color:var(--red)} .mut{color:var(--mut)} .sec{color:var(--sec)} .cb{color:var(--buy)} .cs{color:var(--sell)} .am{color:var(--amber)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top, 0px)) 0 8px;display:flex;align-items:center;gap:8px}
+#ttl{font-weight:700;font-size:18px;letter-spacing:.2px;flex:1;min-width:0;white-space:nowrap}
+#live{font-size:12.5px;color:var(--sec);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mut);display:inline-block;flex:none}
+.dot.ok{background:var(--green);box-shadow:0 0 0 3px rgba(52,211,153,.18)} .dot.bad{background:var(--red)} .dot.wait{background:var(--amber)}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:10px;height:34px;min-width:38px;padding:0 9px;font-size:13px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 13px 12px;margin:0 0 11px;box-shadow:var(--shadow)}
+.lbl{font-size:12.5px;color:var(--sec);font-weight:600;margin:0 0 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.big{font-size:20px;font-weight:700}
+.small{font-size:12.5px;color:var(--sec)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:5px 0}
+.sens{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 2px}
+.chip{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:3px 9px;font-size:12px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.btns{display:flex;gap:8px;margin-top:11px}
+.btn{flex:1;border:1px solid var(--line);background:var(--card2);border-radius:11px;padding:10px 6px;font-weight:700;font-size:13.5px;min-height:44px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)} .btn.warn{border-color:var(--red);color:var(--red)} .btn:disabled{opacity:.45}
+.bar{direction:ltr;display:flex;height:26px;border-radius:8px;overflow:hidden;background:var(--track);font-size:12.5px;font-weight:700;color:#fff}
+.bar>div{display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap;overflow:hidden}
+.bar .b{background:var(--buy)} .bar .s{background:var(--sell)}
+.bar.thin{height:8px;border-radius:4px;margin-top:3px}
+.tbl{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:0;font-size:13px;margin-top:10px}
+.tbl>div{padding:6px 2px;border-top:1px solid var(--line);text-align:center;min-width:0}
+.tbl>.h{border-top:0;color:var(--mut);font-size:11.5px;font-weight:600;padding-top:0}
+.tbl>.n{text-align:start;font-weight:600;overflow:hidden}
+.tbl>.t{font-weight:700;background:var(--card2)}
+.note{font-size:12.5px;color:var(--sec);margin-top:9px;line-height:1.5}
+.pill{display:inline-block;border-radius:7px;padding:2px 8px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.pill.b{background:var(--buy)} .pill.s{background:var(--sell)} .pill.g{background:var(--track);color:var(--txt)}
+.item{border-top:1px solid var(--line);padding:9px 0}
+.item:first-of-type{border-top:0;padding-top:2px}
+.i1{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.i2{font-size:12.5px;color:var(--sec);margin-top:4px;line-height:1.5}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 10px;min-width:0}
+.kpi .k{font-size:11.5px;color:var(--mut)} .kpi .v{font-size:17px;font-weight:700;margin-top:1px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;direction:ltr}
+.cal .wd{font-size:10.5px;color:var(--mut);text-align:center}
+.cal .d{background:var(--card2);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:3px 2px;text-align:center;font-size:10.5px;color:var(--mut);overflow:hidden}
+.cal .d b{display:block;font-size:11px;margin-top:2px;font-weight:700}
+.cal .d.p{border-color:rgba(52,211,153,.5)} .cal .d.p b{color:var(--green)} .cal .d.m{border-color:rgba(248,113,113,.5)} .cal .d.m b{color:var(--red)} .cal .d.x{background:transparent;border-color:transparent}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-top:12px;direction:ltr}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:var(--txt);border-radius:12px;padding:10px 12px;margin:0 0 11px;font-size:13.5px}
+#dlg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+#dlg .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;width:100%;max-width:460px;margin-bottom:env(safe-area-inset-bottom, 0px);max-height:88vh;overflow:auto}
+#dlg h3{margin:0 0 8px;font-size:16.5px}
+#dlg p{margin:0 0 10px;color:var(--sec);font-size:14px}
+#dlg label{display:block;font-size:12.5px;color:var(--sec);margin:10px 0 4px}
+#dlg input[type=text],#dlg input[type=password],#dlg input[type=url],#dlg select{width:100%;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:10px;padding:11px 10px;font-size:16px;direction:ltr;text-align:left}
+#dlg .chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;color:var(--sec)}
+#toast{position:fixed;left:12px;right:12px;top:calc(58px + env(safe-area-inset-top, 0px));z-index:30;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px;box-shadow:var(--shadow);text-align:center}
+select.acc{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:9px;padding:5px 8px;font-size:13px;direction:ltr}
+</style>
+</head>
+<body>
+<header>
+  <div id="ttl">Zone Trader</div>
+  <div id="live"><span class="dot" id="dot"></span><span id="livetx"></span></div>
+  <button class="ib" id="bset" type="button" aria-label="settings">&#9881;</button>
+</header>
+<main id="view"></main>
+<div id="dlg" hidden><div class="box" id="dlgbox"></div></div>
+<div id="toast" hidden></div>
+<script>
+"use strict";
+//--- small helpers ------------------------------------------------------------------------------------------------------------
+const $ = (id) => document.getElementById(id);
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cleanKey = (s) => String(s || "").trim().replace(/[^A-Za-z0-9_-]/g, "");
+const codeNorm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 64);
+const num = (v) => { const x = +v; return isFinite(x) ? x : 0; };
+function fmt(v, d) { const x = num(v); return x.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+const sgn = (v, d) => { const p = Math.pow(10, d), r = Math.round(num(v) * p) / p; return (r > 0 ? "+" : "") + fmt(r === 0 ? 0 : r, d); };
+const N = (s, cls) => '<span class="num' + (cls ? " " + cls : "") + '">' + s + "</span>";
+const money = (v) => N(sgn(v, 2), num(v) > 0.004 ? "up" : num(v) < -0.004 ? "dn" : "");
+const p2 = (x) => String(x).padStart(2, "0");
+const hm = (sec) => { const d = new Date(num(sec) * 1000); return p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()); };
+const dm = (sec) => { const d = new Date(num(sec) * 1000); return p2(d.getUTCDate()) + "/" + p2(d.getUTCMonth() + 1) + " " + hm(sec); };
+const ABC = "abcdefghijkmnpqrstuvwxyz23456789";
+function rid(n) {
+  const b = new Uint8Array(n);
+  try { crypto.getRandomValues(b); } catch (e) { for (let i = 0; i < n; i++) b[i] = Math.floor(Math.random() * 256); }
+  return Array.from(b, (x) => ABC[x % 32]).join("");
+}
+//--- SHA-256 / HMAC (the same as in the EA): a button is signed with the control code, the code itself is never sent -------------------
+const SHA_K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,
+  0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,
+  0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,
+  0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+function sha256(bytes) {
+  const l = bytes.length, bl = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(bl);
+  m.set(bytes); m[l] = 0x80;
+  const dv = new DataView(m.buffer);
+  dv.setUint32(bl - 4, (l * 8) >>> 0); dv.setUint32(bl - 8, Math.floor(l / 0x20000000));
+  const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]), W = new Uint32Array(64);
+  const ror = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < bl; o += 64) {
+    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++) W[i] = W[i - 16] + (ror(W[i - 15], 7) ^ ror(W[i - 15], 18) ^ (W[i - 15] >>> 3)) + W[i - 7] + (ror(W[i - 2], 17) ^ ror(W[i - 2], 19) ^ (W[i - 2] >>> 10));
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (ror(e, 6) ^ ror(e, 11) ^ ror(e, 25)) + ((e & f) ^ (~e & g)) + SHA_K[i] + W[i]) | 0;
+      const t2 = ((ror(a, 2) ^ ror(a, 13) ^ ror(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+  }
+  const out = new Uint8Array(32), ov = new DataView(out.buffer);
+  for (let i = 0; i < 8; i++) ov.setUint32(i * 4, H[i]);
+  return out;
+}
+function utf8(s) { return new TextEncoder().encode(s); }
+function hmacHex(key, msg) {
+  let k = utf8(key); if (k.length > 64) k = sha256(k);
+  const kb = new Uint8Array(64); kb.set(k);
+  const m = utf8(msg), ip = new Uint8Array(64 + m.length), op = new Uint8Array(96);
+  for (let i = 0; i < 64; i++) { ip[i] = kb[i] ^ 0x36; op[i] = kb[i] ^ 0x5c; }
+  ip.set(m, 64); op.set(sha256(ip), 64);
+  return Array.from(sha256(op), (x) => x.toString(16).padStart(2, "0")).join("");
+}
+//--- the texts ----------------------------------------------------------------------------------------------------------
+const TX = {
+  en: {
+    on: "online", ago: "{s} s ago", off: "PC offline", never: "no data yet", conn: "connecting",
+    st_run: "RUNNING", st_pause: "PAUSED - no new trades", st_wait: "Waiting for the three sensors", st_off: "EA offline (PC off, MT5 closed or no internet)",
+    since: "last data {t} ago", sens: "Sensors", s_trade: "trading", s_look: "view only", s_look2: "view only", s_on: "running", s_offx: "not running",
+    last: "Last message", b_pause: "PAUSE", b_resume: "RESUME", b_close: "CLOSE ALL",
+    ag_t: "BUY / SELL % of the virtual systems", ag_hour: "hour {t}", pack: "Pack", inb: "in BUY", ins: "in SELL", pb: "BUY %", ps: "SELL %",
+    tr3: "Trading 3 packs", intr: "Trading 3 packs: {a} of 3,000 systems are in a trade", all5: "All {n} packs", sys: "{n} systems",
+    rule: "For a trade: agreement {in}% or more and at least {need} systems in a trade (of the 3,000).",
+    ok_b: "Now: BUY entries are allowed", ok_s: "Now: SELL entries are allowed",
+    no_a: "Now: no entry - agreement is {x}%, needs {in}%", no_n: "Now: no entry - only {n} systems in a trade, needs {need}", no_h: "Waiting for the sensors' first hour",
+    look: "A-J and K-T are view only. Trades are decided by the 3,000 tested systems (U-AD, AE-AN, AO-AX).",
+    aj: "A-J holds 979 systems (its 21 Snake / Eagle systems are another kind).",
+    z_t: "Zones alive", z_b: "BUY zone", z_s: "SELL zone", z_n: "{n} systems opened together", z_none: "No zone alive now. A zone is born when 30 or more systems open the same way at the start of one hour.",
+    z0: "Waiting: the price must first close <span class=\"num\">0.5 ATR</span> away", z1: "Ready: entry when the price comes back, touches and confirms", z2: "Touched - waiting for the confirming 1-minute close", z3: "Pullback entries finished",
+    z_brk: "breakout still possible", z_ent: "entries so far {n}", z_born: "born {t} ({h} h ago)", z_dist: "distance from the price {d}", z_big: "big", z_mid: "middle", z_small: "small",
+    o_t: "Open trades", o_none: "No open trade.", o_in: "entry", o_held: "{h} h", o_fl: "open now",
+    r_t: "Result", r_day: "today", r_wk: "this week", r_mon: "this month", r_all: "total", r_tr: "{n} trades", r_won: "{p}% won", r_cal: "Days",
+    wd: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+    c_t: "Closed trades (last 40)", c_none: "No closed trade yet.", why4: "SL", why5: "TP", why3: "EA", why0: "by hand", why6: "stop out",
+    f_acc: "account", f_bal: "balance", f_eq: "equity", f_lot: "lot", f_cnt: "since the EA start: signals {a}, opened {b}, filtered {c}, slot busy {d}, paused {e}",
+    q_pause: "Stop NEW trades? Open trades keep their SL, their TP and the agreement exit.", q_resume: "Allow new trades again?", q_close: "Close all {n} open trades of the Zone Trader now, at the market price?", q_close0: "There is no open trade to close.",
+    yes: "Yes", no: "Cancel", ok: "OK", save: "Save",
+    code_t: "Control code", code_p: "The code from the EA's Mobile inputs on the PC. It stays on this phone - only a signature is sent.", code_r: "remember on this phone",
+    sent: "Sent - waiting for the PC ...", noans: "No answer from the PC in 60 s. Is MT5 running?", nosend: "Could not send - no connection.", offl: "The PC is offline - the buttons work when it is back.",
+    btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
+    a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
+    a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone Trader EA has written here yet. Start ZoneTrader_EA_v101 in MT5 (Mobile inputs filled in).",
+    e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
+  }
+};
+const lang = "en";
+function T(k, o) {
+  let s = TX[lang][k]; if (s == null) s = TX.en[k]; if (s == null) return k;
+  if (o) for (const a in o) s = s.split("{" + a + "}").join(o[a]);
+  return s;
+}
+//--- settings: the database address and the key come from the link (?db=...&key=...), from this page's own store or from the Compact pages -------------
+let cfg = (() => {
+  let c = LS.get("zt1.cfg", null);
+  if (!c || !c.db || !c.key) { const o = LS.get("s10.cfg", null); c = o && o.db && o.key ? { db: String(o.db), key: String(o.key), skin: o.skin || "midnight" } : { db: "", key: "", skin: "midnight" }; }
+  try { const q = new URLSearchParams(location.search); if (q.get("db") && q.get("key")) { c.db = q.get("db"); c.key = q.get("key"); LS.set("zt1.cfg", c); } } catch (e) {}
+  return c;
+})();
+document.documentElement.setAttribute("data-skin", ["midnight", "carbon", "light"].indexOf(cfg.skin) >= 0 ? cfg.skin : "midnight");
+let ccode = codeNorm(LS.get("zt1.cc", "") || LS.get("s10.cc", ""));
+const ready = () => !!(cfg.db && cleanKey(cfg.key));
+const base = () => String(cfg.db).trim().replace(/\/+$/, "") + "/tbfe/" + encodeURIComponent(cleanKey(cfg.key)) + "/zt1";
+function keepLink() {                                        // the address keeps the settings: "Add to Home Screen" then opens connected
+  try {
+    const q = new URLSearchParams(location.search);
+    if (ready() && (q.get("db") !== cfg.db || q.get("key") !== cfg.key)) history.replaceState(null, "", location.pathname + "?db=" + encodeURIComponent(cfg.db) + "&key=" + encodeURIComponent(cfg.key));
+  } catch (e) {}
+}
+//--- the database -------------------------------------------------------------------------------------------------------------
+async function req(method, path, body) {
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
+  try {
+    const r = await fetch(base() + path, { method: method, body: body == null ? undefined : JSON.stringify(body), cache: "no-store", signal: ctl.signal });
+    let data = null; if (r.ok && r.status !== 204) { try { data = await r.json(); } catch (e) { data = null; } }
+    return { ok: r.ok, status: r.status, data: data };
+  } catch (e) { return { ok: false, status: 0, data: null }; }
+  finally { clearTimeout(tm); }
+}
+let accs = [], cur = String(LS.get("zt1.acc", "") || ""), live = null, hist = null, histKey = "", conn = { err: "", got: 0, tried: false }, calM = "", busy = false, last = {};
+const st = () => (live && live.st) || null;
+const online = () => { const s = st(); return !!s && Date.now() - num(s.t) < 150000; };
+async function loadAccs() {
+  if (!ready()) return;
+  const r = await req("GET", "/acc.json?shallow=true");
+  if (!r.ok) { conn.err = r.status === 401 || r.status === 403 ? "e_ref" : "e_net"; conn.tried = true; return; }
+  accs = r.data && typeof r.data === "object" ? Object.keys(r.data).sort() : [];
+  conn.tried = true; conn.err = accs.length ? "" : "e_none";
+  if (accs.length && accs.indexOf(cur) < 0) {
+    cur = accs[0];
+    if (accs.length > 1) {                                   // several accounts: the one that wrote last
+      let best = -1;
+      for (const a of accs) { const x = await req("GET", "/acc/" + encodeURIComponent(a) + "/live/st/t.json"); if (x.ok && num(x.data) > best) { best = num(x.data); cur = a; } }
+    }
+  }
+}
+async function loadLive() {
+  if (!ready() || !cur) return;
+  const r = await req("GET", "/acc/" + encodeURIComponent(cur) + "/live.json");
+  if (!r.ok) { conn.err = r.status === 401 || r.status === 403 ? "e_ref" : "e_net"; return; }
+  conn.err = ""; conn.got = Date.now();
+  if (r.data && r.data.st) live = r.data;
+  const s = st(), k = s ? [s.n, (live.open || []).length, s.day, s.all].join("|") : "";
+  if (s && k !== histKey) { histKey = k; loadHist(); }
+}
+async function loadHist() {
+  if (!ready() || !cur) return;
+  const r = await req("GET", "/acc/" + encodeURIComponent(cur) + "/hist.json");
+  if (r.ok) { hist = r.data || {}; render(); }
+}
+const mark = () => { if (ready()) req("PUT", "/in/w.json?print=silent", Date.now()); };       // "I am looking": the EA then sends every few seconds
+//--- drawing ------------------------------------------------------------------------------------------------------------------
+const PK = ["U-AD", "AE-AN", "AO-AX", "A-J", "K-T"], SN = ["P60", "P40", "P30", "X60", "P60b"];
+function put(id, html) { if (last[id] !== html) { last[id] = html; const e = $(id); if (e) e.innerHTML = html; } }
+function bar(b, s, thin) {
+  const t = b + s; if (!(t > 0)) return '<div class="bar' + (thin ? " thin" : "") + '"></div>';
+  const pb = Math.round(100 * b / t);
+  return '<div class="bar' + (thin ? " thin" : "") + '"><div class="b" style="width:' + pb + '%">' + (thin || pb < 12 ? "" : "BUY " + pb + "%") + '</div><div class="s" style="width:' + (100 - pb) + '%">' + (thin || pb > 88 ? "" : "SELL " + (100 - pb) + "%") + "</div></div>";
+}
+function vStatus() {
+  const s = st(); if (!s) return "";
+  const on = online(), pk = live.pk || [], age = Math.max(0, Math.round((Date.now() - num(s.t)) / 1000));
+  let head, cls;
+  if (!on) { head = T("st_off"); cls = "dn"; } else if (num(s.on) !== 1) { head = T("st_pause"); cls = "am"; } else if (num(s.rdy) !== 1) { head = T("st_wait"); cls = "am"; } else { head = T("st_run"); cls = "up"; }
+  let chips = "";
+  for (let i = 0; i < 5; i++) {
+    const p = pk[i] || [0, 0, 0, 0, 0], ok = on && num(p[0]) === 1;
+    chips += '<span class="chip"><span class="dot ' + (ok ? "ok" : (i < 3 ? "bad" : "")) + '"></span>' + N(PK[i]) + (i >= 3 ? ' <span class="mut">' + T("s_look") + "</span>" : "") + "</span>";
+  }
+  const no = (live.open || []).length, can = on && num(s.btn) === 1 && num(s.lock) !== 1;
+  let h = '<div class="card"><div class="lbl"><span>' + N(esc(s.sym || "")) + " &middot; " + T("f_lot") + " " + N(fmt(s.lot, 2)) + "</span>" +
+    (accs.length > 1 ? '<select class="acc" id="selacc">' + accs.map((a) => '<option value="' + esc(a) + '"' + (a === cur ? " selected" : "") + ">" + esc(a) + "</option>").join("") + "</select>" : "<span>" + T("f_acc") + " " + N(esc(s.acc || cur)) + "</span>") + "</div>" +
+    '<div class="big ' + cls + '">' + head + "</div>" + (on ? "" : '<div class="small">' + T("since", { t: N(age < 3600 ? Math.round(age / 60) + " min" : Math.round(age / 3600) + " h") }) + "</div>") +
+    '<div class="sens">' + chips + "</div>";
+  if (s.msg) h += '<div class="note">' + T("last") + ':<div class="ltr">' + esc(s.msg) + "</div></div>";
+  h += '<div class="btns">' + (num(s.on) === 1 ? '<button class="btn" data-op="pause"' + (can ? "" : " disabled") + ">" + T("b_pause") + "</button>" : '<button class="btn pri" data-op="resume"' + (can ? "" : " disabled") + ">" + T("b_resume") + "</button>") +
+    '<button class="btn warn" data-op="closeall"' + (can && no > 0 ? "" : " disabled") + ">" + T("b_close") + (no > 0 ? " (" + no + ")" : "") + "</button></div>";
+  if (on && num(s.btn) !== 1) h += '<div class="note">' + T("btnoff") + "</div>"; else if (on && num(s.lock) === 1) h += '<div class="note">' + T("locked") + "</div>";
+  return h + "</div>";
+}
+function vAgree() {
+  const s = st(); if (!s) return "";
+  const pk = live.pk || [], on = online(), cb = num(s.cb), cs = num(s.cs), tot = cb + cs, need = num(s.need), pin = num(s.in);
+  let h = '<div class="card"><div class="lbl"><span>' + T("ag_t") + "</span><span>" + (num(s.hT) > 0 ? T("ag_hour", { t: N(hm(s.hT)) }) : "") + "</span></div>";
+  h += '<div class="small" style="margin-bottom:5px">' + T("intr", { a: N(fmt(tot, 0)) }) + "</div>" + bar(cb, cs, false);
+  let msg, cls = "am";
+  if (!(num(s.hT) > 0)) msg = T("no_h");
+  else if (tot < need) msg = T("no_n", { n: fmt(tot, 0), need: fmt(need, 0) });
+  else if (cb / tot * 100 >= pin) { msg = T("ok_b"); cls = "cb"; }
+  else if (cs / tot * 100 >= pin) { msg = T("ok_s"); cls = "cs"; }
+  else msg = T("no_a", { x: fmt(Math.max(cb, cs) / Math.max(tot, 1) * 100, 0), in: fmt(pin, 0) });
+  h += '<div class="row"><b class="' + cls + '">' + msg + "</b></div>";
+  h += '<div class="tbl"><div class="h n">' + T("pack") + '</div><div class="h">' + T("inb") + '</div><div class="h">' + T("ins") + '</div><div class="h">' + T("pb") + '</div><div class="h">' + T("ps") + "</div>";
+  const row = (name, b, s2, sub, cls2, dead) => {
+    const t = b + s2, c = cls2 ? " " + cls2 : "";
+    if (dead) return '<div class="n' + c + '">' + name + '</div><div class="mut' + c + '" style="grid-column:span 4">' + T("s_offx") + "</div>";
+    return '<div class="n' + c + '">' + name + (sub ? '<div class="small mut" style="font-weight:400">' + sub + "</div>" : "") + '</div><div class="' + c + '">' + N(fmt(b, 0), "cb") + '</div><div class="' + c + '">' + N(fmt(s2, 0), "cs") + '</div><div class="' + c + '">' +
+      N(t > 0 ? Math.round(100 * b / t) + "%" : "-", "cb") + '</div><div class="' + c + '">' + N(t > 0 ? (100 - Math.round(100 * b / t)) + "%" : "-", "cs") + "</div>";
+  };
+  let b3 = 0, s3 = 0, n3 = 0, b5 = 0, s5 = 0, n5 = 0, k5 = 0;
+  for (let i = 0; i < 5; i++) {
+    const p = pk[i] || [0, 0, 0, 0, 0], ok = on && num(p[0]) === 1 && num(p[3]) > 0, b = num(p[1]), s2 = num(p[2]), nn = num(p[4]) || (i === 3 ? 979 : 1000);
+    if (i === 3) h += row(T("tr3"), b3, s3, T("sys", { n: N(fmt(n3, 0)) }), "t", n3 === 0);
+    h += row(N(PK[i]), b, s2, i >= 3 ? T("s_look2") : "", "", !ok);
+    if (ok) { if (i < 3) { b3 += b; s3 += s2; n3 += nn; } b5 += b; s5 += s2; n5 += nn; k5++; }
+  }
+  h += row(T("all5", { n: k5 }), b5, s5, T("sys", { n: N(fmt(n5, 0)) }), "t", k5 === 0) + "</div>";
+  if (k5 > 0) h += '<div style="margin-top:9px">' + bar(b5, s5, false) + "</div>";
+  h += '<div class="note">' + T("rule", { in: fmt(pin, 0), need: fmt(need, 0) }) + "<br>" + T("look") + " " + T("aj") + "</div>";
+  return h + "</div>";
+}
+function vZones() {
+  const s = st(); if (!s) return "";
+  const z = (live.zones || []).filter(Boolean).slice().sort((a, b) => num(b.t) - num(a.t)), dg = num(s.dg) || 2, bid = num(s.bid);
+  let h = '<div class="card"><div class="lbl"><span>' + T("z_t") + "</span><span>" + N(z.length) + "</span></div>";
+  if (!z.length) return h + '<div class="small">' + T("z_none") + "</div></div>";
+  for (const q of z) {
+    const buy = num(q.s) > 0, k = num(q.k), stt = num(q.st), age = Math.max(0, Math.round((num(s.srvT) - num(q.t)) / 3600)), d = bid > 0 ? bid - num(q.p) : 0;
+    h += '<div class="item"><div class="i1"><span><span class="pill ' + (buy ? "b" : "s") + '">' + (buy ? T("z_b") : T("z_s")) + "</span> " + N(fmt(q.p, dg), "big") + '</span><span class="pill g">' + (k >= 60 ? T("z_big") : k >= 40 ? T("z_mid") : T("z_small")) + "</span></div>" +
+      '<div class="i2">' + T("z_n", { n: N(fmt(q.g, 0)) }) + " &middot; " + T("z_born", { t: N(hm(q.t)), h: N(age) }) + "<br>" + T("z" + (stt >= 0 && stt <= 3 ? stt : 0)) +
+      (num(q.b) === 1 ? " &middot; " + T("z_brk") : "") + (num(q.n) > 0 ? " &middot; " + T("z_ent", { n: N(fmt(q.n, 0)) }) : "") +
+      (bid > 0 ? "<br>" + T("z_dist", { d: N(sgn(d, dg) + (num(q.a) > 0 ? " (" + fmt(Math.abs(d) / num(q.a), 1) + " ATR)" : "")) }) : "") + "</div></div>";
+  }
+  return h + "</div>";
+}
+function vOpen() {
+  const s = st(); if (!s) return "";
+  const o = (live.open || []).filter(Boolean), dg = num(s.dg) || 2, cv = num(s.cv) > 0 ? num(s.cv) : 100;
+  let h = '<div class="card"><div class="lbl"><span>' + T("o_t") + "</span><span>" + (o.length ? money(s.fl) : N("0")) + "</span></div>";
+  if (!o.length) return h + '<div class="small">' + T("o_none") + "</div></div>";
+  for (const q of o) {
+    const buy = num(q.s) > 0, l = num(q.l), held = Math.max(0, Math.round((num(s.srvT) - num(q.t)) / 3600));
+    const rs = num(q.rs) !== 0 ? num(q.rs) : (num(q.sl) > 0 ? -Math.abs(num(q.p) - num(q.sl)) * l * cv : 0), rt = num(q.rt) !== 0 ? num(q.rt) : (num(q.tp) > 0 ? Math.abs(num(q.tp) - num(q.p)) * l * cv : 0);
+    h += '<div class="item"><div class="i1"><span><span class="pill ' + (buy ? "b" : "s") + '">' + (buy ? "BUY" : "SELL") + "</span> <b>" + N(SN[num(q.y)] || "?") + "</b> " + N(fmt(l, 2), "mut") + '</span><span class="big">' + money(q.pl) + "</span></div>" +
+      '<div class="i2">' + T("o_in") + " " + N(fmt(q.p, dg)) + " &middot; " + N(dm(q.t)) + " &middot; " + T("o_held", { h: N(held) }) + '<div class="lr">SL ' + fmt(q.sl, dg) + ' &nbsp;&rarr;&nbsp; <span class="dn">&asymp; ' + sgn(rs, 0) + '</span></div><div class="lr">TP ' + fmt(q.tp, dg) + ' &nbsp;&rarr;&nbsp; <span class="up">&asymp; ' + sgn(rt, 0) + "</span></div></div></div>";
+  }
+  return h + "</div>";
+}
+function vResult() {
+  const s = st(); if (!s) return "";
+  const n = num(s.n), cur2 = esc(s.cur || "");
+  let h = '<div class="card"><div class="lbl"><span>' + T("r_t") + "</span><span>" + N(cur2) + '</span></div><div class="grid4">';
+  const kpi = (k, v, sub) => '<div class="kpi"><div class="k">' + k + '</div><div class="v">' + money(v) + "</div>" + (sub ? '<div class="k">' + sub + "</div>" : "") + "</div>";
+  h += kpi(T("r_day"), s.day, T("r_tr", { n: N(fmt(s.nd, 0)) })) + kpi(T("r_wk"), s.wk, "") + kpi(T("r_mon"), s.mon, "") +
+    kpi(T("r_all"), s.all, T("r_tr", { n: N(fmt(n, 0)) }) + (n > 0 ? " &middot; " + T("r_won", { p: N(fmt(100 * num(s.won) / n, 0)) }) : "")) + "</div>";
+  // the days of one month
+  const days = (hist && hist.days) || {}, keys = Object.keys(days).sort(), now = new Date(num(s.srvT) * 1000);
+  const thisM = now.getUTCFullYear() + p2(now.getUTCMonth() + 1), firstM = keys.length ? keys[0].slice(0, 6) : thisM;
+  if (!calM || calM > thisM || calM < firstM) calM = thisM;
+  const y = +calM.slice(0, 4), m = +calM.slice(4, 6), dim = new Date(Date.UTC(y, m, 0)).getUTCDate(), off = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+  let sum = 0, cnt = 0, cells = "";
+  for (let i = 0; i < off; i++) cells += '<div class="d x"></div>';
+  for (let d = 1; d <= dim; d++) {
+    const v = days[calM + p2(d)], pl = v ? num(v[0]) : 0, nt = v ? num(v[1]) : 0;
+    if (v) { sum += pl; cnt += nt; }
+    cells += '<div class="d' + (v ? (pl >= 0 ? " p" : " m") : "") + '">' + d + (v ? "<b>" + sgn(pl, 0) + "</b>" : "") + "</div>";
+  }
+  h += '<div class="calh"><button class="ib" data-cal="-1"' + (calM <= firstM ? " disabled" : "") + '>&lsaquo;</button><span class="small"><b>' + N(y + "-" + p2(m)) + "</b> &middot; " + money(sum) + " &middot; " + N(cnt) + '</span><button class="ib" data-cal="1"' + (calM >= thisM ? " disabled" : "") + ">&rsaquo;</button></div>" +
+    '<div class="cal">' + T("wd").map((w) => '<div class="wd">' + w + "</div>").join("") + cells + "</div>";
+  return h + "</div>";
+}
+function vClosed() {
+  const s = st(); if (!s) return "";
+  const l = ((hist && hist.list) || []).filter(Boolean), dg = num(s.dg) || 2;
+  let h = '<div class="card"><div class="lbl"><span>' + T("c_t") + "</span><span>" + N(l.length) + "</span></div>";
+  if (!l.length) return h + '<div class="small">' + T("c_none") + "</div></div>";
+  for (const q of l) {
+    const buy = num(q.s) > 0, r = num(q.r), why = r === 4 || r === 5 || r === 3 || r === 6 ? T("why" + r) : T("why0");
+    h += '<div class="item"><div class="i1"><span><span class="pill ' + (buy ? "b" : "s") + '">' + (buy ? "BUY" : "SELL") + "</span> <b>" + N(SN[num(q.y)] || "?") + '</b> <span class="pill g">' + why + "</span></span><b>" + money(q.pl) + "</b></div>" +
+      '<div class="i2">' + N(dm(q.t)) + " &middot; " + N(fmt(q.l, 2)) + (num(q.p) > 0 ? " &middot; " + N(fmt(q.p, dg) + " &rarr; " + fmt(q.c, dg)) : " &middot; " + N(fmt(q.c, dg))) + "</div></div>";
+  }
+  return h + "</div>";
+}
+function vFoot() {
+  const s = st(); if (!s) return "";
+  const g = s.sig || [];
+  return '<div class="note" style="text-align:center">' + T("f_bal") + " " + N(fmt(s.bal, 2)) + " &middot; " + T("f_eq") + " " + N(fmt(s.eq, 2)) + " " + N(esc(s.cur || "")) + "<br>" +
+    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone Trader EA v" + esc(s.v || "?")) + "</div>";
+}
+function render() {
+  const s = st(), on = online();
+  $("dot").className = "dot " + (!ready() || conn.err ? "bad" : s ? (on ? "ok" : "bad") : "wait");
+  $("livetx").innerHTML = !ready() ? "" : s ? (on ? T("ago", { s: N(Math.max(0, Math.round((Date.now() - num(s.t)) / 1000))) }) : T("off")) : (conn.tried ? T("never") : T("conn"));
+  let top = "";
+  if (!ready()) top = '<div class="err">' + T("e_cfg") + "</div>"; else if (conn.err) top = '<div class="err">' + T(conn.err) + "</div>";
+  if (!$("v0")) { $("view").innerHTML = '<div id="v0"></div><div id="v1"></div><div id="v2"></div><div id="v3"></div><div id="v4"></div><div id="v5"></div><div id="v6"></div><div id="v7"></div>'; last = {}; }
+  put("v0", top); put("v1", vStatus()); put("v2", vAgree()); put("v3", vZones()); put("v4", vOpen()); put("v5", vResult()); put("v6", vClosed()); put("v7", vFoot());
+}
+//--- dialogs ------------------------------------------------------------------------------------------------------------------
+let toastT = 0;
+function toast(html, ms) { const e = $("toast"); e.innerHTML = html; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { e.hidden = true; }, ms || 5000); }
+function dialog(html, onOk) {
+  return new Promise((res) => {
+    $("dlgbox").innerHTML = html; $("dlg").hidden = false; $("toast").hidden = true;
+    const done = (v) => { $("dlg").hidden = true; $("dlgbox").innerHTML = ""; res(v); };
+    $("dlgbox").querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => { const k = b.getAttribute("data-d"); if (k === "ok") { const v = onOk ? onOk() : true; if (v !== null) done(v); } else done(false); }));
+    const i = $("dlgbox").querySelector("input[autofocus]"); if (i) setTimeout(() => { try { i.focus(); } catch (e) {} }, 60);
+  });
+}
+const ask = (text) => dialog("<h3>Zone Trader</h3><p>" + text + '</p><div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">' + T("yes") + "</button></div>");
+function askCode() {
+  return dialog("<h3>" + T("code_t") + "</h3><p>" + T("code_p") + '</p><input type="password" id="icode" inputmode="numeric" autocomplete="off" autofocus><div class="chk"><input type="checkbox" id="irem" checked><span>' + T("code_r") +
+    '</span></div><div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">' + T("ok") + "</button></div>",
+    () => { const c = codeNorm($("icode").value); if (!c) return null; return { code: c, rem: $("irem").checked }; });
+}
+function settings() {
+  const sk = ["midnight", "carbon", "light"];
+  dialog("<h3>" + T("set_t") + "</h3><p>" + T("set_hint") + "</p><label>" + T("set_db") + '</label><input type="url" id="idb" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(cfg.db) + '"><label>' + T("set_key") +
+    '</label><input type="text" id="ikey" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(cfg.key) + '"><label>' + T("set_skin") + '</label><select id="iskin">' + sk.map((k) => '<option value="' + k + '"' + (k === cfg.skin ? " selected" : "") + ">" + k + "</option>").join("") +
+    '</select><div class="chk"><input type="checkbox" id="ifc"><span>' + T("set_code") + '</span></div><div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">' + T("save") + "</button></div>",
+    () => ({ db: $("idb").value.trim(), key: cleanKey($("ikey").value), skin: $("iskin").value, fc: $("ifc").checked })).then((v) => {
+      if (!v) return;
+      const ch = v.db !== cfg.db || v.key !== cfg.key;
+      cfg = { db: v.db, key: v.key, skin: v.skin }; LS.set("zt1.cfg", cfg); document.documentElement.setAttribute("data-skin", v.skin);
+      if (v.fc) { ccode = ""; LS.del("zt1.cc"); }
+      if (ch) { accs = []; cur = ""; live = null; hist = null; histKey = ""; conn = { err: "", got: 0, tried: false }; keepLink(); start(); }
+      render();
+    });
+}
+//--- the three buttons: signed with the control code, answered by the EA --------------------------------------------------------------
+const ACK = [[/^wrong control code/, "a_wrong"], [/^PAUSED/, "a_pause"], [/^RUNNING/, "a_run"], [/^no open trades/, "a_none"], [/did not close/, "a_part"], [/^(\d+) trades closed/, "a_closed"], [/buttons are OFF/, "a_off"], [/locked/, "a_lock"], [/^too old/, "a_old"]];
+function ackText(m) { for (const a of ACK) { const x = a[0].exec(m || ""); if (x) return T(a[1], { n: x[1] || "" }); } return esc(m || ""); }
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function send(op) {
+  const s = st(); if (!s || busy) return;
+  if (!online()) { toast(T("offl")); return; }
+  if (num(s.btn) !== 1) { toast(T("btnoff")); return; }
+  if (num(s.lock) === 1) { toast(T("locked")); return; }
+  const no = (live.open || []).length;
+  if (op === "closeall" && no === 0) { toast(T("q_close0")); return; }
+  if (!(await ask(op === "pause" ? T("q_pause") : op === "resume" ? T("q_resume") : T("q_close", { n: N(no) })))) return;
+  let rem = true, fresh = false;
+  if (!ccode) { const c = await askCode(); if (!c) return; ccode = c.code; rem = c.rem; fresh = true; }
+  busy = true;
+  try {
+    const id = rid(10), t = String(Date.now()), acc = String(s.acc || cur), c = { id: id, t: t, acc: acc, op: op, m: "0", v: "0" };
+    c.sig = hmacHex(ccode, ["zt1v1", id, t, acc, op, c.m, c.v].join("|"));
+    mark();
+    const r = await req("POST", "/in/cmd.json", c);
+    if (!r.ok) { toast(r.status === 401 || r.status === 403 ? T("e_ref") : T("nosend")); return; }
+    toast(T("sent"), 60000);
+    const t0 = Date.now(); let ak = null;
+    while (Date.now() - t0 < 60000 && !ak) { await wait(1500); await loadLive(); ak = live && live.acks && live.acks[id]; render(); }
+    if (!ak) { toast(T("noans"), 8000); return; }
+    const good = num(ak.ok) === 1, wrong = /^wrong control code/.test(ak.msg || "");
+    if (wrong) { ccode = ""; LS.del("zt1.cc"); } else if (fresh && rem) LS.set("zt1.cc", ccode);
+    toast('<b class="' + (good ? "up" : "dn") + '">' + ackText(ak.msg) + "</b>", 7000);
+  } finally { busy = false; render(); }
+}
+//--- the loop -----------------------------------------------------------------------------------------------------------------
+let tLive = 0, tMark = 0, tAcc = 0, tHist = 0, looping = false;
+async function loop() {
+  if (looping || document.hidden || !ready()) return;
+  looping = true;
+  try {
+    const now = Date.now();
+    if (!accs.length || now - tAcc > 60000) { tAcc = now; await loadAccs(); }
+    if (now - tMark > 20000) { tMark = now; mark(); }
+    if (!busy && cur && now - tLive > 2500) { tLive = now; await loadLive(); }
+    if (cur && now - tHist > 60000) { tHist = now; loadHist(); }
+  } finally { looping = false; render(); }
+}
+function start() { tLive = tMark = tAcc = tHist = 0; loop(); }
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest ? ev.target.closest("[data-op],[data-cal]") : null; if (!b || b.disabled) return;
+  if (b.hasAttribute("data-op")) send(b.getAttribute("data-op"));
+  else { const d = +b.getAttribute("data-cal"), y = +calM.slice(0, 4), m = +calM.slice(4, 6) - 1 + d, x = new Date(Date.UTC(y, m, 1)); calM = x.getUTCFullYear() + p2(x.getUTCMonth() + 1); render(); }
+});
+document.addEventListener("change", (ev) => { if (ev.target && ev.target.id === "selacc") { cur = ev.target.value; LS.set("zt1.acc", cur); live = null; hist = null; histKey = ""; start(); } });
+$("bset").addEventListener("click", settings);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) start(); });
+render(); keepLink(); start(); setInterval(loop, 1000);
+if (!ready()) settings();
+</script>
+</body>
+</html>
