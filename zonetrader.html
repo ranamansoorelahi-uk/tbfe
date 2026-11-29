@@ -19,17 +19,20 @@
   --bg:#0E1320; --card:#151C2C; --card2:#192235; --line:#222C42; --txt:#E9EEF7; --sec:#A3AEC2; --mut:#6B7891;
   --acc:#4F8CFF; --green:#34D399; --red:#F87171; --amber:#FBBF24; --gold:#F2C14E; --track:#283349; --buy:#4F8CFF; --sell:#FF7A59;
   --onacc:#FFFFFF; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --m1:#22D3EE; --m1t:rgba(34,211,238,.13); --m2:#A78BFA; --m2t:rgba(167,139,250,.16);
   --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color-scheme: dark;
 }
 :root[data-skin="carbon"]{
   --bg:#0B0B0C; --card:#151514; --card2:#1B1A18; --line:#27251F; --txt:#F6F2E8; --sec:#B5AE9E; --mut:#7C7669;
   --acc:#E9B949; --green:#4ADE80; --red:#F87171; --amber:#FBBF24; --gold:#E9B949; --track:#2B2924; --buy:#60A5FA; --sell:#FB923C; --onacc:#15130F;
+  --m1:#22D3EE; --m1t:rgba(34,211,238,.13); --m2:#C4B5FD; --m2t:rgba(196,181,253,.14);
 }
 :root[data-skin="light"]{
   --bg:#F3F5F9; --card:#FFFFFF; --card2:#F8FAFD; --line:#DFE4ED; --txt:#162033; --sec:#4D596F; --mut:#8590A4;
   --acc:#2563EB; --green:#059669; --red:#DC2626; --amber:#D97706; --gold:#B7791F; --track:#E3E8F0; --buy:#2563EB; --sell:#EA580C;
   --onacc:#FFFFFF; --shadow:0 8px 24px rgba(22,32,51,.10); color-scheme: light;
+  --m1:#0891B2; --m1t:rgba(8,145,178,.10); --m2:#7C3AED; --m2t:rgba(124,58,237,.09);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -81,6 +84,16 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + 
 .cal .d b{display:block;font-size:11px;margin-top:2px;font-weight:700}
 .cal .d.p{border-color:rgba(52,211,153,.5)} .cal .d.p b{color:var(--green)} .cal .d.m{border-color:rgba(248,113,113,.5)} .cal .d.m b{color:var(--red)} .cal .d.x{background:transparent;border-color:transparent}
 .calh{display:flex;justify-content:space-between;align-items:center;margin-top:12px;direction:ltr}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:13px}
+.sg{border:1px solid var(--line);background:var(--card2);color:var(--sec);border-radius:10px;padding:5px 4px;font-size:11.5px;font-weight:700;line-height:1.2;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;min-width:0}
+.sg .sd{width:8px;height:8px;border-radius:50%;flex:none}
+.sg.m0 .sd{background:var(--green)} .sg.m1 .sd{background:var(--m1)} .sg.m2 .sd{background:var(--m2)}
+.sg.on{color:var(--txt)} .sg.on.m0{border-color:var(--green);background:rgba(52,211,153,.12)} .sg.on.m1{border-color:var(--m1);background:var(--m1t)} .sg.on.m2{border-color:var(--m2);background:var(--m2t)}
+.cal.k1 .d.v{background:var(--m1t);border-color:var(--m1)} .cal.k2 .d.v{background:var(--m2t);border-color:var(--m2)}
+.msum{font-size:12.5px;color:var(--sec);margin-top:9px;line-height:1.5}
+.msum b{color:var(--txt)} .msum .k1{color:var(--m1)} .msum .k2{color:var(--m2)}
+.tbl.t5{grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,1fr));font-size:12.5px}
+@media (max-width:360px){.sg{font-size:10.5px;gap:4px;padding:5px 3px} .sg .sd{width:7px;height:7px}}
 .err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:var(--txt);border-radius:12px;padding:10px 12px;margin:0 0 11px;font-size:13.5px}
 #dlg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
 #dlg .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;width:100%;max-width:460px;margin-bottom:env(safe-area-inset-bottom, 0px);max-height:88vh;overflow:auto}
@@ -183,6 +196,16 @@ const TX = {
     z0: "Waiting: the price must first close <span class=\"num\">0.5 ATR</span> away", z1: "Ready: entry when the price comes back, touches and confirms", z2: "Touched - waiting for the confirming 1-minute close", z3: "Pullback entries finished",
     z_brk: "breakout still possible", z_ent: "entries so far {n}", z_born: "born {t} ({h} h ago)", z_dist: "distance from the price {d}", z_big: "big", z_mid: "middle", z_small: "small",
     o_t: "Open trades", o_none: "No open trade.", o_in: "entry", o_held: "{h} h", o_fl: "open now",
+    cm0: "LIVE", cm1: "BROKER<br>90 DAYS", cm2: "TEST<br>12 MONTHS",
+    k_live: "Live: the real closed trades of this account.",
+    k_brk: "Test on this broker: {a} - {b}", k_res: "Research test: {a} - {b}",
+    k_line: "{n} trades &middot; {w}% won &middot; PF {pf} &middot; {net} &middot; biggest drop {dd}",
+    k_made: "made {t} (server time)", k_open: "{n} still open at the end, not counted",
+    k_bnote: "Worked out by the EA from this broker's own 1-minute prices and the sensors' 90-day files, with the same rules as the live trades. 0.06 a trade is taken off for slippage; no commission, no swap. No real trades.",
+    k_rnote: "The research test of the same rules on the last 12 months, at lot {l} on this account. The zone rules were looked at on these months while they were made: expect less.",
+    k_none: "No test on this broker yet.", k_need: "It needs Zone Trader EA v1.02 and the three Zone SENSOR EAs v1.01 in the same MT5.",
+    k_sys: "System", k_tr: "Trades", k_won: "Won", k_pf: "PF", k_net: "Net",
+    mon: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     r_t: "Result", r_day: "today", r_wk: "this week", r_mon: "this month", r_all: "total", r_tr: "{n} trades", r_won: "{p}% won", r_cal: "Days",
     wd: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
     c_t: "Closed trades (last 40)", c_none: "No closed trade yet.", why4: "SL", why5: "TP", why3: "EA", why0: "by hand", why6: "stop out",
@@ -195,7 +218,7 @@ const TX = {
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
     set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page.", set_skin: "Look", set_code: "Forget the control code on this phone",
-    e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone Trader EA has written here yet. Start ZoneTrader_EA_v101 in MT5 (Mobile inputs filled in).",
+    e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone Trader EA has written here yet. Start ZoneTrader_EA_v102 in MT5 (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
 };
@@ -233,6 +256,9 @@ async function req(method, path, body) {
   finally { clearTimeout(tm); }
 }
 let accs = [], cur = String(LS.get("zt1.acc", "") || ""), live = null, hist = null, histKey = "", conn = { err: "", got: 0, tried: false }, calM = "", busy = false, last = {};
+let test = null, testT = -1, calMode = [0, 1, 2].indexOf(num(LS.get("zt1.cm", 0))) >= 0 ? num(LS.get("zt1.cm", 0)) : 0;
+const calMs = ["", "", ""];
+const RS = {"from":1764547200,"to":1795093320,"n":264,"won":102,"gw":10061.04,"gl":5587.89,"dd":481.26,"sys":[[63,23,2157.32,1366.28],[51,21,2055.16,1132.82],[48,19,1997.55,1014.02],[51,20,1996.87,1066.95],[51,19,1854.13,1007.81]],"days":{"20251202":[-67.44,2],"20251205":[-69.99,4],"20251208":[-75.84,3],"20251211":[-53.14,2],"20251212":[158.94,6],"20251216":[4.78,1],"20251222":[182.94,3],"20251223":[-48.86,2],"20251224":[-31.49,1],"20251229":[-31.49,1],"20260102":[-28.8,1],"20260104":[1.29,1],"20260107":[-33.84,1],"20260111":[309.88,3],"20260113":[-73.57,2],"20260115":[-40.16,1],"20260116":[-119.42,3],"20260121":[250.47,8],"20260122":[101.14,1],"20260126":[-48.09,1],"20260128":[181.63,1],"20260209":[-62.95,1],"20260212":[-183.83,3],"20260219":[-31.96,1],"20260222":[326.93,3],"20260223":[117.34,1],"20260224":[-153.75,3],"20260225":[-47.9,1],"20260226":[-45.09,1],"20260301":[616.85,5],"20260302":[-251.84,4],"20260310":[-46.5,1],"20260311":[-140.66,3],"20260312":[-42.27,1],"20260318":[792.05,5],"20260319":[584.33,3],"20260320":[119.47,2],"20260327":[-283.25,4],"20260401":[193.3,1],"20260402":[-170.71,3],"20260414":[-33.09,1],"20260417":[-18.26,5],"20260422":[-47.99,1],"20260423":[-77.29,2],"20260424":[-38.65,1],"20260428":[424.83,4],"20260429":[159.77,2],"20260430":[-97.5,3],"20260501":[-81.22,3],"20260505":[-37.54,1],"20260506":[-55.41,3],"20260507":[-35.9,1],"20260511":[-54.81,3],"20260519":[120.72,1],"20260525":[-77.04,4],"20260526":[-35.04,1],"20260527":[231.81,4],"20260528":[159.9,3],"20260604":[-87.04,3],"20260608":[111.29,1],"20260609":[129.42,1],"20260610":[568.21,4],"20260611":[-219.0,4],"20260623":[-35.1,1],"20260624":[433.14,4],"20260626":[-42.77,1],"20260708":[-42.39,1],"20260709":[-63.46,2],"20260714":[-85.6,5],"20260717":[-35.15,1],"20260720":[-33.54,1],"20260721":[-62.48,3],"20260722":[342.46,4],"20260728":[-48.43,2],"20260729":[-113.87,5],"20260802":[-48.41,2],"20260803":[-36.62,2],"20260804":[-12.58,1],"20260805":[106.37,1],"20260807":[115.37,1],"20260810":[72.74,3],"20260813":[104.21,3],"20260818":[-127.15,4],"20260821":[64.66,2],"20260824":[102.18,1],"20260825":[131.42,4],"20260826":[-117.57,3],"20260903":[-25.27,1],"20260915":[-27.91,1],"20260916":[-32.07,1],"20260918":[-30.13,1],"20260921":[-31.71,1],"20260922":[-34.01,1],"20260924":[111.15,3],"20260925":[-58.84,2],"20260928":[244.74,3],"20260929":[-102.64,3],"20261008":[-83.73,4],"20261009":[-54.39,2],"20261012":[-44.0,2],"20261014":[134.41,2],"20261015":[-42.12,2],"20261020":[-87.58,4],"20261021":[-25.42,1],"20261022":[158.88,2],"20261023":[283.5,3],"20261027":[-85.51,3],"20261030":[527.68,5],"20261102":[-41.46,1],"20261118":[421.79,6],"20261119":[161.63,3]}};
 const st = () => (live && live.st) || null;
 const online = () => { const s = st(); return !!s && Date.now() - num(s.t) < 150000; };
 async function loadAccs() {
@@ -257,6 +283,12 @@ async function loadLive() {
   if (r.data && r.data.st) live = r.data;
   const s = st(), k = s ? [s.n, (live.open || []).length, s.day, s.all].join("|") : "";
   if (s && k !== histKey) { histKey = k; loadHist(); }
+  if (s && num(s.tst) > 0 && num(s.tst) !== testT) { testT = num(s.tst); loadTest(); }
+}
+async function loadTest() {
+  if (!ready() || !cur) return;
+  const r = await req("GET", "/acc/" + encodeURIComponent(cur) + "/test.json");
+  if (r.ok) { test = r.data && typeof r.data === "object" ? r.data : null; render(); }
 }
 async function loadHist() {
   if (!ready() || !cur) return;
@@ -358,20 +390,61 @@ function vResult() {
   const kpi = (k, v, sub) => '<div class="kpi"><div class="k">' + k + '</div><div class="v">' + money(v) + "</div>" + (sub ? '<div class="k">' + sub + "</div>" : "") + "</div>";
   h += kpi(T("r_day"), s.day, T("r_tr", { n: N(fmt(s.nd, 0)) })) + kpi(T("r_wk"), s.wk, "") + kpi(T("r_mon"), s.mon, "") +
     kpi(T("r_all"), s.all, T("r_tr", { n: N(fmt(n, 0)) }) + (n > 0 ? " &middot; " + T("r_won", { p: N(fmt(100 * num(s.won) / n, 0)) }) : "")) + "</div>";
-  // the days of one month
-  const days = (hist && hist.days) || {}, keys = Object.keys(days).sort(), now = new Date(num(s.srvT) * 1000);
-  const thisM = now.getUTCFullYear() + p2(now.getUTCMonth() + 1), firstM = keys.length ? keys[0].slice(0, 6) : thisM;
-  if (!calM || calM > thisM || calM < firstM) calM = thisM;
-  const y = +calM.slice(0, 4), m = +calM.slice(4, 6), dim = new Date(Date.UTC(y, m, 0)).getUTCDate(), off = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
-  let sum = 0, cnt = 0, cells = "";
-  for (let i = 0; i < off; i++) cells += '<div class="d x"></div>';
-  for (let d = 1; d <= dim; d++) {
-    const v = days[calM + p2(d)], pl = v ? num(v[0]) : 0, nt = v ? num(v[1]) : 0;
-    if (v) { sum += pl; cnt += nt; }
-    cells += '<div class="d' + (v ? (pl >= 0 ? " p" : " m") : "") + '">' + d + (v ? "<b>" + sgn(pl, 0) + "</b>" : "") + "</div>";
+  // the calendar: LIVE (this account's closed trades) / BROKER 90 DAYS (the EA's test on this broker) / TEST 12 MONTHS (research)
+  const md = calMode, now = new Date(num(s.srvT) * 1000), thisM = now.getUTCFullYear() + p2(now.getUTCMonth() + 1);
+  const mk = (sec) => { const d = new Date(num(sec) * 1000); return d.getUTCFullYear() + p2(d.getUTCMonth() + 1); };
+  const dmy = (sec) => { const d = new Date(num(sec) * 1000); return d.getUTCDate() + " " + T("mon")[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
+  h += '<div class="seg">' + [0, 1, 2].map((k) => '<button class="sg m' + k + (k === md ? " on" : "") + '" data-cm="' + k + '"><span class="sd"></span><span>' + T("cm" + k) + "</span></button>").join("") + "</div>";
+  let days = {}, firstM = thisM, lastM = thisM, info = "", sc = 1, has = true;
+  if (md === 0) {
+    days = (hist && hist.days) || {}; const keys = Object.keys(days).sort(); firstM = keys.length ? keys[0].slice(0, 6) : thisM;
+    info = '<div class="msum">' + T("k_live") + "</div>";
+  } else if (md === 1) {
+    if (test && test.days && num(test.to) > 0) {
+      days = test.days; firstM = mk(test.from); lastM = mk(num(test.to) - 60);
+      info = sumLine('<span class="k1">' + T("k_brk", { a: dmy(test.from), b: dmy(num(test.to) - 60) }) + "</span>", test, 1) +
+        '<div class="msum">' + T("k_made", { t: N(dm(test.made)) }) + (num(test.open) > 0 ? " &middot; " + T("k_open", { n: N(fmt(test.open, 0)) }) : "") + "</div>";
+    } else { has = false; info = '<div class="msum"><b>' + T("k_none") + "</b><br>" + (s.tq ? esc(s.tq) : T("k_need")) + "</div>"; }
+  } else {
+    sc = (num(s.lot) > 0 ? num(s.lot) / 0.01 : 1) * (num(s.cv) > 0 ? num(s.cv) / 100 : 1);
+    days = RS.days; firstM = mk(RS.from); lastM = mk(num(RS.to) - 60);
+    info = sumLine('<span class="k2">' + T("k_res", { a: dmy(RS.from), b: dmy(num(RS.to) - 60) }) + "</span>", RS, sc);
   }
-  h += '<div class="calh"><button class="ib" data-cal="-1"' + (calM <= firstM ? " disabled" : "") + '>&lsaquo;</button><span class="small"><b>' + N(y + "-" + p2(m)) + "</b> &middot; " + money(sum) + " &middot; " + N(cnt) + '</span><button class="ib" data-cal="1"' + (calM >= thisM ? " disabled" : "") + ">&rsaquo;</button></div>" +
-    '<div class="cal">' + T("wd").map((w) => '<div class="wd">' + w + "</div>").join("") + cells + "</div>";
+  if (lastM < firstM) lastM = firstM;
+  calM = calMs[md];
+  if (!calM || calM > lastM || calM < firstM) calM = lastM;
+  calMs[md] = calM;
+  h += info;
+  if (has) {
+    const y = +calM.slice(0, 4), m = +calM.slice(4, 6), dim = new Date(Date.UTC(y, m, 0)).getUTCDate(), off = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+    let sum = 0, cnt = 0, cells = "";
+    for (let i = 0; i < off; i++) cells += '<div class="d x"></div>';
+    for (let d = 1; d <= dim; d++) {
+      const v = days[calM + p2(d)], pl = v ? num(v[0]) * sc : 0, nt = v ? num(v[1]) : 0;
+      if (v) { sum += pl; cnt += nt; }
+      cells += '<div class="d' + (v ? (pl >= 0 ? " p" : " m") + (md > 0 ? " v" : "") : "") + '">' + d + (v ? "<b>" + sgn(pl, 0) + "</b>" : "") + "</div>";
+    }
+    h += '<div class="calh"><button class="ib" data-cal="-1"' + (calM <= firstM ? " disabled" : "") + '>&lsaquo;</button><span class="small"><b>' + N(y + "-" + p2(m)) + "</b> &middot; " + money(sum) + " &middot; " + N(cnt) + '</span><button class="ib" data-cal="1"' + (calM >= lastM ? " disabled" : "") + ">&rsaquo;</button></div>" +
+      '<div class="cal k' + md + '">' + T("wd").map((w) => '<div class="wd">' + w + "</div>").join("") + cells + "</div>";
+  }
+  if (md === 1 && has) h += sysTable(test.sys, 1) + '<div class="note">' + T("k_bnote") + "</div>";
+  if (md === 2) h += sysTable(RS.sys, sc) + '<div class="note">' + T("k_rnote", { l: N(fmt(s.lot, 2)) }) + "</div>";
+  return h + "</div>";
+}
+// one line of a test: trades, won, profit factor, net, biggest drop (sc = money of the research numbers on this account)
+function sumLine(title, o, sc) {
+  const n = num(o.n), gl = num(o.gl);
+  return '<div class="msum"><b>' + title + "</b><br>" + T("k_line", { n: N(fmt(n, 0)), w: N(n > 0 ? Math.round(100 * num(o.won) / n) : 0), pf: N(gl > 0 ? fmt(num(o.gw) / gl, 2) : "-"),
+    net: money((num(o.gw) - gl) * sc), dd: N(fmt(num(o.dd) * sc, 2)) }) + "</div>";
+}
+function sysTable(sys, sc) {
+  if (!sys || !sys.length) return "";
+  let h = '<div class="tbl t5"><div class="h n">' + T("k_sys") + '</div><div class="h">' + T("k_tr") + '</div><div class="h">' + T("k_won") + '</div><div class="h">' + T("k_pf") + '</div><div class="h">' + T("k_net") + "</div>";
+  for (let i = 0; i < 5; i++) {
+    const r = sys[i] || [0, 0, 0, 0], n = num(r[0]), gw = num(r[2]) * sc, gl = num(r[3]) * sc, nt = gw - gl;
+    h += '<div class="n">' + N(SN[i]) + "</div><div>" + N(fmt(n, 0)) + "</div><div>" + N(n > 0 ? Math.round(100 * num(r[1]) / n) + "%" : "-") + "</div><div>" + N(gl > 0 ? fmt(gw / gl, 2) : "-") +
+      "</div><div>" + N(sgn(nt, 0), nt > 0.5 ? "up" : nt < -0.5 ? "dn" : "") + "</div>";
+  }
   return h + "</div>";
 }
 function vClosed() {
@@ -428,7 +501,7 @@ function settings() {
       const ch = v.db !== cfg.db || v.key !== cfg.key;
       cfg = { db: v.db, key: v.key, skin: v.skin }; LS.set("zt1.cfg", cfg); document.documentElement.setAttribute("data-skin", v.skin);
       if (v.fc) { ccode = ""; LS.del("zt1.cc"); }
-      if (ch) { accs = []; cur = ""; live = null; hist = null; histKey = ""; conn = { err: "", got: 0, tried: false }; keepLink(); start(); }
+      if (ch) { accs = []; cur = ""; live = null; hist = null; histKey = ""; test = null; testT = -1; conn = { err: "", got: 0, tried: false }; keepLink(); start(); }
       render();
     });
 }
@@ -477,11 +550,12 @@ async function loop() {
 }
 function start() { tLive = tMark = tAcc = tHist = 0; loop(); }
 document.addEventListener("click", (ev) => {
-  const b = ev.target.closest ? ev.target.closest("[data-op],[data-cal]") : null; if (!b || b.disabled) return;
+  const b = ev.target.closest ? ev.target.closest("[data-op],[data-cal],[data-cm]") : null; if (!b || b.disabled) return;
   if (b.hasAttribute("data-op")) send(b.getAttribute("data-op"));
-  else { const d = +b.getAttribute("data-cal"), y = +calM.slice(0, 4), m = +calM.slice(4, 6) - 1 + d, x = new Date(Date.UTC(y, m, 1)); calM = x.getUTCFullYear() + p2(x.getUTCMonth() + 1); render(); }
+  else if (b.hasAttribute("data-cm")) { const k = +b.getAttribute("data-cm"); if ([0, 1, 2].indexOf(k) >= 0 && k !== calMode) { calMs[calMode] = calM; calMode = k; LS.set("zt1.cm", k); render(); } }
+  else { const d = +b.getAttribute("data-cal"), y = +calM.slice(0, 4), m = +calM.slice(4, 6) - 1 + d, x = new Date(Date.UTC(y, m, 1)); calM = x.getUTCFullYear() + p2(x.getUTCMonth() + 1); calMs[calMode] = calM; render(); }
 });
-document.addEventListener("change", (ev) => { if (ev.target && ev.target.id === "selacc") { cur = ev.target.value; LS.set("zt1.acc", cur); live = null; hist = null; histKey = ""; start(); } });
+document.addEventListener("change", (ev) => { if (ev.target && ev.target.id === "selacc") { cur = ev.target.value; LS.set("zt1.acc", cur); live = null; hist = null; histKey = ""; test = null; testT = -1; start(); } });
 $("bset").addEventListener("click", settings);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) start(); });
 render(); keepLink(); start(); setInterval(loop, 1000);
