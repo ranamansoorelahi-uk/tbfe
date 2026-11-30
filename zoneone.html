@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-skin="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zone One">
+<meta name="theme-color" content="#0E1320">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Zone One</title>
+<style>
+/* Zone Trader phone page: one column, the look of the Compact pages. No key, no code and no address is written in this file. */
+:root{
+  --bg:#0E1320; --card:#151C2C; --card2:#192235; --line:#222C42; --txt:#E9EEF7; --sec:#A3AEC2; --mut:#6B7891;
+  --acc:#4F8CFF; --green:#34D399; --red:#F87171; --amber:#FBBF24; --gold:#F2C14E; --track:#283349; --buy:#4F8CFF; --sell:#FF7A59;
+  --onacc:#FFFFFF; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --m1:#22D3EE; --m1t:rgba(34,211,238,.13); --m2:#A78BFA; --m2t:rgba(167,139,250,.16);
+  --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+:root[data-skin="carbon"]{
+  --bg:#0B0B0C; --card:#151514; --card2:#1B1A18; --line:#27251F; --txt:#F6F2E8; --sec:#B5AE9E; --mut:#7C7669;
+  --acc:#E9B949; --green:#4ADE80; --red:#F87171; --amber:#FBBF24; --gold:#E9B949; --track:#2B2924; --buy:#60A5FA; --sell:#FB923C; --onacc:#15130F;
+  --m1:#22D3EE; --m1t:rgba(34,211,238,.13); --m2:#C4B5FD; --m2t:rgba(196,181,253,.14);
+}
+:root[data-skin="light"]{
+  --bg:#F3F5F9; --card:#FFFFFF; --card2:#F8FAFD; --line:#DFE4ED; --txt:#162033; --sec:#4D596F; --mut:#8590A4;
+  --acc:#2563EB; --green:#059669; --red:#DC2626; --amber:#D97706; --gold:#B7791F; --track:#E3E8F0; --buy:#2563EB; --sell:#EA580C;
+  --onacc:#FFFFFF; --shadow:0 8px 24px rgba(22,32,51,.10); color-scheme: light;
+  --m1:#0891B2; --m1t:rgba(8,145,178,.10); --m2:#7C3AED; --m2t:rgba(124,58,237,.09);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font);font-size:15px;line-height:1.4}
+body{padding:0 max(12px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));min-height:100vh}
+button{font:inherit;color:inherit}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;display:inline-block}
+.ltr{direction:ltr;unicode-bidi:isolate;text-align:left}
+.lr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums} html[dir=rtl] .lr{text-align:right} html[dir=ltr] .lr{text-align:left}
+.up{color:var(--green)} .dn{color:var(--red)} .mut{color:var(--mut)} .sec{color:var(--sec)} .cb{color:var(--buy)} .cs{color:var(--sell)} .am{color:var(--amber)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top, 0px)) 0 8px;display:flex;align-items:center;gap:8px}
+#ttl{font-weight:700;font-size:18px;letter-spacing:.2px;flex:1;min-width:0;white-space:nowrap}
+#live{font-size:12.5px;color:var(--sec);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mut);display:inline-block;flex:none}
+.dot.ok{background:var(--green);box-shadow:0 0 0 3px rgba(52,211,153,.18)} .dot.bad{background:var(--red)} .dot.wait{background:var(--amber)}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:10px;height:34px;min-width:38px;padding:0 9px;font-size:13px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 13px 12px;margin:0 0 11px;box-shadow:var(--shadow)}
+.lbl{font-size:12.5px;color:var(--sec);font-weight:600;margin:0 0 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.big{font-size:20px;font-weight:700}
+.small{font-size:12.5px;color:var(--sec)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:5px 0}
+.sens{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 2px}
+.chip{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:3px 9px;font-size:12px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.btns{display:flex;gap:8px;margin-top:11px}
+.btn{flex:1;border:1px solid var(--line);background:var(--card2);border-radius:11px;padding:10px 6px;font-weight:700;font-size:13.5px;min-height:44px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)} .btn.warn{border-color:var(--red);color:var(--red)} .btn:disabled{opacity:.45}
+.bar{direction:ltr;display:flex;height:26px;border-radius:8px;overflow:hidden;background:var(--track);font-size:12.5px;font-weight:700;color:#fff}
+.bar>div{display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap;overflow:hidden}
+.bar .b{background:var(--buy)} .bar .s{background:var(--sell)}
+.bar.thin{height:8px;border-radius:4px;margin-top:3px}
+.tbl{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:0;font-size:13px;margin-top:10px}
+.tbl>div{padding:6px 2px;border-top:1px solid var(--line);text-align:center;min-width:0}
+.tbl>.h{border-top:0;color:var(--mut);font-size:11.5px;font-weight:600;padding-top:0}
+.tbl>.n{text-align:start;font-weight:600;overflow:hidden}
+.tbl>.t{font-weight:700;background:var(--card2)}
+.note{font-size:12.5px;color:var(--sec);margin-top:9px;line-height:1.5}
+.pill{display:inline-block;border-radius:7px;padding:2px 8px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.pill.b{background:var(--buy)} .pill.s{background:var(--sell)} .pill.g{background:var(--track);color:var(--txt)}
+.item{border-top:1px solid var(--line);padding:9px 0}
+.item:first-of-type{border-top:0;padding-top:2px}
+.i1{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.i2{font-size:12.5px;color:var(--sec);margin-top:4px;line-height:1.5}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:8px 10px;min-width:0}
+.kpi .k{font-size:11.5px;color:var(--mut)} .kpi .v{font-size:17px;font-weight:700;margin-top:1px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;direction:ltr}
+.cal .wd{font-size:10.5px;color:var(--mut);text-align:center}
+.cal .d{background:var(--card2);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:3px 2px;text-align:center;font-size:10.5px;color:var(--mut);overflow:hidden}
+.cal .d b{display:block;font-size:11px;margin-top:2px;font-weight:700}
+.cal .d.p{border-color:rgba(52,211,153,.5)} .cal .d.p b{color:var(--green)} .cal .d.m{border-color:rgba(248,113,113,.5)} .cal .d.m b{color:var(--red)} .cal .d.x{background:transparent;border-color:transparent}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-top:12px;direction:ltr}
+.ovt{width:100%;border-collapse:collapse;font-size:12px;margin:2px 0 4px}
+.ovt th{font-weight:600;color:var(--mut);text-align:right;padding:4px 3px;font-size:10.5px}
+.ovt td{padding:7px 3px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+.ovt th:first-child,.ovt td:first-child{text-align:left}
+.ovt tr.on td{background:rgba(79,140,255,.14)}
+.ovt tr[data-node]{cursor:pointer}
+.ovt .stt{display:block;font-size:10px;color:var(--mut)}
+.ovt .stt.g{color:var(--up)}
+.ovt .stt.r{color:var(--dn)}
+@media (max-width:350px){.ovt{font-size:11px}.ovt td,.ovt th{padding-left:1px;padding-right:1px}.ovt th{font-size:9.5px}}
+.src{border-top:1px solid var(--line);padding:9px 6px 8px;margin:0 -6px;border-radius:9px;cursor:pointer}
+.src.sel{background:rgba(79,140,255,.13);border-top-color:transparent}
+.src .s1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.src .s1 b{font-size:15px}
+.src .stt{display:block;font-size:11px;color:var(--mut)}
+.src .stt.g{color:var(--green)}
+.src .stt.r{color:var(--red)}
+.tg{min-width:64px;min-height:38px;border-radius:19px;border:1px solid var(--line);background:var(--card2);font-weight:800;font-size:13px;color:var(--mut)}
+.tg.on{background:var(--green);border-color:var(--green);color:#06281a}
+.tg:disabled{opacity:.45}
+.src .s2{display:flex;flex-direction:column;gap:1px;font-size:12px;margin:5px 0 3px}
+.src .tip{font-size:11px;color:var(--mut);line-height:1.3}
+.lotr{display:flex;align-items:center;gap:6px;margin:10px 0 3px}
+.lotr .ll{font-size:11px;color:var(--mut);font-weight:700}
+.lotr b{flex:1;text-align:center;font-size:18px}
+.lb{min-height:40px;min-width:52px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:12.5px}
+.lb:disabled{opacity:.45}
+@media (max-width:350px){.lb{min-width:44px;font-size:11.5px}.lotr{gap:4px}}
+.sugg,.comb{border:1px solid var(--line);border-radius:11px;padding:9px 10px;margin:4px 0 9px;font-size:12.5px;line-height:1.4}
+.sugg{border-color:var(--gold);background:rgba(240,185,11,.08)}
+.sh{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--mut);margin:0 0 3px}
+.star{color:var(--gold);font-size:12px;letter-spacing:1px}
+.star0{color:var(--line);font-size:12px;letter-spacing:1px}
+.rk{display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:11px;color:var(--mut)}
+.ovnote{font-size:11px;color:var(--mut);margin:4px 0 0;line-height:1.35}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:13px}
+.sg{border:1px solid var(--line);background:var(--card2);color:var(--sec);border-radius:10px;padding:5px 4px;font-size:11.5px;font-weight:700;line-height:1.2;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;min-width:0}
+.sg .sd{width:8px;height:8px;border-radius:50%;flex:none}
+.sg.m0 .sd{background:var(--green)} .sg.m1 .sd{background:var(--m1)} .sg.m2 .sd{background:var(--m2)}
+.sg.on{color:var(--txt)} .sg.on.m0{border-color:var(--green);background:rgba(52,211,153,.12)} .sg.on.m1{border-color:var(--m1);background:var(--m1t)} .sg.on.m2{border-color:var(--m2);background:var(--m2t)}
+.cal.k1 .d.v{background:var(--m1t);border-color:var(--m1)} .cal.k2 .d.v{background:var(--m2t);border-color:var(--m2)}
+.msum{font-size:12.5px;color:var(--sec);margin-top:9px;line-height:1.5}
+.msum b{color:var(--txt)} .msum .k1{color:var(--m1)} .msum .k2{color:var(--m2)}
+.tbl.t5{grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,1fr));font-size:12.5px}
+@media (max-width:360px){.sg{font-size:10.5px;gap:4px;padding:5px 3px} .sg .sd{width:7px;height:7px}}
+.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:var(--txt);border-radius:12px;padding:10px 12px;margin:0 0 11px;font-size:13.5px}
+#dlg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+#dlg .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;width:100%;max-width:460px;margin-bottom:env(safe-area-inset-bottom, 0px);max-height:88vh;overflow:auto}
+#dlg h3{margin:0 0 8px;font-size:16.5px}
+#dlg p{margin:0 0 10px;color:var(--sec);font-size:14px}
+#dlg label{display:block;font-size:12.5px;color:var(--sec);margin:10px 0 4px}
+#dlg input[type=text],#dlg input[type=password],#dlg input[type=url],#dlg select{width:100%;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:10px;padding:11px 10px;font-size:16px;direction:ltr;text-align:left}
+#dlg .chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;color:var(--sec)}
+#toast{position:fixed;left:12px;right:12px;top:calc(58px + env(safe-area-inset-top, 0px));z-index:30;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px;box-shadow:var(--shadow);text-align:center}
+select.acc{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:9px;padding:5px 8px;font-size:13px;direction:ltr}
+</style>
+</head>
+<body>
+<header>
+  <div id="ttl">Zone One</div>
+  <div id="live"><span class="dot" id="dot"></span><span id="livetx"></span></div>
+  <button class="ib" id="bset" type="button" aria-label="settings">&#9881;</button>
+</header>
+<main id="view"></main>
+<div id="dlg" hidden><div class="box" id="dlgbox"></div></div>
+<div id="toast" hidden></div>
+<script>
+"use strict";
+//--- small helpers ------------------------------------------------------------------------------------------------------------
+const $ = (id) => document.getElementById(id);
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cleanKey = (s) => String(s || "").trim().replace(/[^A-Za-z0-9_-]/g, "");
+const codeNorm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 64);
+const num = (v) => { const x = +v; return isFinite(x) ? x : 0; };
+function fmt(v, d) { const x = num(v); return x.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+const sgn = (v, d) => { const p = Math.pow(10, d), r = Math.round(num(v) * p) / p; return (r > 0 ? "+" : "") + fmt(r === 0 ? 0 : r, d); };
+const N = (s, cls) => '<span class="num' + (cls ? " " + cls : "") + '">' + s + "</span>";
+const money = (v) => N(sgn(v, 2), num(v) > 0.004 ? "up" : num(v) < -0.004 ? "dn" : "");
+const p2 = (x) => String(x).padStart(2, "0");
+const hm = (sec) => { const d = new Date(num(sec) * 1000); return p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()); };
+const dm = (sec) => { const d = new Date(num(sec) * 1000); return p2(d.getUTCDate()) + "/" + p2(d.getUTCMonth() + 1) + " " + hm(sec); };
+const ABC = "abcdefghijkmnpqrstuvwxyz23456789";
+function rid(n) {
+  const b = new Uint8Array(n);
+  try { crypto.getRandomValues(b); } catch (e) { for (let i = 0; i < n; i++) b[i] = Math.floor(Math.random() * 256); }
+  return Array.from(b, (x) => ABC[x % 32]).join("");
+}
+//--- SHA-256 / HMAC (the same as in the EA): a button is signed with the control code, the code itself is never sent -------------------
+const SHA_K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,
+  0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,
+  0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,
+  0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+function sha256(bytes) {
+  const l = bytes.length, bl = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(bl);
+  m.set(bytes); m[l] = 0x80;
+  const dv = new DataView(m.buffer);
+  dv.setUint32(bl - 4, (l * 8) >>> 0); dv.setUint32(bl - 8, Math.floor(l / 0x20000000));
+  const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]), W = new Uint32Array(64);
+  const ror = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < bl; o += 64) {
+    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++) W[i] = W[i - 16] + (ror(W[i - 15], 7) ^ ror(W[i - 15], 18) ^ (W[i - 15] >>> 3)) + W[i - 7] + (ror(W[i - 2], 17) ^ ror(W[i - 2], 19) ^ (W[i - 2] >>> 10));
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (ror(e, 6) ^ ror(e, 11) ^ ror(e, 25)) + ((e & f) ^ (~e & g)) + SHA_K[i] + W[i]) | 0;
+      const t2 = ((ror(a, 2) ^ ror(a, 13) ^ ror(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+  }
+  const out = new Uint8Array(32), ov = new DataView(out.buffer);
+  for (let i = 0; i < 8; i++) ov.setUint32(i * 4, H[i]);
+  return out;
+}
+function utf8(s) { return new TextEncoder().encode(s); }
+function hmacHex(key, msg) {
+  let k = utf8(key); if (k.length > 64) k = sha256(k);
+  const kb = new Uint8Array(64); kb.set(k);
+  const m = utf8(msg), ip = new Uint8Array(64 + m.length), op = new Uint8Array(96);
+  for (let i = 0; i < 64; i++) { ip[i] = kb[i] ^ 0x36; op[i] = kb[i] ^ 0x5c; }
+  ip.set(m, 64); op.set(sha256(ip), 64);
+  return Array.from(sha256(op), (x) => x.toString(16).padStart(2, "0")).join("");
+}
+//--- the texts ----------------------------------------------------------------------------------------------------------
+const TX = {
+  en: {
+    on: "online", ago: "{s} s ago", off: "PC offline", never: "no data yet", conn: "connecting",
+    st_run: "RUNNING", st_pause: "PAUSED - no new trades", st_wait: "Waiting for the sensors", st_off: "EA offline (PC off, MT5 closed or no internet)",
+    since: "last data {t} ago", sens: "Sensors", s_trade: "trading", s_look: "view only", s_look2: "view only", s_on: "running", s_offx: "not running",
+    last: "Last message", b_pause: "PAUSE", b_resume: "RESUME", b_close: "CLOSE ALL",
+    ag_t: "BUY / SELL % of the virtual systems", ag_hour: "hour {t}", pack: "Pack", inb: "in BUY", ins: "in SELL", pb: "BUY %", ps: "SELL %",
+    tr3: "Trading 3 packs", intr: "{a} of the {tot} systems are in a trade", all5: "All {n} packs", sys: "{n} systems",
+    rule: "For a trade: agreement {in}% or more and at least {need} systems in a trade (of the {tot}).", look8: "Source {name}: the same rules on the zones of its own {tot} systems.",
+    ok_b: "Now: BUY entries are allowed", ok_s: "Now: SELL entries are allowed",
+    no_a: "Now: no entry - agreement is {x}%, needs {in}%", no_n: "Now: no entry - only {n} systems in a trade, needs {need}", no_h: "Waiting for the sensors' first hour",
+    look: "A-J and K-T are view only. Trades are decided by the 3,000 tested systems (U-AD, AE-AN, AO-AX).",
+    aj: "A-J holds 979 systems (its 21 Snake / Eagle systems are another kind).",
+    z_t: "Zones alive", z_b: "BUY zone", z_s: "SELL zone", z_n: "{n} systems opened together", z_none: "No zone alive now. A zone is born when {k} or more systems open the same way at the start of one hour.",
+    z0: "Waiting: the price must first close <span class=\"num\">0.5 ATR</span> away", z1: "Ready: entry when the price comes back, touches and confirms", z2: "Touched - waiting for the confirming 1-minute close", z3: "Pullback entries finished",
+    z_brk: "breakout still possible", z_ent: "entries so far {n}", z_born: "born {t} ({h} h ago)", z_dist: "distance from the price {d}", z_big: "big", z_mid: "middle", z_small: "small",
+    o_t: "Open trades", o_none: "No open trade.", o_in: "entry", o_held: "{h} h", o_fl: "open now",
+    cm0: "LIVE", cm1: "BROKER<br>90 DAYS", cm2: "TEST<br>12 MONTHS",
+    k_live: "Live: the real closed trades of this account.",
+    k_brk: "Test on this broker: {a} - {b}", k_res: "Research test: {a} - {b}",
+    k_line: "{n} trades &middot; {w}% won &middot; PF {pf} &middot; {net} &middot; biggest drop {dd}",
+    k_made: "made {t} (server time)", k_open: "{n} still open at the end, not counted",
+    k_bnote: "Worked out by the EA from this broker's own 1-minute prices and the sensors' 90-day files, with the same rules as the live trades, shown for the lot of this source now. 0.06 a trade is taken off for slippage; no commission, no swap. No real trades.",
+    k_rnote: "The research test of the same rules on the last 12 months, at lot {l} on this account. The zone rules were looked at on these months while they were made: expect less.",
+    k_none: "No test on this broker yet.", k_need: "It needs the Zone ALL-IN EA and the sensors v1.01 of this source in the same MT5.",
+    k_sys: "System", k_tr: "Trades", k_won: "Won", k_pf: "PF", k_net: "Net",
+    mon: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    r_t: "Result", r_day: "today", r_wk: "this week", r_mon: "this month", r_all: "total", r_tr: "{n} trades", r_won: "{p}% won", r_cal: "Days",
+    wd: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
+    c_t: "Closed trades (last 40)", c_none: "No closed trade yet.", why4: "SL", why5: "TP", why3: "EA", why0: "by hand", why6: "stop out",
+    f_acc: "account", f_bal: "balance", f_eq: "equity", f_lot: "lot", f_cnt: "since the EA start: signals {a}, opened {b}, filtered {c}, slot busy {d}, paused {e}",
+    q_pause: "Stop NEW trades? Open trades keep their SL, their TP and the agreement exit.", q_resume: "Allow new trades again?", q_close: "Close all {n} open trades of THIS source now, at the market price?", q_close0: "There is no open trade to close.",
+    yes: "Yes", no: "Cancel", ok: "OK", save: "Save",
+    code_t: "Control code", code_p: "The code from the EA's Mobile inputs on the PC. It stays on this phone - only a signature is sent.", code_r: "remember on this phone",
+    sent: "Sent - waiting for the PC ...", noans: "No answer from the PC in 60 s. Is MT5 running?", nosend: "Could not send - no connection.", offl: "The PC is offline - the buttons work when it is back.",
+    btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
+    a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
+    a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA_v100 in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
+    e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
+  }
+};
+const lang = "en";
+function T(k, o) {
+  let s = TX[lang][k]; if (s == null) s = TX.en[k]; if (s == null) return k;
+  if (o) for (const a in o) s = s.split("{" + a + "}").join(o[a]);
+  return s;
+}
+//--- settings: the database address and the key come from the link (?db=...&key=...), from this page's own store or from the Compact pages -------------
+let cfg = (() => {
+  let c = LS.get("zt1.cfg", null);
+  if (!c || !c.db || !c.key) { const o = LS.get("s10.cfg", null); c = o && o.db && o.key ? { db: String(o.db), key: String(o.key), skin: o.skin || "midnight" } : { db: "", key: "", skin: "midnight" }; }
+  try { const q = new URLSearchParams(location.search); if (q.get("db") && q.get("key")) { c.db = q.get("db"); c.key = q.get("key"); LS.set("zt1.cfg", c); } } catch (e) {}
+  return c;
+})();
+document.documentElement.setAttribute("data-skin", ["midnight", "carbon", "light"].indexOf(cfg.skin) >= 0 ? cfg.skin : "midnight");
+let ccode = codeNorm(LS.get("zt1.cc", "") || LS.get("s10.cc", ""));
+const ready = () => !!(cfg.db && cleanKey(cfg.key));
+const base = () => String(cfg.db).trim().replace(/\/+$/, "") + "/tbfe/" + encodeURIComponent(cleanKey(cfg.key)) + "/" + node;
+function keepLink() {                                        // the address keeps the settings: "Add to Home Screen" then opens connected
+  try {
+    const q = new URLSearchParams(location.search);
+    if (ready() && (q.get("db") !== cfg.db || q.get("key") !== cfg.key)) history.replaceState(null, "", location.pathname + "?db=" + encodeURIComponent(cfg.db) + "&key=" + encodeURIComponent(cfg.key));
+  } catch (e) {}
+}
+//--- the database -------------------------------------------------------------------------------------------------------------
+async function req(method, path, body) {
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
+  try {
+    const r = await fetch(base() + path, { method: method, body: body == null ? undefined : JSON.stringify(body), cache: "no-store", signal: ctl.signal });
+    let data = null; if (r.ok && r.status !== 204) { try { data = await r.json(); } catch (e) { data = null; } }
+    return { ok: r.ok, status: r.status, data: data };
+  } catch (e) { return { ok: false, status: 0, data: null }; }
+  finally { clearTimeout(tm); }
+}
+let accs = [], cur = String(LS.get("zt1.acc", "") || ""), live = null, hist = null, histKey = "", conn = { err: "", got: 0, tried: false }, calM = "", busy = false, last = {};
+let test = null, testT = -1, calMode = [0, 1, 2].indexOf(num(LS.get("zt1.cm", 0))) >= 0 ? num(LS.get("zt1.cm", 0)) : 0;
+const calMs = ["", "", ""];
+const RSA = {"zt1":{"from":1764547200,"to":1795093320,"n":360,"won":137,"gw":13555.86,"gl":7608.02,"dd":722.36,"sys":[[63,23,2157.32,1366.28],[51,21,2055.16,1132.82],[48,19,1997.55,1014.02],[51,20,1996.87,1066.95],[51,19,1854.13,1007.81],[57,21,2086.75,1245.07],[39,14,1408.08,775.07]],"days":{"20251202":[-101.36,3],"20251205":[-88.68,5],"20251208":[-99.06,4],"20251211":[-53.14,2],"20251212":[136.36,7],"20251216":[4.78,1],"20251222":[182.94,3],"20251223":[-49.91,6],"20251224":[-31.49,1],"20251229":[-31.49,1],"20260102":[-28.8,1],"20260104":[1.29,1],"20260107":[-33.84,1],"20260111":[414.92,4],"20260113":[-73.57,2],"20260115":[-40.16,1],"20260116":[-159.83,4],"20260121":[369.71,11],"20260122":[101.14,1],"20260126":[-48.09,1],"20260128":[360.5,2],"20260209":[-62.95,1],"20260212":[-247.24,4],"20260219":[-68.76,2],"20260222":[560.48,5],"20260223":[117.34,1],"20260224":[-260.72,5],"20260225":[-91.17,2],"20260226":[-45.09,1],"20260301":[751.89,6],"20260302":[-308.26,5],"20260310":[-46.5,1],"20260311":[-230.0,5],"20260312":[-89.92,2],"20260318":[1039.36,7],"20260319":[748.88,4],"20260320":[119.47,2],"20260327":[-283.25,4],"20260401":[193.3,1],"20260402":[-284.69,5],"20260414":[-33.09,1],"20260416":[-32.55,1],"20260417":[3.68,6],"20260422":[-47.99,1],"20260423":[-77.29,2],"20260424":[-77.29,2],"20260428":[532.6,5],"20260429":[238.73,3],"20260430":[-156.35,5],"20260501":[-106.96,4],"20260505":[-37.54,1],"20260506":[-76.76,4],"20260507":[-35.9,1],"20260511":[-56.65,4],"20260519":[120.72,1],"20260525":[-92.98,6],"20260526":[-35.04,1],"20260527":[408.25,6],"20260528":[117.43,4],"20260604":[-147.82,5],"20260608":[111.29,1],"20260609":[129.42,1],"20260610":[1006.7,7],"20260611":[-326.81,6],"20260623":[-35.1,1],"20260624":[565.6,5],"20260626":[-89.76,2],"20260708":[-42.39,1],"20260709":[-141.28,4],"20260714":[-83.55,6],"20260717":[1.75,3],"20260720":[-33.54,1],"20260721":[-62.48,3],"20260722":[520.6,6],"20260728":[-74.56,3],"20260729":[-167.01,7],"20260802":[-48.41,2],"20260803":[-41.42,3],"20260804":[-24.75,2],"20260805":[106.37,1],"20260807":[115.37,1],"20260810":[214.88,4],"20260813":[104.21,3],"20260818":[-155.75,5],"20260821":[64.66,2],"20260824":[241.87,2],"20260825":[239.17,5],"20260826":[-198.04,5],"20260903":[-50.5,2],"20260915":[-27.91,1],"20260916":[-60.9,2],"20260918":[-30.13,1],"20260921":[-31.71,1],"20260922":[-34.01,1],"20260924":[81.01,4],"20260925":[-156.55,5],"20260928":[244.74,3],"20260929":[-136.85,4],"20261006":[-28.19,1],"20261008":[-104.65,5],"20261009":[-54.39,2],"20261012":[-44.0,2],"20261014":[203.88,3],"20261015":[-77.54,3],"20261020":[-107.12,5],"20261021":[-25.42,1],"20261022":[233.04,3],"20261023":[377.2,4],"20261027":[-95.5,4],"20261030":[705.02,7],"20261102":[-79.34,2],"20261105":[-41.79,1],"20261117":[-26.68,1],"20261118":[507.84,7],"20261119":[259.72,5]}},"zt8":{"from":1764547200,"to":1795093320,"n":332,"won":127,"gw":13357.26,"gl":7869.53,"dd":1035.28,"sys":[[49,21,2088.94,1065.33],[51,19,1896.42,1171.71],[47,14,1453.37,1192.31],[45,19,1808.79,898.25],[44,19,2013.72,959.98],[68,24,2860.98,1947.51],[28,11,1235.05,634.44]],"days":{"20251202":[-69.33,2],"20251205":[-118.3,6],"20251208":[-55.37,2],"20251211":[8.03,3],"20251212":[136.36,7],"20251215":[-65.39,2],"20251216":[-63.13,3],"20251222":[369.34,5],"20251223":[-24.43,1],"20251224":[-56.82,2],"20251229":[-65.09,2],"20260111":[436.2,4],"20260112":[210.9,2],"20260115":[-31.42,1],"20260116":[-90.9,4],"20260120":[66.97,1],"20260121":[88.07,6],"20260126":[119.66,5],"20260128":[727.72,4],"20260129":[-71.03,1],"20260209":[-125.89,2],"20260210":[-62.95,1],"20260212":[-314.72,5],"20260217":[-50.72,1],"20260218":[-251.26,5],"20260219":[-31.96,1],"20260220":[115.05,1],"20260222":[442.0,4],"20260223":[141.88,1],"20260224":[-274.15,6],"20260226":[-145.08,3],"20260301":[673.59,6],"20260302":[-195.42,3],"20260303":[-63.78,1],"20260306":[-102.97,2],"20260311":[-236.31,5],"20260312":[-101.1,2],"20260318":[915.62,7],"20260319":[393.22,2],"20260320":[-73.3,1],"20260327":[-497.53,7],"20260330":[-64.52,1],"20260401":[577.64,3],"20260402":[-73.85,2],"20260412":[-100.89,1],"20260414":[-33.09,1],"20260415":[-76.75,2],"20260417":[286.06,4],"20260419":[-110.13,2],"20260422":[-138.13,3],"20260423":[49.1,2],"20260428":[462.14,5],"20260429":[315.85,4],"20260430":[-58.18,2],"20260505":[-33.57,1],"20260506":[-97.03,3],"20260512":[-46.69,1],"20260515":[108.09,1],"20260518":[-46.71,1],"20260520":[-33.78,1],"20260524":[-37.01,1],"20260525":[-47.72,2],"20260526":[-35.04,1],"20260527":[92.14,1],"20260528":[369.66,5],"20260604":[-212.32,7],"20260605":[110.37,1],"20260608":[-46.03,1],"20260609":[258.84,2],"20260610":[711.04,5],"20260611":[-51.06,1],"20260617":[-29.55,1],"20260623":[125.37,1],"20260624":[663.2,6],"20260630":[-36.42,1],"20260701":[-67.48,2],"20260708":[-131.14,3],"20260709":[-126.95,3],"20260714":[-75.75,2],"20260716":[106.51,1],"20260717":[105.74,1],"20260720":[-103.83,3],"20260721":[-60.68,4],"20260729":[-169.37,7],"20260804":[-81.45,3],"20260810":[-67.3,2],"20260811":[208.21,2],"20260812":[-31.14,1],"20260813":[-40.93,4],"20260818":[-149.06,5],"20260824":[102.18,1],"20260825":[219.24,2],"20260826":[-112.13,3],"20260902":[-34.98,1],"20260903":[-37.02,1],"20260909":[-76.54,2],"20260911":[-80.97,2],"20260914":[261.46,4],"20260915":[-34.13,1],"20260916":[-161.8,6],"20260918":[-30.13,1],"20260921":[-120.41,3],"20260922":[-58.99,2],"20260925":[-150.02,5],"20260928":[313.36,4],"20260929":[-34.21,1],"20260930":[-35.01,1],"20261006":[-33.8,1],"20261008":[-20.93,1],"20261009":[-58.4,2],"20261014":[66.69,1],"20261015":[-108.34,4],"20261020":[-68.04,3],"20261022":[319.92,4],"20261023":[482.33,5],"20261027":[-61.42,2],"20261030":[653.81,6],"20261102":[-41.46,1],"20261110":[-140.78,4],"20261112":[169.11,2],"20261118":[643.94,6],"20261119":[112.58,2]}},"zc5":{"from":1764547200,"to":1795093320,"n":318,"won":112,"gw":11716.25,"gl":7422.11,"dd":1741.48,"sys":[[47,20,1864.21,998.93],[50,11,1219.36,1285.11],[47,15,1565.76,1153.27],[47,17,1646.61,1031.51],[42,18,1854.52,896.34],[56,20,2328.51,1391.65],[29,11,1237.28,665.3]],"days":{"20251205":[-99.1,5],"20251208":[-80.13,3],"20251211":[8.03,3],"20251212":[102.17,4],"20251216":[-53.1,4],"20251218":[-28.88,1],"20251219":[-28.69,1],"20251222":[410.17,5],"20251224":[-57.57,2],"20251229":[-67.19,2],"20260107":[-63.19,2],"20260111":[404.91,4],"20260112":[306.68,3],"20260114":[-31.64,1],"20260115":[-32.24,1],"20260116":[-72.3,4],"20260120":[66.97,1],"20260121":[177.84,4],"20260125":[248.44,2],"20260126":[-48.09,1],"20260128":[546.09,3],"20260129":[-71.03,1],"20260209":[-125.89,2],"20260210":[-62.95,1],"20260212":[-193.41,3],"20260217":[-50.72,1],"20260218":[-185.97,4],"20260220":[-34.28,1],"20260222":[543.92,5],"20260223":[141.88,1],"20260224":[-90.67,2],"20260225":[-44.98,1],"20260226":[-235.05,5],"20260301":[583.25,5],"20260302":[-127.95,2],"20260303":[-63.78,1],"20260306":[-102.97,2],"20260311":[-236.31,5],"20260312":[-101.78,2],"20260318":[926.12,6],"20260319":[192.77,1],"20260327":[-363.26,5],"20260330":[-64.52,1],"20260401":[586.42,3],"20260402":[-10.96,1],"20260410":[-36.49,1],"20260414":[-51.51,1],"20260415":[-116.35,3],"20260416":[-33.19,1],"20260417":[-79.19,2],"20260419":[-148.35,3],"20260422":[-138.13,3],"20260423":[-28.93,1],"20260428":[571.11,6],"20260429":[315.85,4],"20260505":[-117.44,3],"20260506":[-67.14,2],"20260512":[-46.72,1],"20260515":[108.09,1],"20260520":[-33.78,1],"20260524":[-38.1,1],"20260525":[-19.28,2],"20260526":[-65.12,2],"20260527":[180.9,2],"20260528":[327.07,6],"20260604":[-149.76,5],"20260605":[110.37,1],"20260609":[258.84,2],"20260610":[590.07,4],"20260617":[-29.55,1],"20260622":[-38.12,1],"20260623":[125.37,1],"20260624":[550.09,5],"20260626":[-42.93,1],"20260630":[-103.17,3],"20260701":[-111.68,3],"20260706":[-25.68,1],"20260708":[-84.58,2],"20260709":[-126.95,3],"20260714":[-154.46,4],"20260715":[-40.08,1],"20260717":[-29.16,1],"20260720":[-68.69,2],"20260721":[-75.23,5],"20260728":[-24.21,1],"20260729":[-150.29,6],"20260804":[-81.45,3],"20260810":[-67.3,2],"20260811":[101.97,1],"20260812":[-31.13,1],"20260813":[-108.35,6],"20260818":[-164.28,5],"20260824":[102.18,1],"20260825":[219.24,2],"20260826":[-133.46,3],"20260901":[99.29,1],"20260903":[-37.02,1],"20260909":[-132.83,4],"20260911":[-127.98,3],"20260914":[261.46,4],"20260915":[-34.13,1],"20260916":[-177.9,7],"20260921":[-146.98,4],"20260925":[-82.83,3],"20260928":[305.79,4],"20261006":[-195.83,6],"20261008":[-48.87,2],"20261009":[-47.42,2],"20261014":[66.25,1],"20261015":[-152.43,6],"20261020":[-90.33,4],"20261022":[319.92,4],"20261023":[283.51,3],"20261026":[-26.31,1],"20261027":[-47.49,2],"20261030":[259.91,3],"20261104":[-30.12,1],"20261110":[-32.58,1],"20261112":[169.11,2],"20261116":[102.56,1],"20261118":[655.97,6],"20261119":[63.52,1]}},"zuad":{"from":1764547200,"to":1795024320,"n":363,"won":117,"gw":12303.9,"gl":8974.98,"dd":2201.17,"sys":[[62,19,2112.22,1585.34],[55,17,1850.22,1262.56],[49,15,1695.41,1442.35],[59,20,1868.52,1373.36],[47,16,1653.38,1078.2],[59,20,2124.8,1445.0],[32,10,999.35,788.17]],"days":{"20251201":[-34.49,1],"20251202":[-136.18,4],"20251204":[-36.8,1],"20251205":[-76.73,4],"20251208":[-68.69,3],"20251210":[-102.28,5],"20251211":[7.21,3],"20251212":[120.25,3],"20251215":[-40.29,1],"20251216":[-41.43,1],"20251218":[-15.11,1],"20251219":[-28.69,1],"20251222":[303.05,4],"20251229":[-31.62,1],"20260108":[-67.19,2],"20260111":[546.12,5],"20260112":[179.54,2],"20260115":[-32.24,1],"20260116":[-145.11,4],"20260120":[212.1,2],"20260121":[211.43,2],"20260126":[-203.73,4],"20260128":[889.75,5],"20260204":[-207.46,2],"20260212":[-406.51,6],"20260213":[-2.17,1],"20260217":[-65.63,1],"20260218":[-38.31,1],"20260220":[220.33,2],"20260222":[462.91,4],"20260223":[117.34,1],"20260224":[-198.09,4],"20260226":[-44.37,1],"20260301":[495.58,4],"20260302":[-136.9,2],"20260310":[-46.52,1],"20260311":[-230.87,5],"20260318":[717.93,5],"20260319":[148.29,1],"20260327":[-224.78,3],"20260330":[-136.57,2],"20260408":[-79.45,1],"20260416":[-107.05,3],"20260417":[-80.59,2],"20260419":[-34.59,1],"20260421":[-127.93,3],"20260422":[-95.98,2],"20260423":[234.08,3],"20260424":[32.18,2],"20260428":[720.16,6],"20260429":[78.96,1],"20260501":[-160.8,6],"20260505":[-33.57,1],"20260506":[-138.7,4],"20260507":[-37.33,1],"20260511":[-258.18,6],"20260512":[-111.15,3],"20260515":[103.13,1],"20260518":[-145.53,3],"20260520":[-43.57,1],"20260521":[-66.83,2],"20260526":[-35.04,1],"20260527":[348.77,3],"20260528":[492.58,5],"20260602":[-39.15,1],"20260604":[-203.15,7],"20260605":[555.02,5],"20260609":[129.42,1],"20260610":[148.47,1],"20260622":[-35.38,1],"20260623":[385.64,4],"20260624":[434.24,4],"20260625":[-50.95,1],"20260626":[-98.07,2],"20260630":[-315.46,9],"20260701":[-146.4,4],"20260708":[-15.98,3],"20260709":[-161.38,4],"20260713":[269.87,4],"20260714":[-72.01,2],"20260715":[-29.96,1],"20260717":[68.67,2],"20260720":[-30.68,1],"20260721":[-75.31,4],"20260722":[92.99,1],"20260723":[-77.99,3],"20260724":[-135.65,5],"20260727":[-25.22,1],"20260728":[-48.43,2],"20260729":[-203.61,8],"20260802":[-48.41,2],"20260804":[-143.82,5],"20260810":[-33.17,1],"20260814":[-84.48,3],"20260817":[-30.05,1],"20260818":[-211.05,7],"20260820":[-134.76,3],"20260821":[376.44,3],"20260824":[275.54,2],"20260826":[-82.73,2],"20260827":[-71.69,2],"20260828":[-69.97,2],"20260911":[-71.86,2],"20260914":[-37.78,1],"20260916":[-139.34,5],"20260918":[-30.13,1],"20260921":[-148.69,4],"20260925":[-192.92,6],"20260928":[285.62,3],"20260929":[-35.58,1],"20260930":[-37.83,1],"20261001":[-124.99,4],"20261006":[-178.85,5],"20261008":[-40.7,2],"20261009":[-134.36,5],"20261014":[463.47,7],"20261015":[-157.18,5],"20261020":[-68.04,3],"20261022":[390.61,5],"20261023":[93.68,1],"20261026":[-38.02,1],"20261027":[-142.29,5],"20261030":[645.33,6],"20261106":[-43.57,1],"20261112":[544.09,6],"20261118":[180.25,2]}},"zaean":{"from":1764547200,"to":1795093320,"n":176,"won":66,"gw":5597.46,"gl":3605.38,"dd":507.85,"sys":[[33,11,909.8,739.14],[31,12,882.91,589.29],[27,12,1209.11,557.62],[30,8,870.71,675.71],[18,7,439.03,366.47],[24,9,713.74,489.07],[13,7,572.15,188.07]],"days":{"20251202":[-30.17,1],"20251203":[-18.86,3],"20251205":[-18.04,1],"20251208":[-22.07,1],"20251211":[-26.61,1],"20251212":[68.97,1],"20260102":[-44.3,4],"20260107":[-31.81,1],"20260108":[-64.0,2],"20260111":[105.04,1],"20260113":[-38.72,1],"20260114":[-31.43,1],"20260115":[42.12,3],"20260126":[128.77,1],"20260211":[-30.72,2],"20260212":[26.92,1],"20260213":[-361.44,5],"20260220":[100.19,1],"20260222":[438.95,4],"20260223":[141.88,1],"20260224":[-45.44,1],"20260301":[354.49,3],"20260302":[-41.25,1],"20260306":[-224.03,4],"20260308":[-57.83,1],"20260312":[-58.04,1],"20260318":[591.7,5],"20260408":[-67.42,1],"20260409":[-2.49,2],"20260415":[-32.55,1],"20260416":[-32.55,1],"20260417":[29.51,5],"20260422":[6.53,4],"20260424":[-66.9,2],"20260429":[78.96,1],"20260430":[-86.28,2],"20260520":[-43.16,1],"20260521":[-95.75,5],"20260527":[80.33,1],"20260528":[104.88,1],"20260605":[110.37,1],"20260608":[111.29,1],"20260609":[129.42,1],"20260610":[381.17,3],"20260617":[-119.12,4],"20260623":[127.0,1],"20260624":[331.16,3],"20260626":[-34.36,1],"20260630":[17.4,1],"20260708":[230.61,3],"20260709":[-42.28,1],"20260710":[-5.55,1],"20260714":[-25.41,1],"20260720":[-36.58,1],"20260724":[-44.49,2],"20260726":[-36.35,1],"20260729":[-48.85,2],"20260810":[-33.85,1],"20260813":[101.32,1],"20260818":[-157.27,5],"20260821":[100.66,1],"20260824":[139.69,1],"20260826":[-118.25,3],"20260901":[274.58,2],"20260904":[-27.33,1],"20260911":[-152.07,4],"20260916":[-32.07,1],"20260922":[-102.04,3],"20260925":[-194.35,6],"20260928":[316.12,3],"20260929":[-26.37,1],"20261006":[-28.19,1],"20261009":[-21.71,1],"20261012":[-114.86,5],"20261014":[66.25,1],"20261015":[-32.47,1],"20261016":[-31.28,1],"20261020":[-58.78,3],"20261021":[-50.8,2],"20261022":[406.01,5],"20261023":[93.68,1],"20261026":[-48.8,2],"20261027":[-88.01,4],"20261030":[181.39,2],"20261102":[-35.43,1],"20261105":[-41.78,1],"20261106":[-46.87,1],"20261110":[-78.88,2],"20261116":[-2.45,1],"20261119":[63.52,1]}},"zaoax":{"from":1764547200,"to":1795093320,"n":395,"won":139,"gw":12368.93,"gl":8726.1,"dd":1202.62,"sys":[[74,25,2126.21,1860.34],[60,23,1983.37,1229.37],[57,18,1509.56,1371.19],[69,27,2618.18,1532.99],[57,19,1798.03,1105.7],[39,15,1163.03,813.09],[39,12,1170.56,813.41]],"days":{"20251202":[-65.89,2],"20251205":[-65.3,4],"20251208":[-18.68,1],"20251209":[-44.02,2],"20251211":[-26.53,1],"20251212":[-89.1,4],"20251215":[-40.86,1],"20251216":[-6.96,4],"20251222":[121.96,2],"20251223":[-29.38,5],"20251224":[-103.24,4],"20251229":[-105.3,3],"20260102":[-57.6,2],"20260106":[126.69,1],"20260107":[-33.84,1],"20260108":[-71.49,5],"20260111":[72.96,1],"20260112":[295.63,4],"20260114":[-27.89,1],"20260116":[-206.77,6],"20260121":[209.6,12],"20260126":[339.55,4],"20260128":[616.54,5],"20260209":[-62.95,1],"20260212":[-320.48,5],"20260218":[-38.31,1],"20260219":[-36.79,1],"20260220":[-73.9,2],"20260222":[545.75,5],"20260223":[117.34,1],"20260224":[-187.42,4],"20260225":[-43.27,1],"20260301":[106.49,1],"20260302":[-56.41,1],"20260310":[-46.5,1],"20260311":[-187.15,4],"20260312":[-142.17,3],"20260318":[680.58,5],"20260319":[307.3,2],"20260320":[119.47,2],"20260323":[-440.8,3],"20260324":[38.68,1],"20260327":[-366.71,5],"20260330":[-135.03,2],"20260401":[787.22,4],"20260402":[-284.69,5],"20260410":[-36.31,2],"20260414":[-102.39,2],"20260416":[53.71,6],"20260422":[-47.99,1],"20260424":[40.72,2],"20260428":[549.1,5],"20260429":[315.85,4],"20260430":[-149.73,5],"20260501":[-108.34,4],"20260505":[49.24,5],"20260506":[-70.25,2],"20260507":[-33.03,1],"20260511":[-16.62,5],"20260515":[82.62,1],"20260519":[120.72,1],"20260521":[28.68,6],"20260526":[-29.66,1],"20260527":[540.11,9],"20260528":[-80.34,2],"20260602":[-57.49,2],"20260604":[-148.43,5],"20260608":[-46.03,1],"20260609":[343.86,3],"20260610":[852.49,6],"20260611":[-275.75,5],"20260623":[-35.1,1],"20260624":[426.88,4],"20260626":[-39.87,1],"20260708":[-84.58,2],"20260709":[-168.17,4],"20260710":[-45.17,2],"20260714":[-53.75,4],"20260715":[-27.58,1],"20260717":[-2.33,3],"20260720":[-42.26,4],"20260722":[253.08,3],"20260723":[-28.36,1],"20260728":[-48.2,2],"20260729":[-89.29,4],"20260802":[-74.52,3],"20260803":[-41.42,3],"20260804":[-96.27,7],"20260805":[207.19,2],"20260807":[115.37,1],"20260810":[-34.13,1],"20260811":[175.54,3],"20260812":[-28.31,1],"20260813":[-56.78,5],"20260818":[-47.68,2],"20260821":[183.43,3],"20260825":[201.33,6],"20260827":[-70.64,2],"20260828":[-34.78,1],"20260901":[154.96,1],"20260902":[92.21,2],"20260903":[-149.33,4],"20260907":[-32.37,1],"20260908":[-31.28,1],"20260909":[-118.61,4],"20260914":[-34.12,1],"20260916":[-324.77,11],"20260918":[-30.13,1],"20260921":[-45.67,2],"20260922":[-126.12,4],"20260924":[81.02,4],"20260925":[-98.54,7],"20260928":[99.83,1],"20260929":[-172.42,5],"20261008":[-84.72,4],"20261009":[-20.77,1],"20261012":[-16.48,3],"20261013":[-34.88,2],"20261014":[132.94,2],"20261015":[-104.64,5],"20261020":[-22.29,1],"20261021":[-34.27,3],"20261023":[470.89,5],"20261027":[-98.87,3],"20261030":[488.71,5],"20261102":[-72.41,2],"20261104":[-30.12,1],"20261105":[-39.24,1],"20261110":[-32.58,1],"20261118":[426.94,6],"20261119":[191.3,4]}},"zcacj":{"from":1764547200,"to":1795093320,"n":321,"won":105,"gw":10791.79,"gl":9213.39,"dd":1734.95,"sys":[[56,19,1755.61,1632.4],[58,17,1876.44,1822.45],[43,15,1594.96,1012.21],[55,16,1764.96,1966.47],[47,18,1779.78,1123.53],[37,12,1163.58,978.93],[25,8,856.47,677.39]],"days":{"20251202":[-33.95,1],"20251205":[-114.85,6],"20251208":[-32.53,1],"20251211":[8.03,3],"20251212":[272.49,6],"20251215":[-65.39,2],"20251216":[-41.43,1],"20251218":[61.29,2],"20251222":[467.79,6],"20251223":[-27.77,1],"20251229":[-175.31,5],"20260107":[-99.3,3],"20260108":[-37.68,1],"20260112":[499.86,5],"20260114":[-31.64,1],"20260115":[-64.47,2],"20260116":[-129.11,4],"20260118":[108.17,1],"20260120":[131.49,2],"20260121":[93.75,3],"20260126":[-246.29,5],"20260128":[373.6,2],"20260202":[-546.95,2],"20260203":[-483.66,2],"20260209":[-194.44,3],"20260210":[-62.95,1],"20260212":[-412.67,7],"20260220":[-34.28,1],"20260222":[327.53,3],"20260223":[141.88,1],"20260224":[-378.72,8],"20260226":[-50.76,1],"20260301":[931.19,7],"20260302":[-127.95,2],"20260311":[-141.26,3],"20260312":[-195.67,4],"20260318":[919.98,6],"20260319":[192.77,1],"20260323":[-138.38,1],"20260327":[-346.48,5],"20260412":[-199.34,2],"20260416":[-109.41,3],"20260419":[-144.08,3],"20260422":[-184.67,4],"20260423":[49.1,2],"20260428":[457.86,5],"20260429":[399.43,5],"20260430":[-42.76,1],"20260505":[-117.44,3],"20260506":[-67.14,2],"20260512":[-178.21,4],"20260515":[108.09,1],"20260520":[-33.78,1],"20260521":[-113.89,3],"20260525":[-46.37,3],"20260527":[49.72,2],"20260528":[14.76,3],"20260604":[-38.45,1],"20260610":[910.09,6],"20260611":[-108.98,2],"20260622":[-114.94,3],"20260623":[125.37,1],"20260624":[573.05,5],"20260626":[-168.66,4],"20260630":[-215.87,6],"20260701":[-127.92,3],"20260708":[-42.2,1],"20260709":[-42.28,1],"20260714":[-117.55,3],"20260717":[-105.46,3],"20260720":[-33.54,1],"20260721":[20.64,1],"20260729":[-66.57,7],"20260804":[-170.24,6],"20260810":[-33.17,1],"20260813":[-98.56,3],"20260814":[-90.56,3],"20260820":[-88.85,2],"20260821":[267.91,2],"20260825":[23.81,3],"20260826":[-255.11,6],"20260901":[199.99,2],"20260903":[-37.02,1],"20260909":[-76.52,2],"20260911":[-77.97,2],"20260914":[295.59,3],"20260916":[-133.53,5],"20260921":[-74.8,2],"20260922":[-24.98,1],"20260925":[-83.54,3],"20260928":[237.19,3],"20260930":[-39.27,1],"20261006":[-195.83,6],"20261008":[-42.64,2],"20261009":[-105.71,4],"20261013":[-44.71,2],"20261014":[132.94,2],"20261015":[-45.84,2],"20261020":[-108.7,5],"20261022":[228.56,3],"20261023":[472.92,5],"20261026":[-56.39,2],"20261027":[-59.94,2],"20261030":[169.78,2],"20261102":[-39.42,1],"20261104":[-30.12,1],"20261112":[266.24,5],"20261116":[102.56,1],"20261117":[-63.85,2],"20261118":[534.2,5],"20261119":[119.47,2]}},"zckcu":{"from":1764547200,"to":1795093320,"n":359,"won":114,"gw":10544.24,"gl":8888.52,"dd":1504.03,"sys":[[62,20,1783.58,1598.67],[56,17,1386.97,1326.34],[52,12,1052.93,1450.26],[58,18,1780.61,1549.47],[50,18,1817.75,1196.64],[53,19,1588.96,1177.96],[28,10,1133.45,589.19]],"days":{"20251204":[-64.55,2],"20251205":[-92.29,5],"20251208":[-43.31,2],"20251209":[-124.45,5],"20251210":[-22.08,1],"20251211":[-52.4,2],"20251212":[264.21,6],"20251216":[-87.36,3],"20251218":[-58.08,2],"20251219":[-40.44,2],"20251222":[390.35,5],"20251224":[-32.01,1],"20260107":[-32.94,1],"20260108":[-81.81,6],"20260109":[-26.44,1],"20260112":[280.37,5],"20260113":[-29.43,1],"20260116":[-80.12,3],"20260121":[244.08,5],"20260125":[356.12,3],"20260126":[128.67,1],"20260203":[98.78,1],"20260206":[-440.47,4],"20260209":[-193.08,3],"20260210":[-57.65,1],"20260212":[-363.63,6],"20260213":[-268.13,4],"20260217":[111.18,1],"20260218":[-152.15,4],"20260219":[-105.56,3],"20260220":[-34.55,1],"20260222":[648.95,6],"20260224":[-93.28,2],"20260225":[-47.9,1],"20260301":[555.48,5],"20260303":[-39.84,1],"20260304":[-96.07,1],"20260305":[-41.9,1],"20260306":[-385.35,7],"20260311":[-236.31,5],"20260312":[-42.27,1],"20260315":[129.01,1],"20260318":[849.15,6],"20260325":[-201.91,4],"20260327":[-78.94,1],"20260329":[-60.55,1],"20260330":[-128.67,2],"20260401":[605.1,3],"20260402":[-74.03,2],"20260407":[-198.74,4],"20260410":[-2.75,1],"20260412":[-74.66,1],"20260415":[-44.21,1],"20260416":[-36.82,1],"20260417":[-70.6,6],"20260419":[-102.48,2],"20260422":[-47.99,1],"20260424":[-38.19,4],"20260428":[239.12,3],"20260429":[78.96,1],"20260430":[-29.06,1],"20260505":[-79.9,2],"20260506":[-67.14,2],"20260511":[-114.26,3],"20260512":[-87.57,2],"20260515":[108.09,1],"20260520":[17.69,1],"20260526":[-30.42,1],"20260527":[180.67,2],"20260528":[159.26,3],"20260604":[-114.14,4],"20260605":[-8.21,1],"20260609":[-47.69,1],"20260610":[597.69,4],"20260611":[14.17,1],"20260617":[-180.56,4],"20260622":[38.89,2],"20260624":[655.44,6],"20260626":[-127.47,3],"20260630":[-37.43,1],"20260702":[98.37,1],"20260706":[-59.42,2],"20260707":[-40.27,2],"20260708":[-42.2,1],"20260709":[-42.38,1],"20260714":[-162.3,5],"20260717":[-103.56,3],"20260720":[31.41,4],"20260722":[254.72,3],"20260723":[-57.36,2],"20260729":[-146.25,6],"20260804":[-61.96,3],"20260811":[315.23,3],"20260812":[-93.41,3],"20260813":[-117.5,4],"20260818":[-197.89,6],"20260819":[-97.43,3],"20260826":[-34.93,3],"20260827":[-69.48,2],"20260828":[482.57,6],"20260901":[154.96,1],"20260902":[131.67,1],"20260903":[51.53,2],"20260909":[-180.06,5],"20260910":[-106.58,3],"20260914":[227.33,5],"20260915":[-117.86,4],"20260916":[-275.11,9],"20260918":[-39.83,1],"20260921":[-148.08,4],"20260925":[-28.68,1],"20260930":[-11.48,1],"20261006":[-34.61,1],"20261007":[85.24,1],"20261009":[0.58,2],"20261012":[-52.26,2],"20261015":[-36.83,1],"20261016":[-27.78,1],"20261019":[-155.42,6],"20261023":[382.07,4],"20261026":[-26.31,1],"20261027":[8.06,2],"20261028":[-100.37,4],"20261030":[366.35,4],"20261102":[-35.43,1],"20261105":[-37.99,1],"20261110":[-130.56,4],"20261112":[378.96,5],"20261117":[-95.8,3],"20261118":[377.93,4],"20261119":[74.95,2]}},"zdadj":{"from":1764547200,"to":1795093320,"n":366,"won":130,"gw":13558.25,"gl":9140.96,"dd":1445.63,"sys":[[58,18,1873.83,1530.06],[68,27,2731.87,1611.91],[71,24,2239.98,1907.23],[49,19,2173.42,1096.54],[39,15,1639.74,876.29],[53,19,2067.91,1333.7],[28,8,831.49,785.23]],"days":{"20251202":[-30.17,1],"20251203":[-32.46,1],"20251205":[-37.24,2],"20251208":[-44.91,2],"20251211":[-52.4,2],"20251212":[366.52,6],"20251215":[-49.07,2],"20251216":[-4.31,1],"20251222":[493.56,6],"20251224":[-135.59,5],"20251229":[-140.46,4],"20260102":[-85.86,2],"20260107":[-65.04,2],"20260108":[-143.52,4],"20260111":[309.49,3],"20260112":[192.29,2],"20260113":[-64.17,2],"20260114":[-31.43,1],"20260115":[-103.82,3],"20260116":[-158.29,6],"20260120":[64.52,1],"20260121":[197.24,2],"20260122":[98.92,1],"20260125":[356.12,3],"20260126":[73.66,2],"20260128":[303.15,2],"20260129":[-98.27,4],"20260204":[-103.71,1],"20260206":[-198.72,2],"20260209":[-62.95,1],"20260212":[-465.33,7],"20260213":[-149.64,2],"20260218":[-116.01,2],"20260219":[-38.16,1],"20260220":[215.23,2],"20260222":[449.07,4],"20260224":[-233.68,5],"20260225":[-133.47,3],"20260226":[-134.34,3],"20260301":[684.9,6],"20260302":[-66.25,1],"20260303":[-67.26,1],"20260311":[-153.59,3],"20260312":[-225.73,4],"20260313":[-38.85,1],"20260315":[243.04,2],"20260318":[891.28,6],"20260319":[391.56,2],"20260320":[-108.66,1],"20260323":[257.49,1],"20260325":[-92.29,1],"20260327":[-282.44,4],"20260402":[-55.33,1],"20260408":[-80.75,1],"20260413":[-50.89,1],"20260414":[-158.54,3],"20260415":[-83.8,2],"20260416":[-73.2,2],"20260417":[-79.19,2],"20260419":[-39.6,1],"20260422":[-40.58,1],"20260428":[796.63,7],"20260429":[78.96,1],"20260430":[-63.55,2],"20260507":[-73.22,2],"20260515":[344.52,3],"20260521":[51.8,3],"20260526":[-149.28,4],"20260527":[99.04,4],"20260528":[64.04,2],"20260603":[-31.1,1],"20260604":[-180.02,6],"20260605":[367.6,3],"20260609":[182.7,3],"20260610":[558.21,4],"20260617":[-66.42,2],"20260623":[300.7,2],"20260624":[715.88,5],"20260626":[-137.82,3],"20260701":[-66.92,2],"20260706":[-57.47,2],"20260707":[62.87,1],"20260708":[25.46,5],"20260709":[-112.57,4],"20260714":[-87.39,5],"20260715":[-70.95,2],"20260720":[-33.54,1],"20260721":[-14.55,1],"20260729":[-175.04,7],"20260804":[-53.49,2],"20260806":[-206.06,5],"20260810":[103.95,2],"20260811":[-30.56,1],"20260813":[-88.27,4],"20260818":[-235.11,8],"20260819":[-31.48,1],"20260821":[217.05,2],"20260824":[362.05,3],"20260826":[-87.31,2],"20260827":[-108.8,3],"20260828":[-34.78,1],"20260901":[154.96,1],"20260903":[-37.02,1],"20260909":[-106.75,4],"20260911":[-79.94,2],"20260914":[225.31,5],"20260916":[-63.26,3],"20260918":[-30.13,1],"20260921":[-113.49,5],"20260924":[70.35,1],"20260928":[439.01,5],"20260929":[-70.2,2],"20261001":[-60.52,2],"20261002":[-152.83,5],"20261006":[-134.85,5],"20261008":[-27.46,1],"20261009":[-46.64,2],"20261013":[-26.67,1],"20261014":[66.69,1],"20261015":[-130.68,6],"20261016":[-17.75,2],"20261020":[-48.42,2],"20261022":[405.1,5],"20261023":[286.48,3],"20261026":[-26.31,1],"20261027":[-61.78,2],"20261103":[-31.8,1],"20261104":[-169.06,5],"20261110":[-189.78,5],"20261112":[376.5,5],"20261118":[770.5,7],"20261119":[133.92,2]}},"zdkdu":{"from":1764547200,"to":1795093320,"n":330,"won":113,"gw":11937.95,"gl":7335.95,"dd":1524.74,"sys":[[58,16,1616.74,1327.9],[47,19,2197.06,913.03],[50,17,1450.64,1268.0],[53,19,2129.63,1136.49],[44,14,1444.96,987.11],[46,20,2322.95,946.36],[32,8,775.97,757.06]],"days":{"20251202":[-34.03,1],"20251204":[-36.8,1],"20251205":[-136.79,7],"20251208":[-128.05,5],"20251211":[7.21,3],"20251212":[-11.96,5],"20251215":[-40.86,1],"20251218":[276.11,3],"20251219":[-40.44,2],"20251222":[575.11,7],"20251223":[-24.43,1],"20251229":[-67.19,2],"20260107":[-66.17,2],"20260108":[-68.18,2],"20260111":[360.59,3],"20260112":[210.5,2],"20260114":[-156.08,5],"20260116":[-134.89,4],"20260118":[108.17,1],"20260120":[66.97,1],"20260121":[206.21,8],"20260123":[-49.79,1],"20260125":[356.12,3],"20260126":[87.79,2],"20260128":[542.96,3],"20260212":[-504.2,7],"20260219":[-68.76,2],"20260220":[337.93,3],"20260222":[455.07,4],"20260224":[-281.31,6],"20260225":[-84.96,2],"20260226":[-167.16,3],"20260301":[415.91,3],"20260302":[-125.84,2],"20260303":[-63.78,1],"20260311":[-141.8,3],"20260312":[-116.78,2],"20260317":[-54.83,1],"20260318":[763.58,6],"20260319":[192.77,1],"20260320":[-73.3,1],"20260323":[248.7,1],"20260327":[-156.98,2],"20260416":[-33.19,1],"20260423":[-28.93,1],"20260428":[522.99,6],"20260429":[83.58,1],"20260430":[-60.62,2],"20260501":[-159.13,6],"20260506":[-132.4,4],"20260510":[-171.56,4],"20260511":[-39.56,1],"20260515":[334.93,3],"20260518":[-46.72,1],"20260521":[-164.15,5],"20260524":[-142.25,4],"20260525":[-53.05,3],"20260527":[255.91,3],"20260528":[153.29,3],"20260604":[-144.46,5],"20260605":[538.11,5],"20260608":[-46.03,1],"20260609":[-47.69,1],"20260610":[878.04,6],"20260617":[-21.73,3],"20260622":[-35.22,1],"20260623":[209.67,2],"20260624":[671.71,6],"20260630":[-72.85,2],"20260701":[-163.47,5],"20260710":[-45.72,2],"20260713":[267.71,4],"20260714":[-73.72,2],"20260715":[-40.08,1],"20260716":[106.51,1],"20260720":[-70.3,2],"20260721":[-29.9,3],"20260729":[-121.46,5],"20260804":[-172.08,6],"20260810":[-33.17,1],"20260813":[70.26,2],"20260814":[-14.84,3],"20260818":[-187.48,6],"20260824":[102.18,1],"20260825":[61.61,2],"20260826":[-43.66,1],"20260909":[-38.27,1],"20260914":[98.53,1],"20260916":[-163.64,5],"20260921":[-99.33,3],"20260922":[-126.66,5],"20260925":[-216.87,7],"20260928":[175.42,2],"20260929":[-34.21,1],"20261001":[-124.99,4],"20261002":[-35.81,1],"20261006":[-173.8,5],"20261008":[-27.94,1],"20261009":[-133.52,5],"20261014":[66.69,1],"20261015":[-113.93,5],"20261019":[-4.51,1],"20261020":[-111.45,5],"20261022":[147.44,2],"20261023":[96.13,1],"20261026":[-26.31,1],"20261027":[-46.21,2],"20261030":[642.36,6],"20261102":[-41.46,1],"20261103":[-52.88,2],"20261112":[86.49,1],"20261117":[-36.65,1],"20261118":[546.14,6],"20261119":[113.82,2]}},"zeaej":{"from":1764547200,"to":1795093320,"n":317,"won":117,"gw":12063.47,"gl":7898.47,"dd":1142.06,"sys":[[47,18,1765.37,1199.13],[52,17,1813.74,1278.96],[45,15,1604.45,1210.56],[51,20,1991.61,1217.98],[39,16,1579.36,942.48],[56,20,2200.54,1377.96],[27,11,1108.4,671.39]],"days":{"20251202":[-30.17,1],"20251205":[-57.09,3],"20251208":[-53.77,2],"20251209":[-31.57,2],"20251211":[7.21,3],"20251212":[118.07,4],"20251215":[-24.54,1],"20251218":[461.21,5],"20251222":[312.05,4],"20251223":[71.43,1],"20251229":[-135.86,4],"20260107":[-33.23,1],"20260108":[3.25,6],"20260111":[72.96,1],"20260112":[384.44,4],"20260116":[-96.3,4],"20260120":[60.47,1],"20260121":[-167.67,9],"20260123":[-49.79,1],"20260126":[-107.11,6],"20260128":[700.16,4],"20260209":[-125.89,2],"20260210":[-62.95,1],"20260212":[-220.56,3],"20260217":[-88.86,2],"20260218":[-210.57,4],"20260220":[-106.66,3],"20260222":[442.51,4],"20260223":[117.34,1],"20260225":[-88.48,2],"20260226":[-103.65,2],"20260301":[518.02,4],"20260302":[-56.41,1],"20260303":[-103.62,2],"20260310":[-46.5,1],"20260311":[-139.49,3],"20260312":[-58.83,1],"20260317":[-55.65,1],"20260318":[931.59,6],"20260319":[279.08,2],"20260323":[-139.72,1],"20260327":[-293.56,4],"20260401":[420.55,2],"20260402":[-61.38,1],"20260412":[-497.34,5],"20260413":[-50.89,1],"20260415":[-132.15,3],"20260416":[-67.99,2],"20260417":[-41.0,1],"20260419":[-108.89,2],"20260422":[-90.14,2],"20260424":[-79.55,2],"20260428":[535.81,5],"20260429":[241.5,3],"20260505":[-61.75,2],"20260506":[-98.9,3],"20260510":[-46.55,1],"20260511":[-10.85,1],"20260512":[-46.72,1],"20260515":[108.09,1],"20260520":[-120.92,3],"20260525":[-46.37,3],"20260526":[-35.04,1],"20260527":[179.79,2],"20260528":[219.69,5],"20260603":[-63.34,2],"20260604":[-193.58,6],"20260605":[208.26,2],"20260608":[-46.03,1],"20260609":[125.02,4],"20260610":[593.59,4],"20260622":[-112.96,3],"20260624":[906.72,8],"20260626":[-57.47,1],"20260630":[-73.88,2],"20260701":[-32.65,1],"20260708":[-42.2,1],"20260709":[-42.38,1],"20260714":[-112.66,3],"20260715":[-39.59,1],"20260716":[106.51,1],"20260717":[0.94,4],"20260720":[-35.14,1],"20260721":[-48.14,3],"20260723":[-28.75,1],"20260729":[-177.75,7],"20260802":[-24.21,1],"20260804":[-27.73,1],"20260805":[207.19,2],"20260807":[115.37,1],"20260810":[-67.3,2],"20260811":[94.46,1],"20260813":[-50.72,3],"20260818":[-60.9,2],"20260825":[109.65,1],"20260826":[-39.21,1],"20260901":[96.39,1],"20260902":[131.67,1],"20260909":[-141.47,4],"20260911":[-225.98,5],"20260914":[-34.12,1],"20260916":[-169.03,6],"20260918":[-60.27,2],"20260921":[-110.11,3],"20260922":[-64.71,2],"20260924":[135.5,2],"20260925":[-29.55,1],"20260928":[407.7,5],"20261006":[-78.43,2],"20261007":[-19.94,1],"20261008":[-59.8,3],"20261009":[-70.68,3],"20261014":[-36.83,1],"20261015":[-58.34,2],"20261020":[-22.29,1],"20261022":[287.73,4],"20261023":[377.19,4],"20261026":[-26.31,1],"20261027":[-56.55,3],"20261030":[596.78,6],"20261103":[-25.94,1],"20261110":[-159.49,4],"20261117":[-36.86,1],"20261118":[563.81,5],"20261119":[63.52,1]}}};
+let RS = null;
+const st = () => (live && live.st) || null;
+const online = () => { const s = st(); return !!s && Date.now() - num(s.t) < 150000; };
+async function loadAccs() {
+  if (!ready()) return;
+  const r = await req("GET", "/acc.json?shallow=true");
+  if (!r.ok) { conn.err = r.status === 401 || r.status === 403 ? "e_ref" : "e_net"; conn.tried = true; return; }
+  accs = r.data && typeof r.data === "object" ? Object.keys(r.data).sort() : [];
+  conn.tried = true; conn.err = accs.length ? "" : "e_none";
+  if (accs.length && accs.indexOf(cur) < 0) {
+    cur = accs[0];
+    if (accs.length > 1) {                                   // several accounts: the one that wrote last
+      let best = -1;
+      for (const a of accs) { const x = await req("GET", "/acc/" + encodeURIComponent(a) + "/live/st/t.json"); if (x.ok && num(x.data) > best) { best = num(x.data); cur = a; } }
+    }
+  }
+}
+async function loadLive() {
+  if (!ready() || !cur) return;
+  const r = await req("GET", "/acc/" + encodeURIComponent(cur) + "/live.json");
+  if (!r.ok) { conn.err = r.status === 401 || r.status === 403 ? "e_ref" : "e_net"; return; }
+  conn.err = ""; conn.got = Date.now();
+  if (r.data && r.data.st) live = r.data;
+  const s = st(), k = s ? [s.n, (live.open || []).length, s.day, s.all].join("|") : "";
+  if (s && k !== histKey) { histKey = k; loadHist(); }
+  if (s && num(s.tst) > 0 && num(s.tst) !== testT) { testT = num(s.tst); loadTest(); }
+}
+async function loadTest() {
+  if (!ready() || !cur) return;
+  const r = await req("GET", "/acc/" + encodeURIComponent(cur) + "/test.json");
+  if (r.ok) { test = r.data && typeof r.data === "object" ? r.data : null; render(); }
+}
+async function loadHist() {
+  if (!ready() || !cur) return;
+  const r = await req("GET", "/acc/" + encodeURIComponent(cur) + "/hist.json");
+  if (r.ok) { hist = r.data || {}; render(); }
+}
+const mark = () => { if (ready()) req("PUT", "/in/w.json?print=silent", Date.now()); };       // "I am looking": the EA then sends every few seconds
+//--- drawing ------------------------------------------------------------------------------------------------------------------
+const SRC = {"zt1":{"pk":["U-AD","AE-AN","AO-AX","A-J","K-T"],"ntr":3,"tot":"3,000","small":30,"name":"ZONE 3K","mg":0,"off":0},"zt8":{"pk":["U-AD","AE-AN","AO-AX","CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ"],"ntr":8,"tot":"8,000","small":75,"name":"ZONE 8K","mg":10,"off":0},"zc5":{"pk":["CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ"],"ntr":5,"tot":"5,000","small":50,"name":"ZONE C5","mg":20,"off":1},"zuad":{"pk":["U-AD"],"ntr":1,"tot":"1,000","small":10,"name":"ZONE UAD","mg":30,"off":1},"zaean":{"pk":["AE-AN"],"ntr":1,"tot":"1,000","small":9,"name":"ZONE AEAN","mg":40,"off":1},"zaoax":{"pk":["AO-AX"],"ntr":1,"tot":"1,000","small":11,"name":"ZONE AOAX","mg":50,"off":1},"zcacj":{"pk":["CA-CJ"],"ntr":1,"tot":"1,000","small":8,"name":"ZONE CACJ","mg":60,"off":1},"zckcu":{"pk":["CK-CU"],"ntr":1,"tot":"1,000","small":9,"name":"ZONE CKCU","mg":70,"off":1},"zdadj":{"pk":["DA-DJ"],"ntr":1,"tot":"1,000","small":9,"name":"ZONE DADJ","mg":80,"off":1},"zdkdu":{"pk":["DK-DU"],"ntr":1,"tot":"1,000","small":12,"name":"ZONE DKDU","mg":90,"off":1},"zeaej":{"pk":["EA-EJ"],"ntr":1,"tot":"1,000","small":11,"name":"ZONE EAEJ","mg":100,"off":1}};
+let node = SRC[LS.get("zt.node", "zt1")] ? LS.get("zt.node", "zt1") : "zt1", PK = SRC[node].pk, NTR = SRC[node].ntr;
+const SN = ["P60", "P40", "P30", "X60", "P60b", "P20", "P60c"];
+RS = RSA[node];
+function put(id, html) { if (last[id] !== html) { last[id] = html; const e = $(id); if (e) e.innerHTML = html; } }
+function bar(b, s, thin) {
+  const t = b + s; if (!(t > 0)) return '<div class="bar' + (thin ? " thin" : "") + '"></div>';
+  const pb = Math.round(100 * b / t);
+  return '<div class="bar' + (thin ? " thin" : "") + '"><div class="b" style="width:' + pb + '%">' + (thin || pb < 12 ? "" : "BUY " + pb + "%") + '</div><div class="s" style="width:' + (100 - pb) + '%">' + (thin || pb > 88 ? "" : "SELL " + (100 - pb) + "%") + "</div></div>";
+}
+function vStatus() {
+  const s = st(); if (!s) return "";
+  const on = online(), pk = live.pk || [], age = Math.max(0, Math.round((Date.now() - num(s.t)) / 1000));
+  let head, cls;
+  if (!on) { head = T("st_off"); cls = "dn"; } else if (num(s.on) !== 1) { head = T("st_pause"); cls = "am"; } else if (num(s.rdy) !== 1) { head = T("st_wait"); cls = "am"; } else { head = T("st_run"); cls = "up"; }
+  let chips = "";
+  for (let i = 0; i < PK.length; i++) {
+    const p = pk[i] || [0, 0, 0, 0, 0], ok = on && num(p[0]) === 1;
+    chips += '<span class="chip"><span class="dot ' + (ok ? "ok" : (i < NTR ? "bad" : "")) + '"></span>' + N(PK[i]) + (i >= NTR ? ' <span class="mut">' + T("s_look") + "</span>" : "") + "</span>";
+  }
+  const no = (live.open || []).length, can = on && num(s.btn) === 1 && num(s.lock) !== 1;
+  let h = '<div class="card"><div class="lbl"><span>' + N(esc(s.sym || "")) + " &middot; " + T("f_lot") + " " + N(fmt(s.lot, 2)) + "</span>" +
+    (accs.length > 1 ? '<select class="acc" id="selacc">' + accs.map((a) => '<option value="' + esc(a) + '"' + (a === cur ? " selected" : "") + ">" + esc(a) + "</option>").join("") + "</select>" : "<span>" + T("f_acc") + " " + N(esc(s.acc || cur)) + "</span>") + "</div>" +
+    '<div class="big ' + cls + '">' + head + "</div>" + (on ? "" : '<div class="small">' + T("since", { t: N(age < 3600 ? Math.round(age / 60) + " min" : Math.round(age / 3600) + " h") }) + "</div>") +
+    '<div class="sens">' + chips + "</div>";
+  if (s.msg) h += '<div class="note">' + T("last") + ':<div class="ltr">' + esc(s.msg) + "</div></div>";
+  h += '<div class="btns">' + (num(s.on) === 1 ? '<button class="btn" data-op="pause"' + (can ? "" : " disabled") + ">" + T("b_pause") + "</button>" : '<button class="btn pri" data-op="resume"' + (can ? "" : " disabled") + ">" + T("b_resume") + "</button>") +
+    '<button class="btn warn" data-op="closeall"' + (can && no > 0 ? "" : " disabled") + ">" + T("b_close") + (no > 0 ? " (" + no + ")" : "") + "</button></div>";
+  h += '<div class="lotr"><span class="ll">LOT</span><button class="lb" data-lot="lotdn10"' + (can ? "" : " disabled") + '>&minus;0.10</button><button class="lb" data-lot="lotdn"' + (can ? "" : " disabled") + '>&minus;0.01</button><b>' + N(fmt(s.lot, 2)) +
+    '</b><button class="lb" data-lot="lotup"' + (can ? "" : " disabled") + '>+0.01</button><button class="lb" data-lot="lotup10"' + (can ? "" : " disabled") + '>+0.10</button></div><div class="small">The next trade of ' + SRC[node].name + ' uses this lot. Open trades are not changed.</div>';
+  if (on && num(s.btn) !== 1) h += '<div class="note">' + T("btnoff") + "</div>"; else if (on && num(s.lock) === 1) h += '<div class="note">' + T("locked") + "</div>";
+  return h + "</div>";
+}
+function vAgree() {
+  const s = st(); if (!s) return "";
+  const pk = live.pk || [], on = online(), cb = num(s.cb), cs = num(s.cs), tot = cb + cs, need = num(s.need), pin = num(s.in);
+  let h = '<div class="card"><div class="lbl"><span>' + T("ag_t") + "</span><span>" + (num(s.hT) > 0 ? T("ag_hour", { t: N(hm(s.hT)) }) : "") + "</span></div>";
+  h += '<div class="small" style="margin-bottom:5px">' + T("intr", { a: N(fmt(tot, 0)), tot: SRC[node].tot }) + "</div>" + bar(cb, cs, false);
+  let msg, cls = "am";
+  if (!(num(s.hT) > 0)) msg = T("no_h");
+  else if (tot < need) msg = T("no_n", { n: fmt(tot, 0), need: fmt(need, 0) });
+  else if (cb / tot * 100 >= pin) { msg = T("ok_b"); cls = "cb"; }
+  else if (cs / tot * 100 >= pin) { msg = T("ok_s"); cls = "cs"; }
+  else msg = T("no_a", { x: fmt(Math.max(cb, cs) / Math.max(tot, 1) * 100, 0), in: fmt(pin, 0) });
+  h += '<div class="row"><b class="' + cls + '">' + msg + "</b></div>";
+  h += '<div class="tbl"><div class="h n">' + T("pack") + '</div><div class="h">' + T("inb") + '</div><div class="h">' + T("ins") + '</div><div class="h">' + T("pb") + '</div><div class="h">' + T("ps") + "</div>";
+  const row = (name, b, s2, sub, cls2, dead) => {
+    const t = b + s2, c = cls2 ? " " + cls2 : "";
+    if (dead) return '<div class="n' + c + '">' + name + '</div><div class="mut' + c + '" style="grid-column:span 4">' + T("s_offx") + "</div>";
+    return '<div class="n' + c + '">' + name + (sub ? '<div class="small mut" style="font-weight:400">' + sub + "</div>" : "") + '</div><div class="' + c + '">' + N(fmt(b, 0), "cb") + '</div><div class="' + c + '">' + N(fmt(s2, 0), "cs") + '</div><div class="' + c + '">' +
+      N(t > 0 ? Math.round(100 * b / t) + "%" : "-", "cb") + '</div><div class="' + c + '">' + N(t > 0 ? (100 - Math.round(100 * b / t)) + "%" : "-", "cs") + "</div>";
+  };
+  let b3 = 0, s3 = 0, n3 = 0, b5 = 0, s5 = 0, n5 = 0, k5 = 0;
+  for (let i = 0; i < PK.length; i++) {
+    const p = pk[i] || [0, 0, 0, 0, 0], ok = on && num(p[0]) === 1 && num(p[3]) > 0, b = num(p[1]), s2 = num(p[2]), nn = num(p[4]) || (node === "zt1" && i === 3 ? 979 : 1000);
+    if (i === NTR) h += row(T("tr3"), b3, s3, T("sys", { n: N(fmt(n3, 0)) }), "t", n3 === 0);
+    h += row(N(PK[i]), b, s2, i >= NTR ? T("s_look2") : "", "", !ok);
+    if (ok) { if (i < NTR) { b3 += b; s3 += s2; n3 += nn; } b5 += b; s5 += s2; n5 += nn; k5++; }
+  }
+  h += row(T("all5", { n: k5 }), b5, s5, T("sys", { n: N(fmt(n5, 0)) }), "t", k5 === 0) + "</div>";
+  if (k5 > 0) h += '<div style="margin-top:9px">' + bar(b5, s5, false) + "</div>";
+  h += '<div class="note">' + T("rule", { in: fmt(pin, 0), need: fmt(need, 0), tot: SRC[node].tot }) + (node === "zt1" ? "<br>" + T("look") + " " + T("aj") : "<br>" + T("look8", { name: SRC[node].name, tot: SRC[node].tot })) + "</div>";
+  return h + "</div>";
+}
+function vZones() {
+  const s = st(); if (!s) return "";
+  const z = (live.zones || []).filter(Boolean).slice().sort((a, b) => num(b.t) - num(a.t)), dg = num(s.dg) || 2, bid = num(s.bid);
+  let h = '<div class="card"><div class="lbl"><span>' + T("z_t") + "</span><span>" + N(z.length) + "</span></div>";
+  if (!z.length) return h + '<div class="small">' + T("z_none", { k: SRC[node].small }) + "</div></div>";
+  for (const q of z) {
+    const buy = num(q.s) > 0, k = num(q.k), stt = num(q.st), age = Math.max(0, Math.round((num(s.srvT) - num(q.t)) / 3600)), d = bid > 0 ? bid - num(q.p) : 0;
+    h += '<div class="item"><div class="i1"><span><span class="pill ' + (buy ? "b" : "s") + '">' + (buy ? T("z_b") : T("z_s")) + "</span> " + N(fmt(q.p, dg), "big") + '</span><span class="pill g">' + (k >= 60 ? T("z_big") : k >= 40 ? T("z_mid") : k >= 30 ? T("z_small") : "mini") + "</span></div>" +
+      '<div class="i2">' + T("z_n", { n: N(fmt(q.g, 0)) }) + " &middot; " + T("z_born", { t: N(hm(q.t)), h: N(age) }) + "<br>" + T("z" + (stt >= 0 && stt <= 3 ? stt : 0)) +
+      (num(q.b) === 1 ? " &middot; " + T("z_brk") : "") + (num(q.n) > 0 ? " &middot; " + T("z_ent", { n: N(fmt(q.n, 0)) }) : "") +
+      (bid > 0 ? "<br>" + T("z_dist", { d: N(sgn(d, dg) + (num(q.a) > 0 ? " (" + fmt(Math.abs(d) / num(q.a), 1) + " ATR)" : "")) }) : "") + "</div></div>";
+  }
+  return h + "</div>";
+}
+function vOpen() {
+  const s = st(); if (!s) return "";
+  const o = (live.open || []).filter(Boolean), dg = num(s.dg) || 2, cv = num(s.cv) > 0 ? num(s.cv) : 100;
+  let h = '<div class="card"><div class="lbl"><span>' + T("o_t") + "</span><span>" + (o.length ? money(s.fl) : N("0")) + "</span></div>";
+  if (!o.length) return h + '<div class="small">' + T("o_none") + "</div></div>";
+  for (const q of o) {
+    const buy = num(q.s) > 0, l = num(q.l), held = Math.max(0, Math.round((num(s.srvT) - num(q.t)) / 3600));
+    const rs = num(q.rs) !== 0 ? num(q.rs) : (num(q.sl) > 0 ? -Math.abs(num(q.p) - num(q.sl)) * l * cv : 0), rt = num(q.rt) !== 0 ? num(q.rt) : (num(q.tp) > 0 ? Math.abs(num(q.tp) - num(q.p)) * l * cv : 0);
+    h += '<div class="item"><div class="i1"><span><span class="pill ' + (buy ? "b" : "s") + '">' + (buy ? "BUY" : "SELL") + "</span> <b>" + N(SN[num(q.y)] || "?") + "</b> " + N(fmt(l, 2), "mut") + '</span><span class="big">' + money(q.pl) + "</span></div>" +
+      '<div class="i2">' + T("o_in") + " " + N(fmt(q.p, dg)) + " &middot; " + N(dm(q.t)) + " &middot; " + T("o_held", { h: N(held) }) + '<div class="lr">SL ' + fmt(q.sl, dg) + ' &nbsp;&rarr;&nbsp; <span class="dn">&asymp; ' + sgn(rs, 0) + '</span></div><div class="lr">TP ' + fmt(q.tp, dg) + ' &nbsp;&rarr;&nbsp; <span class="up">&asymp; ' + sgn(rt, 0) + "</span></div></div></div>";
+  }
+  return h + "</div>";
+}
+function vResult() {
+  const s = st(); if (!s) return "";
+  const n = num(s.n), cur2 = esc(s.cur || "");
+  let h = '<div class="card"><div class="lbl"><span>' + T("r_t") + "</span><span>" + N(cur2) + '</span></div><div class="grid4">';
+  const kpi = (k, v, sub) => '<div class="kpi"><div class="k">' + k + '</div><div class="v">' + money(v) + "</div>" + (sub ? '<div class="k">' + sub + "</div>" : "") + "</div>";
+  h += kpi(T("r_day"), s.day, T("r_tr", { n: N(fmt(s.nd, 0)) })) + kpi(T("r_wk"), s.wk, "") + kpi(T("r_mon"), s.mon, "") +
+    kpi(T("r_all"), s.all, T("r_tr", { n: N(fmt(n, 0)) }) + (n > 0 ? " &middot; " + T("r_won", { p: N(fmt(100 * num(s.won) / n, 0)) }) : "")) + "</div>";
+  // the calendar: LIVE (this account's closed trades) / BROKER 90 DAYS (the EA's test on this broker) / TEST 12 MONTHS (research)
+  const md = calMode, now = new Date(num(s.srvT) * 1000), thisM = now.getUTCFullYear() + p2(now.getUTCMonth() + 1);
+  const mk = (sec) => { const d = new Date(num(sec) * 1000); return d.getUTCFullYear() + p2(d.getUTCMonth() + 1); };
+  const dmy = (sec) => { const d = new Date(num(sec) * 1000); return d.getUTCDate() + " " + T("mon")[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
+  h += '<div class="seg">' + [0, 1, 2].map((k) => '<button class="sg m' + k + (k === md ? " on" : "") + '" data-cm="' + k + '"><span class="sd"></span><span>' + T("cm" + k) + "</span></button>").join("") + "</div>";
+  let days = {}, firstM = thisM, lastM = thisM, info = "", sc = 1, has = true;
+  if (md === 0) {
+    days = (hist && hist.days) || {}; const keys = Object.keys(days).sort(); firstM = keys.length ? keys[0].slice(0, 6) : thisM;
+    info = '<div class="msum">' + T("k_live") + "</div>";
+  } else if (md === 1) {
+    if (test && test.days && num(test.to) > 0) {
+      sc = num(test.lot) > 0 && num(s.lot) > 0 ? num(s.lot) / num(test.lot) : 1; days = test.days; firstM = mk(test.from); lastM = mk(num(test.to) - 60);
+      info = sumLine('<span class="k1">' + T("k_brk", { a: dmy(test.from), b: dmy(num(test.to) - 60) }) + "</span>", test, sc) +
+        '<div class="msum">' + T("k_made", { t: N(dm(test.made)) }) + (num(test.open) > 0 ? " &middot; " + T("k_open", { n: N(fmt(test.open, 0)) }) : "") + "</div>";
+    } else { has = false; info = '<div class="msum"><b>' + T("k_none") + "</b><br>" + (s.tq ? esc(s.tq) : T("k_need")) + "</div>"; }
+  } else {
+    sc = (num(s.lot) > 0 ? num(s.lot) / 0.01 : 1) * (num(s.cv) > 0 ? num(s.cv) / 100 : 1);
+    days = RS.days; firstM = mk(RS.from); lastM = mk(num(RS.to) - 60);
+    info = sumLine('<span class="k2">' + T("k_res", { a: dmy(RS.from), b: dmy(num(RS.to) - 60) }) + "</span>", RS, sc);
+  }
+  if (lastM < firstM) lastM = firstM;
+  calM = calMs[md];
+  if (!calM || calM > lastM || calM < firstM) calM = lastM;
+  calMs[md] = calM;
+  h += info;
+  if (has) {
+    const y = +calM.slice(0, 4), m = +calM.slice(4, 6), dim = new Date(Date.UTC(y, m, 0)).getUTCDate(), off = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+    let sum = 0, cnt = 0, cells = "";
+    for (let i = 0; i < off; i++) cells += '<div class="d x"></div>';
+    for (let d = 1; d <= dim; d++) {
+      const v = days[calM + p2(d)], pl = v ? num(v[0]) * sc : 0, nt = v ? num(v[1]) : 0;
+      if (v) { sum += pl; cnt += nt; }
+      cells += '<div class="d' + (v ? (pl >= 0 ? " p" : " m") + (md > 0 ? " v" : "") : "") + '">' + d + (v ? "<b>" + sgn(pl, 0) + "</b>" : "") + "</div>";
+    }
+    h += '<div class="calh"><button class="ib" data-cal="-1"' + (calM <= firstM ? " disabled" : "") + '>&lsaquo;</button><span class="small"><b>' + N(y + "-" + p2(m)) + "</b> &middot; " + money(sum) + " &middot; " + N(cnt) + '</span><button class="ib" data-cal="1"' + (calM >= lastM ? " disabled" : "") + ">&rsaquo;</button></div>" +
+      '<div class="cal k' + md + '">' + T("wd").map((w) => '<div class="wd">' + w + "</div>").join("") + cells + "</div>";
+  }
+  if (md === 1 && has) h += sysTable(test.sys, sc) + '<div class="note">' + T("k_bnote") + "</div>";
+  if (md === 2) h += sysTable(RS.sys, sc) + '<div class="note">' + T("k_rnote", { l: N(fmt(s.lot, 2)) }) + "</div>";
+  return h + "</div>";
+}
+// one line of a test: trades, won, profit factor, net, biggest drop (sc = money of the research numbers on this account)
+function sumLine(title, o, sc) {
+  const n = num(o.n), gl = num(o.gl);
+  return '<div class="msum"><b>' + title + "</b><br>" + T("k_line", { n: N(fmt(n, 0)), w: N(n > 0 ? Math.round(100 * num(o.won) / n) : 0), pf: N(gl > 0 ? fmt(num(o.gw) / gl, 2) : "-"),
+    net: money((num(o.gw) - gl) * sc), dd: N(fmt(num(o.dd) * sc, 2)) }) + "</div>";
+}
+function sysTable(sys, sc) {
+  if (!sys || !sys.length) return "";
+  let h = '<div class="tbl t5"><div class="h n">' + T("k_sys") + '</div><div class="h">' + T("k_tr") + '</div><div class="h">' + T("k_won") + '</div><div class="h">' + T("k_pf") + '</div><div class="h">' + T("k_net") + "</div>";
+  for (let i = 0; i < SN.length; i++) {
+    const r = sys[i] || [0, 0, 0, 0], n = num(r[0]), gw = num(r[2]) * sc, gl = num(r[3]) * sc, nt = gw - gl;
+    h += '<div class="n">' + N(SN[i]) + "</div><div>" + N(fmt(n, 0)) + "</div><div>" + N(n > 0 ? Math.round(100 * num(r[1]) / n) + "%" : "-") + "</div><div>" + N(gl > 0 ? fmt(gw / gl, 2) : "-") +
+      "</div><div>" + N(sgn(nt, 0), nt > 0.5 ? "up" : nt < -0.5 ? "dn" : "") + "</div>";
+  }
+  return h + "</div>";
+}
+function vClosed() {
+  const s = st(); if (!s) return "";
+  const l = ((hist && hist.list) || []).filter(Boolean), dg = num(s.dg) || 2;
+  let h = '<div class="card"><div class="lbl"><span>' + T("c_t") + "</span><span>" + N(l.length) + "</span></div>";
+  if (!l.length) return h + '<div class="small">' + T("c_none") + "</div></div>";
+  for (const q of l) {
+    const buy = num(q.s) > 0, r = num(q.r), why = r === 4 || r === 5 || r === 3 || r === 6 ? T("why" + r) : T("why0");
+    h += '<div class="item"><div class="i1"><span><span class="pill ' + (buy ? "b" : "s") + '">' + (buy ? "BUY" : "SELL") + "</span> <b>" + N(SN[num(q.y)] || "?") + '</b> <span class="pill g">' + why + "</span></span><b>" + money(q.pl) + "</b></div>" +
+      '<div class="i2">' + N(dm(q.t)) + " &middot; " + N(fmt(q.l, 2)) + (num(q.p) > 0 ? " &middot; " + N(fmt(q.p, dg) + " &rarr; " + fmt(q.c, dg)) : " &middot; " + N(fmt(q.c, dg))) + "</div></div>";
+  }
+  return h + "</div>";
+}
+function vFoot() {
+  const s = st(); if (!s) return "";
+  const g = s.sig || [];
+  return '<div class="note" style="text-align:center">' + T("f_bal") + " " + N(fmt(s.bal, 2)) + " &middot; " + T("f_eq") + " " + N(fmt(s.eq, 2)) + " " + N(esc(s.cur || "")) + "<br>" +
+    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.v || "?")) + "</div>";
+}
+//--- all the zone sources: state, lot and the last 90 days on this broker (two small requests a source, once a minute) -------
+let ov = {};
+const baseN = (k) => String(cfg.db).trim().replace(/\/+$/, "") + "/tbfe/" + encodeURIComponent(cleanKey(cfg.key)) + "/" + k;
+async function getN(k, path) {
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
+  try { const r = await fetch(baseN(k) + path, { cache: "no-store", signal: ctl.signal }); return r.ok ? await r.json() : null; } catch (e) { return null; } finally { clearTimeout(tm); }
+}
+async function loadOv() {
+  if (!ready() || !cur) return;
+  const a = encodeURIComponent(cur);
+  for (const k of Object.keys(SRC)) {
+    const s1 = await getN(k, "/acc/" + a + "/live/st.json"), t1 = await getN(k, "/acc/" + a + "/test.json");
+    ov[k] = { st: s1 && typeof s1 === "object" ? s1 : null, te: t1 && typeof t1 === "object" && num(t1.to) > 0 ? { n: num(t1.n), gw: num(t1.gw), gl: num(t1.gl), dd: num(t1.dd), lot: num(t1.lot) } : null };
+    render();
+  }
+}
+const META = { zt1: ["PRIME", 5, "Best system in every test. Turn ON first."], zt8: ["TITAN", 4, "Second best. Add it after PRIME."], zaean: ["ATLAS", 3, "Runs with PRIME (choice B): calmer months together."], zeaej: ["ORION", 3, "Extra. Demo first."],
+  zdadj: ["FALCON", 3, "Extra. Demo first."], zdkdu: ["VEGA", 3, "Extra. Demo first."], zaoax: ["NOVA", 3, "Extra. Demo first."], zc5: ["FUSION", 2, "Weak for its risk. Demo only. Never with the ComboZoneTrader EA."],
+  zuad: ["SCOUT", 2, "Weak for its risk. Demo only."], zckcu: ["ECHO", 1, "Weakest group. Keep OFF."], zcacj: ["FLINT", 1, "Weakest group. Keep OFF."] };
+const ORDER = ["zt1", "zaean"];
+const stars = (n) => '<span class="star">' + "&#9733;".repeat(n) + '</span><span class="star0">' + "&#9733;".repeat(5 - n) + "</span>";
+function selNode(k) {
+  node = k; LS.set("zt.node", k); PK = SRC[k].pk; NTR = SRC[k].ntr; RS = RSA[k]; accs = []; live = null; hist = null; histKey = ""; test = null; testT = -1; conn = { err: "", got: 0, tried: false };
+  calMs[0] = calMs[1] = calMs[2] = ""; calM = ""; last = {}; render(); start();
+}
+async function rowOp(k, op) {
+  if (busy || !SRC[k]) return;
+  if (k !== node) { selNode(k); const t0 = Date.now(); while (Date.now() - t0 < 12000 && !st()) { await wait(500); if (!accs.length) await loadAccs(); await loadLive(); } render(); }
+  if (st()) send(op); else toast("No data from this source yet - is the EA running with this source loaded?");
+}
+function vOver() {
+  const stOf = (k) => (k === node && st() ? st() : (ov[k] || {}).st);
+  const teOf = (k) => (k === node && test && num(test.to) > 0 ? { n: num(test.n), gw: num(test.gw), gl: num(test.gl), lot: num(test.lot) } : (ov[k] || {}).te);
+  const any = ORDER.map(stOf).find((x) => x), bal = any ? num(any.bal) : 0, curr = any ? esc(any.cur || "") : "", cvf = any && num(any.cv) > 0 ? num(any.cv) / 100 : 1;
+  // what is ON now, together
+  let nOn = 0, t90 = 0, has90 = false, net12 = 0; const dsum = {}, names = [];
+  for (const k of ORDER) {
+    const s1 = stOf(k), fresh = !!s1 && Date.now() - num(s1.t) < 150000; if (!(fresh && num(s1.on) === 1)) continue;
+    const lot = num(s1.lot) > 0 ? num(s1.lot) : 0.01, te = teOf(k), R = RSA[k], sc = (lot / 0.01) * cvf; nOn++; names.push(META[k][0]);
+    if (te) { t90 += (te.gw - te.gl) * (lot / (te.lot > 0 ? te.lot : 0.01)); has90 = true; }
+    net12 += (R.gw - R.gl) * sc; for (const d in R.days) dsum[d] = (dsum[d] || 0) + num(R.days[d][0]) * sc;
+  }
+  let run = 0, pk = 0, dd = 0; for (const d of Object.keys(dsum).sort()) { run += dsum[d]; if (run > pk) pk = run; if (pk - run > dd) dd = pk - run; }
+  // the suggestion for this balance: the tested drop at most 20% of it
+  let sug = "Waiting for the EA...";
+  if (bal > 0) {
+    const l2 = Math.floor(0.2 * bal / (1700 * cvf)) / 100, l1 = Math.floor(0.2 * bal / (952 * cvf)) / 100, first = (x) => fmt(Math.max(0.01, Math.floor(x * 25) / 100), 2);
+    const lB = Math.min(Math.floor(0.2 * bal / (1429 * cvf)) / 100, 2);
+    if (lB >= 0.01) sug = "Both ON: <b>1 PRIME + 2 ATLAS</b>, lot up to <b>" + fmt(lB, 2) + "</b> each. Start with " + first(lB) + " and raise it month by month.";
+    else if (l1 >= 0.01) sug = "Turn ON only <b>1 PRIME</b>, lot <b>0.01</b>. Keep the others OFF.";
+    else sug = "This balance is small for lot 0.01 (a tested drop would be " + fmt(100 * 952 * cvf / bal, 0) + "% of it). Use a cent account, or demo only.";
+  }
+  let h = '<div class="card"><div class="lbl"><span>MY SYSTEMS</span><span>' + N(ORDER.length) + " systems &middot; " + N(nOn) + " ON</span></div>" +
+    '<div class="sugg"><div class="sh">SUGGESTION FOR YOUR BALANCE' + (bal > 0 ? " (" + N(fmt(bal, 0)) + " " + curr + ")" : "") + "</div>" + sug + "</div>" +
+    '<div class="comb"><div class="sh">ON NOW, TOGETHER: ' + (nOn ? N(nOn) + " system" + (nOn > 1 ? "s" : "") + " (" + names.join(" + ") + ")" : "nothing is ON") + "</div>" +
+    (nOn ? "<div>Last 90 days on this broker: " + (has90 ? money(t90) : "no test yet") + "</div><div>12-month test: " + money(net12) + " &middot; about " + money(net12 / 11.6) + " a month</div><div>Biggest drop in that test: " + N(fmt(dd, 0)) +
+      (bal > 0 ? ' <b class="' + (dd / bal > 0.3 ? "dn" : dd / bal > 0.2 ? "am" : "up") + '">(' + fmt(100 * dd / bal, dd / bal < 0.1 ? 1 : 0) + "% of the balance)</b>" : "") + "</div>" : "<div>Press ON at a system below. Every system you turn ON trades on its own; the results add up here.</div>") + "</div>";
+  ORDER.forEach((k, i) => {
+    const s1 = stOf(k), te = teOf(k), R = RSA[k], lot = s1 && num(s1.lot) > 0 ? num(s1.lot) : 0.01, fresh = !!s1 && Date.now() - num(s1.t) < 150000, on = fresh && num(s1.on) === 1;
+    const can = fresh && num(s1.btn) === 1 && num(s1.lock) !== 1, scT = te ? lot / (te.lot > 0 ? te.lot : 0.01) : 1, scR = (lot / 0.01) * cvf, M = META[k];
+    const stt = !s1 ? "no data" : !fresh ? "EA offline" : on ? "ON - trading" : "OFF - only watching";
+    h += '<div class="src' + (k === node ? " sel" : "") + '" data-node="' + k + '"><div class="s1"><div><b><span class="rk">' + (i + 1) + "</span> " + M[0] + "</b> " + stars(M[1]) + '<span class="stt' + (on ? " g" : s1 && !fresh ? " r" : "") + '">' + stt + " &middot; lot " + N(fmt(lot, 2)) + " &middot; " + SRC[k].name.replace("ZONE", "Zone") + "</span></div>" +
+      '<button class="tg' + (on ? " on" : "") + '" data-rnode="' + k + '" data-rop="' + (on ? "pause" : "resume") + '"' + (can ? "" : " disabled") + ">" + (on ? "ON" : "OFF") + "</button></div>" +
+      '<div class="s2"><span>90 days here: ' + (te ? money((te.gw - te.gl) * scT) + " &middot; " + N(fmt(te.n, 0)) + " trades" : '<span class="mut">no test yet</span>') + " &nbsp;|&nbsp; 12 months: " + money((R.gw - R.gl) * scR) + "</span></div>" +
+      '<div class="tip">' + M[2] + "</div></div>";
+  });
+  return h + '<div class="ovnote">Stars = profit for its risk in the 12-month test (5 = best). Press ON / OFF to switch one system; several ON work together and the box above adds them up. Tap a system to see its details, lot buttons and calendar below. Money is shown for each system\'s lot now.</div></div>';
+}
+function render() {
+  const s = st(), on = online();
+  $("dot").className = "dot " + (!ready() || conn.err ? "bad" : s ? (on ? "ok" : "bad") : "wait");
+  $("livetx").innerHTML = !ready() ? "" : s ? (on ? T("ago", { s: N(Math.max(0, Math.round((Date.now() - num(s.t)) / 1000))) }) : T("off")) : (conn.tried ? T("never") : T("conn"));
+  let top = vOver();
+  if (!ready()) top += '<div class="err">' + T("e_cfg") + "</div>"; else if (conn.err) top += '<div class="err">' + T(conn.err) + "</div>";
+  if (!$("v0")) { $("view").innerHTML = '<div id="v0"></div><div id="v1"></div><div id="v2"></div><div id="v3"></div><div id="v4"></div><div id="v5"></div><div id="v6"></div><div id="v7"></div>'; last = {}; }
+  put("v0", top); put("v1", vStatus()); put("v2", vAgree()); put("v3", vZones()); put("v4", vOpen()); put("v5", vResult()); put("v6", vClosed()); put("v7", vFoot());
+}
+//--- dialogs ------------------------------------------------------------------------------------------------------------------
+let toastT = 0;
+function toast(html, ms) { const e = $("toast"); e.innerHTML = html; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { e.hidden = true; }, ms || 5000); }
+function dialog(html, onOk) {
+  return new Promise((res) => {
+    $("dlgbox").innerHTML = html; $("dlg").hidden = false; $("toast").hidden = true;
+    const done = (v) => { $("dlg").hidden = true; $("dlgbox").innerHTML = ""; res(v); };
+    $("dlgbox").querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => { const k = b.getAttribute("data-d"); if (k === "ok") { const v = onOk ? onOk() : true; if (v !== null) done(v); } else done(false); }));
+    const i = $("dlgbox").querySelector("input[autofocus]"); if (i) setTimeout(() => { try { i.focus(); } catch (e) {} }, 60);
+  });
+}
+const ask = (text) => dialog("<h3>" + META[node][0] + " (" + SRC[node].name + ")</h3><p>" + text + '</p><div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">' + T("yes") + "</button></div>");
+function askCode() {
+  return dialog("<h3>" + T("code_t") + "</h3><p>" + T("code_p") + '</p><input type="password" id="icode" inputmode="numeric" autocomplete="off" autofocus><div class="chk"><input type="checkbox" id="irem" checked><span>' + T("code_r") +
+    '</span></div><div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">' + T("ok") + "</button></div>",
+    () => { const c = codeNorm($("icode").value); if (!c) return null; return { code: c, rem: $("irem").checked }; });
+}
+function settings() {
+  const sk = ["midnight", "carbon", "light"];
+  dialog("<h3>" + T("set_t") + "</h3><p>" + T("set_hint") + "</p><label>" + T("set_db") + '</label><input type="url" id="idb" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(cfg.db) + '"><label>' + T("set_key") +
+    '</label><input type="text" id="ikey" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(cfg.key) + '"><label>' + T("set_skin") + '</label><select id="iskin">' + sk.map((k) => '<option value="' + k + '"' + (k === cfg.skin ? " selected" : "") + ">" + k + "</option>").join("") +
+    '</select><div class="chk"><input type="checkbox" id="ifc"><span>' + T("set_code") + '</span></div><div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">' + T("save") + "</button></div>",
+    () => ({ db: $("idb").value.trim(), key: cleanKey($("ikey").value), skin: $("iskin").value, fc: $("ifc").checked })).then((v) => {
+      if (!v) return;
+      const ch = v.db !== cfg.db || v.key !== cfg.key;
+      cfg = { db: v.db, key: v.key, skin: v.skin }; LS.set("zt1.cfg", cfg); document.documentElement.setAttribute("data-skin", v.skin);
+      if (v.fc) { ccode = ""; LS.del("zt1.cc"); }
+      if (ch) { accs = []; cur = ""; live = null; hist = null; histKey = ""; test = null; testT = -1; conn = { err: "", got: 0, tried: false }; keepLink(); start(); }
+      render();
+    });
+}
+//--- the three buttons: signed with the control code, answered by the EA --------------------------------------------------------------
+const ACK = [[/^wrong control code/, "a_wrong"], [/^PAUSED/, "a_pause"], [/^RUNNING/, "a_run"], [/^no open trades/, "a_none"], [/did not close/, "a_part"], [/^(\d+) trades closed/, "a_closed"], [/buttons are OFF/, "a_off"], [/locked/, "a_lock"], [/^too old/, "a_old"]];
+function ackText(m) { for (const a of ACK) { const x = a[0].exec(m || ""); if (x) return T(a[1], { n: x[1] || "" }); } return esc(m || ""); }
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function send(op) {
+  const s = st(); if (!s || busy) return;
+  if (!online()) { toast(T("offl")); return; }
+  if (num(s.btn) !== 1) { toast(T("btnoff")); return; }
+  if (num(s.lock) === 1) { toast(T("locked")); return; }
+  const no = (live.open || []).length;
+  if (op === "closeall" && no === 0) { toast(T("q_close0")); return; }
+  const LOTS = { lotup: "+0.01", lotdn: "-0.01", lotup10: "+0.10", lotdn10: "-0.10" };
+  if (LOTS[op]) { if ((op === "lotup10" || op === "lotdn10") && !(await ask("Change the lot of " + SRC[node].name + " by " + LOTS[op] + "? It is " + fmt(s.lot, 2) + " now. Open trades are not changed."))) return; }
+  else if (!(await ask(op === "pause" ? T("q_pause") : op === "resume" ? T("q_resume") : T("q_close", { n: N(no) })))) return;
+  let rem = true, fresh = false;
+  if (!ccode) { const c = await askCode(); if (!c) return; ccode = c.code; rem = c.rem; fresh = true; }
+  busy = true;
+  try {
+    const id = rid(10), t = String(Date.now()), acc = String(s.acc || cur), c = { id: id, t: t, acc: acc, op: op, m: "0", v: "0" };
+    c.sig = hmacHex(ccode, [node + "v1", id, t, acc, op, c.m, c.v].join("|"));
+    mark();
+    const r = await req("POST", "/in/cmd.json", c);
+    if (!r.ok) { toast(r.status === 401 || r.status === 403 ? T("e_ref") : T("nosend")); return; }
+    toast(T("sent"), 60000);
+    const t0 = Date.now(); let ak = null;
+    while (Date.now() - t0 < 60000 && !ak) { await wait(1500); await loadLive(); ak = live && live.acks && live.acks[id]; render(); }
+    if (!ak) { toast(T("noans"), 8000); return; }
+    const good = num(ak.ok) === 1, wrong = /^wrong control code/.test(ak.msg || "");
+    if (wrong) { ccode = ""; LS.del("zt1.cc"); } else if (fresh && rem) LS.set("zt1.cc", ccode);
+    toast('<b class="' + (good ? "up" : "dn") + '">' + ackText(ak.msg) + "</b>", 7000); tOv = 0;
+  } finally { busy = false; render(); }
+}
+//--- the loop -----------------------------------------------------------------------------------------------------------------
+let tLive = 0, tMark = 0, tAcc = 0, tHist = 0, looping = false;
+async function loop() {
+  if (looping || document.hidden || !ready()) return;
+  looping = true;
+  try {
+    const now = Date.now();
+    if (!accs.length || now - tAcc > 60000) { tAcc = now; await loadAccs(); }
+    if (now - tMark > 20000) { tMark = now; mark(); }
+    if (!busy && cur && now - tLive > 2500) { tLive = now; await loadLive(); }
+    if (cur && now - tHist > 60000) { tHist = now; loadHist(); }
+    if (cur && now - tOv > 60000) { tOv = now; loadOv(); }
+  } finally { looping = false; render(); }
+}
+function start() { tLive = tMark = tAcc = tHist = 0; loop(); }
+let tOv = 0;
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest ? ev.target.closest("[data-rop],[data-lot],[data-op],[data-cal],[data-cm],[data-node]") : null; if (!b || b.disabled) return;
+  if (b.hasAttribute("data-rop")) { rowOp(b.getAttribute("data-rnode"), b.getAttribute("data-rop")); return; }
+  if (b.hasAttribute("data-lot")) { send(b.getAttribute("data-lot")); return; }
+  if (b.hasAttribute("data-node")) { const k = b.getAttribute("data-node"); if (SRC[k] && k !== node && !busy) { node = k; LS.set("zt.node", k); PK = SRC[k].pk; NTR = SRC[k].ntr; RS = RSA[k]; accs = []; live = null; hist = null; histKey = ""; test = null; testT = -1; conn = { err: "", got: 0, tried: false }; calMs[0] = calMs[1] = calMs[2] = ""; calM = ""; last = {}; render(); start(); } return; }
+  if (b.hasAttribute("data-op")) send(b.getAttribute("data-op"));
+  else if (b.hasAttribute("data-cm")) { const k = +b.getAttribute("data-cm"); if ([0, 1, 2].indexOf(k) >= 0 && k !== calMode) { calMs[calMode] = calM; calMode = k; LS.set("zt1.cm", k); render(); } }
+  else { const d = +b.getAttribute("data-cal"), y = +calM.slice(0, 4), m = +calM.slice(4, 6) - 1 + d, x = new Date(Date.UTC(y, m, 1)); calM = x.getUTCFullYear() + p2(x.getUTCMonth() + 1); calMs[calMode] = calM; render(); }
+});
+document.addEventListener("change", (ev) => { if (ev.target && ev.target.id === "selacc") { cur = ev.target.value; LS.set("zt1.acc", cur); live = null; hist = null; histKey = ""; test = null; testT = -1; start(); } });
+$("bset").addEventListener("click", settings);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) start(); });
+render(); keepLink(); start(); setInterval(loop, 1000);
+if (!ready()) settings();
+</script>
+</body>
+</html>
