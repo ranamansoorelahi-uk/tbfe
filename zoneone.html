@@ -127,6 +127,10 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + 
 .tg{min-width:108px;min-height:40px;border-radius:20px;font-size:12px;letter-spacing:.05em;white-space:nowrap}
 .tg.on{background:rgba(46,204,143,.15);border-color:#2ECC8F;color:#2ECC8F}
 .tg i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ECC8F;margin-right:7px;box-shadow:0 0 0 3px rgba(46,204,143,.25);vertical-align:1px}
+.tg.on.wt{background:rgba(240,185,11,.13);border-color:#F0B90B;color:#F0B90B;font-size:11px;letter-spacing:.03em;padding:0 10px}
+.tg.wt i{background:#F0B90B;box-shadow:0 0 0 3px rgba(240,185,11,.25)}
+.src.run.wt{box-shadow:inset 4px 0 0 #F0B90B}
+.swt{font-size:11.5px;line-height:1.35;color:#F0B90B;margin:7px 0 0}
 .kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 7px}
 .kp>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
 .kp>div>span{display:block;font-size:9.5px;font-weight:700;letter-spacing:.05em;color:var(--mut)}
@@ -149,9 +153,46 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + 
 .cnav{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1fr 1.4fr;gap:6px;margin:0 0 8px}
 .cnav .zr{font-size:11px;padding:0 2px;min-height:38px;white-space:nowrap}
 .cnav .zr:disabled{opacity:.38}
-.zcw{overflow:hidden;border-radius:12px;margin:2px 0 7px;background:var(--bg);border:1px solid var(--line)}
-.zch{display:block;width:100%;height:290px;touch-action:pan-y}
+body{display:flex;flex-direction:column}
+main{display:contents}
+#vc{order:1} header{order:2} #v0{order:3} #v1{order:4} #v2{order:5} #v3{order:6} #v4{order:7} #v5{order:8} #v6{order:9} #v7{order:10}
+header{position:static;padding:0 2px 6px;justify-content:flex-end;gap:6px;z-index:1}
+#ttl,#bset{display:none}
+#live{font-size:11.5px}
+.card.ztop{margin:0 -12px 7px;padding:env(safe-area-inset-top, 0px) 0 0;border-radius:0 0 14px 14px;border-width:0 0 1px 0;overflow:hidden}
+.ztop .zcw{position:relative;margin:0;border-radius:0;border-width:0 0 1px 0}
+.zsc{position:absolute;top:0;right:0;bottom:0;width:60px;touch-action:none;z-index:1}
+.zfs{position:absolute;top:6px;right:62px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:rgba(18,25,42,.84);color:var(--txt);display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
+.zline{display:flex;gap:4px;padding:6px 6px 6px;align-items:stretch}
+.zline .zr{flex:1 1 0;min-width:0;min-height:38px;padding:0 1px;font-size:clamp(9.5px,2.7vw,12px);white-space:nowrap;overflow:hidden}
+.zline .zr:disabled{opacity:.38}
+.zline .zr:nth-child(3){flex:1.15 1 0}
+.zline .zr:nth-child(5),.zline .zr:nth-child(7){flex:.8 1 0}
+.zline .zr:nth-child(6){flex:1.3 1 0}
+.zline .zcb{flex:1.9 1 0;letter-spacing:0}
+@media (max-width:350px){.zline{gap:3px;padding:6px 4px}.zline .zr{letter-spacing:-.02em;padding:0}}
+.zline .zcb i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4F8CFF;margin-right:4px;vertical-align:1px}
+.zline .zgb{flex:.95 1 0;font-size:15px}
+.zin{padding:3px 12px 10px}
+.card.zfull{position:fixed;left:0;top:0;right:0;bottom:0;z-index:15;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;background:var(--bg);padding:env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px)}
+.zfull .zcw{flex:1 1 auto;min-height:0}
+.zfull .zline{flex:none}
+html.zfsl,html.zfsl body{overflow:hidden}
+.zcw{overflow:hidden;border-radius:12px;margin:2px -9px 7px;background:var(--bg);border:1px solid var(--line)}
+.zch{display:block;width:100%;height:300px;touch-action:pan-y}
+.cbars{margin:0 0 7px}
+.cbar{display:flex;align-items:center;gap:8px;margin:0 0 3px}
+.cbar .cbn{flex:none;width:52px;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--sec)}
+.cbar .bar{flex:1;height:20px;font-size:11px;border-radius:6px}
+.cbm{font-size:11px;font-weight:700;margin:0 0 6px 60px;line-height:1.3}
+.cbm.cmu{color:var(--mut);font-weight:600}
+.cbars.many{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
+.cbars.many .cbar{margin:0;min-width:0;gap:5px}
+.cbars.many .cbar .cbn{width:44px;font-size:10px;letter-spacing:0}
+.cbars.many .cbar .bar{height:16px;font-size:10px;min-width:0;border-radius:5px}
 .cdate{display:flex;align-items:center;gap:10px;margin:0 0 7px;font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--mut)}
+.cdate.cea{justify-content:space-between}
+.cdate.cea .zr{flex:none;min-width:84px;min-height:34px;padding:0 12px}
 .cdate input{flex:1;min-width:0;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:14px;font-family:inherit;padding:0 10px;color-scheme:dark}
 .zfo{font-size:12px;color:var(--sec);margin:0 0 6px;line-height:1.4}
 .clive{color:#26A69A;font-weight:800;letter-spacing:.04em}
@@ -165,6 +206,8 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + 
 .z1 .chip{margin-left:auto}
 .zi[data-zj]{cursor:pointer}
 .zgo{color:#8FB6FF;font-weight:700;white-space:nowrap}
+.zmore.zpb{margin:10px 0 2px;color:var(--sec)}
+.zmore.zpb.on{border-color:#4F8CFF;color:var(--txt);background:rgba(79,140,255,.14);margin-bottom:8px}
 .zmore{display:block;width:100%;min-height:40px;margin:10px 0 0;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-weight:800;font-size:12px;letter-spacing:.04em}
 .zg{color:#2ECC8F}
 .zrd{color:#FF6B6B}
@@ -292,7 +335,7 @@ const TX = {
     tr3: "Trading 3 packs", intr: "{a} of the {tot} systems are in a trade", all5: "All {n} packs", sys: "{n} systems",
     rule: "For a trade: agreement {in}% or more and at least {need} systems in a trade (of the {tot}).", look8: "Source {name}: the same rules on the zones of its own {tot} systems.",
     ok_b: "Now: BUY entries are allowed", ok_s: "Now: SELL entries are allowed",
-    no_a: "Now: no entry - agreement is {x}%, needs {in}%", no_n: "Now: no entry - only {n} systems in a trade, needs {need}", no_h: "Waiting for the sensors' first hour",
+    no_a: "Now: no entry - agreement is {x}%, needs {in}%", no_n: "Now: no entry - only {n} systems in a trade, needs {need}", no_h: "Waiting for the sensors' first hour", no_hr: "Now: no entry - waiting for the sensors' numbers of this hour",
     look: "A-J and K-T are view only. Trades are decided by the 3,000 tested systems (U-AD, AE-AN, AO-AX).",
     aj: "A-J holds 979 systems (its 21 Snake / Eagle systems are another kind).",
     z_t: "Zones alive", z_b: "BUY zone", z_s: "SELL zone", z_n: "{n} systems opened together", z_none: "No zone alive now. A zone is born when {k} or more systems open the same way at the start of one hour.",
@@ -320,7 +363,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v19.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -401,7 +444,7 @@ async function loadHist() {
   const r = await req("GET", "/acc/" + encodeURIComponent(cur) + "/hist.json");
   if (r.ok) { hist = r.data || {}; render(); }
 }
-const mark = () => { if (ready()) req("PUT", "/in/w.json?print=silent", Date.now()); };       // "I am looking": the EA then sends every few seconds
+const mark = () => { if (!ready()) return; req("PUT", "/in/w.json?print=silent", Date.now()); if (cShow && node !== "zt1") fetch(baseN("zt1") + "/in/w.json?print=silent", { method: "PUT", body: JSON.stringify(Date.now()), cache: "no-store" }).catch(() => {}); };       // "I am looking": the EA then sends every few seconds
 //--- drawing ------------------------------------------------------------------------------------------------------------------
 const SRC = {"zt1":{"pk":["U-AD","AE-AN","AO-AX","A-J","K-T"],"ntr":3,"tot":"3,000","small":30,"name":"ZONE 3K","mg":0,"off":0},"zt8":{"pk":["U-AD","AE-AN","AO-AX","CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ"],"ntr":8,"tot":"8,000","small":75,"name":"ZONE 8K","mg":10,"off":0},"zc5":{"pk":["CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ"],"ntr":5,"tot":"5,000","small":50,"name":"ZONE C5","mg":20,"off":1},"zuad":{"pk":["U-AD"],"ntr":1,"tot":"1,000","small":10,"name":"ZONE UAD","mg":30,"off":1},"zaean":{"pk":["AE-AN"],"ntr":1,"tot":"1,000","small":9,"name":"ZONE AEAN","mg":40,"off":1},"zaoax":{"pk":["AO-AX"],"ntr":1,"tot":"1,000","small":11,"name":"ZONE AOAX","mg":50,"off":1},"zcacj":{"pk":["CA-CJ"],"ntr":1,"tot":"1,000","small":8,"name":"ZONE CACJ","mg":60,"off":1},"zckcu":{"pk":["CK-CU"],"ntr":1,"tot":"1,000","small":9,"name":"ZONE CKCU","mg":70,"off":1},"zdadj":{"pk":["DA-DJ"],"ntr":1,"tot":"1,000","small":9,"name":"ZONE DADJ","mg":80,"off":1},"zdkdu":{"pk":["DK-DU"],"ntr":1,"tot":"1,000","small":12,"name":"ZONE DKDU","mg":90,"off":1},"zeaej":{"pk":["EA-EJ"],"ntr":1,"tot":"1,000","small":11,"name":"ZONE EAEJ","mg":100,"off":1}};
 let node = SRC[LS.get("zt.node", "zt1")] ? LS.get("zt.node", "zt1") : "zt1", PK = SRC[node].pk, NTR = SRC[node].ntr;
@@ -443,6 +486,7 @@ function vAgree() {
   h += '<div class="small" style="margin-bottom:5px">' + T("intr", { a: N(fmt(tot, 0)), tot: SRC[node].tot }) + "</div>" + bar(cb, cs, false);
   let msg, cls = "am";
   if (!(num(s.hT) > 0)) msg = T("no_h");
+  else if (num(s.srvT) > 0 && Math.floor(num(s.srvT) / 3600) * 3600 !== num(s.hT)) msg = T("no_hr");
   else if (tot < need) msg = T("no_n", { n: fmt(tot, 0), need: fmt(need, 0) });
   else if (cb / tot * 100 >= pin) { msg = T("ok_b"); cls = "cb"; }
   else if (cs / tot * 100 >= pin) { msg = T("ok_s"); cls = "cs"; }
@@ -475,7 +519,7 @@ function vZones() {
   for (const q of z) {
     const buy = num(q.s) > 0, k = num(q.k), stt = num(q.st), age = Math.max(0, Math.round((num(s.srvT) - num(q.t)) / 3600)), d = bid > 0 ? bid - num(q.p) : 0;
     h += '<div class="item"><div class="i1"><span><span class="pill ' + (buy ? "b" : "s") + '">' + (buy ? T("z_b") : T("z_s")) + "</span> " + N(fmt(q.p, dg), "big") + '</span><span class="pill g">' + (k >= 60 ? T("z_big") : k >= 40 ? T("z_mid") : k >= 30 ? T("z_small") : "mini") + "</span></div>" +
-      '<div class="i2">' + T("z_n", { n: N(fmt(q.g, 0)) }) + " &middot; " + T("z_born", { t: N(hm(q.t)), c: tkS(q.t) }) + "<br>" + T("z" + (stt >= 0 && stt <= 3 ? stt : 0)) +
+      '<div class="i2">' + T("z_n", { n: N(fmt(q.g, 0)) }) + " &middot; " + T("z_born", { t: N(hm(q.t)), c: tkS(q.t) }) + (entOf({ k: node, born: num(q.t), side: num(q.s) > 0 ? 1 : -1 }) > 0 ? ' &middot; <b class="' + (num(q.s) > 0 ? "zg" : "zrd") + '">entry line ' + N(fmt(entOf({ k: node, born: num(q.t), side: num(q.s) > 0 ? 1 : -1 }), 2)) + "</b>" : "") + "<br>" + T("z" + (stt >= 0 && stt <= 3 ? stt : 0)) +
       (num(q.b) === 1 ? " &middot; " + T("z_brk") : "") + (num(q.n) > 0 ? " &middot; " + T("z_ent", { n: N(fmt(q.n, 0)) }) : "") +
       (bid > 0 ? "<br>" + T("z_dist", { d: N(sgn(d, dg) + (num(q.a) > 0 ? " (" + fmt(Math.abs(d) / num(q.a), 1) + " ATR)" : "")) }) : "") + "</div></div>";
   }
@@ -587,29 +631,22 @@ async function getN(k, path) {
 }
 async function loadOv() {
   if (!ready() || !cur) return;
-  const a = encodeURIComponent(cur);
-  for (const k of Object.keys(SRC)) {
-    const s1 = await getN(k, "/acc/" + a + "/live/st.json"), t1 = await getN(k, "/acc/" + a + "/test.json");
-    const z1 = s1 && (k === node || (Date.now() - num(s1.t) < 150000 && num(s1.on) === 1)) ? await getN(k, "/acc/" + a + "/zl.json") : null;   // the zone log only of the systems that are shown
-    const o0 = ov[k] || {}, shown = !!s1 && (k === node || (Date.now() - num(s1.t) < 150000 && num(s1.on) === 1)), zk = shown ? cur + "|" + num(s1.tst) : "";
-    let zh1 = o0.zhK && o0.zhK.split("|")[0] === cur ? o0.zh : [], zhK1 = zh1 && zh1.length ? o0.zhK : "";
-    if (shown && o0.zhK !== zk) { const r = await getR(k, "/acc/" + a + "/zh.json"); if (r[0]) { zh1 = Array.isArray(r[1]) ? r[1] : []; zhK1 = zk; } }   // the zones of the 90-day test: fetched once a test
-    else if (shown) zhK1 = o0.zhK;
+  const acc = cur, a = encodeURIComponent(cur);
+  loadChart();                                                       // the candles do not wait for the systems
+  await Promise.all(Object.keys(SRC).map(async (k) => {
+    const s1 = await getN(k, "/acc/" + a + "/live/st.json"); if (acc !== cur) return;
+    const o0 = ov[k] && ov[k].acc === acc ? ov[k] : {}, shown = !!s1 && (k === node || (Date.now() - num(s1.t) < 150000 && num(s1.on) === 1)), tk = s1 ? "t" + num(s1.tst) : "";
+    const jobs = [];
+    let z1 = null, zh1 = o0.zh || [], zhK1 = o0.zhK || "", te1 = o0.te || null, teK1 = o0.teK || "";
+    if (shown) jobs.push(getN(k, "/acc/" + a + "/zl.json").then((r) => { z1 = r; }));                                                    // the zone log only of the systems that are shown
+    if (shown && zhK1 !== tk) jobs.push(getR(k, "/acc/" + a + "/zh.json").then((r) => { if (r[0]) { zh1 = Array.isArray(r[1]) ? r[1] : []; zhK1 = tk; } }));   // the zones of the 90-day test: once a test
+    if (s1 && teK1 !== tk) jobs.push(getR(k, "/acc/" + a + "/test.json").then((r) => { if (r[0]) { const t1 = r[1]; te1 = t1 && typeof t1 === "object" && num(t1.to) > 0 ? { n: num(t1.n), gw: num(t1.gw), gl: num(t1.gl), dd: num(t1.dd), lot: num(t1.lot) } : null; teK1 = tk; } }));
+    await Promise.all(jobs); if (acc !== cur) return;
     ovV++;
-    ov[k] = { zh: zh1 || [], zhK: zhK1, zl: Array.isArray(z1) ? z1 : [], st: s1 && typeof s1 === "object" ? s1 : null, te: t1 && typeof t1 === "object" && num(t1.to) > 0 ? { n: num(t1.n), gw: num(t1.gw), gl: num(t1.gl), dd: num(t1.dd), lot: num(t1.lot) } : null };
+    ov[k] = { acc: acc, zh: zh1, zhK: zhK1, te: te1, teK: teK1, zl: Array.isArray(z1) ? z1 : (shown && o0.zl ? o0.zl : []), st: s1 && typeof s1 === "object" ? s1 : null };
     render();
-  }
-  const sA = ORDER.map((k) => (ov[k] || {}).st).find((x) => x), srvA = sA ? num(sA.srvT) : 0;
-  if (dayAcc !== cur) { dayC = {}; dList = []; dListT = 0; dayAcc = cur; cEnd = 0; zFocus = 0; lvC = []; }
-  if (cShow && (!dListT || Date.now() - dListT > 300000 || (dList.length < 60 && Date.now() - dListT > 55000))) {   // the days that have 1-minute candles (EA v1.04)
-    await loadDays();
-  }
-  if (cShow && (m5Acc !== cur || !m5 || !srvA || Math.floor(srvA / 300) > Math.floor(num(m5.t) / 300))) {   // the light M5 packet: only when a new 5-minute candle has started
-    const m = await getN("zt1", "/acc/" + a + "/m5.json");
-    if (m && Array.isArray(m.c) && m.c.length) m5 = m; else if (m5Acc !== cur) m5 = null;
-    m5Acc = cur;
-  }
-  ovDone = true; render();
+  }));
+  if (acc === cur) { ovDone = true; render(); }
 }
 const META = { zt1: ["PRIME", 5, "Best system in every test. Start it first."], zt8: ["TITAN", 4, "Second best. Start it after PRIME."], zaean: ["ATLAS", 3, "Good partner of PRIME (choice B): calmer months together."], zeaej: ["ORION", 3, "Extra. Demo first."],
   zdadj: ["FALCON", 3, "Extra. Demo first."], zdkdu: ["VEGA", 3, "Extra. Demo first."], zaoax: ["NOVA", 3, "Extra. Demo first."], zc5: ["FUSION", 2, "Weak for its risk. Demo only. Never with the ComboZoneTrader EA."],
@@ -627,11 +664,17 @@ async function rowOp(k, op) {
 }
 //--- the ZONES card on top: every zone of every system that sends data (live and past), red = SELL, green = BUY. Display only - it changes nothing in trading.
 let zShow = LS.get("zt.zshow", "1") !== "0", zRange = ["d", "w", "m", "q"].indexOf(LS.get("zt.zr", "d")) >= 0 ? LS.get("zt.zr", "d") : "d";
-//--- the CHART card (page v16): candles from the main EA with the zones of the systems that run. M5 / M15 of NOW: the light packet m5 (EA v1.03).
+//--- the CHART card (page v19): candles from the main EA with the zones of the systems that run. M5 / M15 of NOW: the light packet m5 (EA v1.03).
 //    M1, and every time of the PAST: the 1-minute candles of the last 90 days, one packet a broker day (place d1/<yyyymmdd>, EA v1.04).
+//    The price of NOW: one small message a second from the EA v1.05 (place px: bid, ask, the three newest 1-minute candles).
 let cShow = LS.get("zt.cshow", "1") !== "0", cTf = ["1", "5", "15"].indexOf(String(LS.get("zt.ctf", "5"))) >= 0 ? String(LS.get("zt.ctf", "5")) : "5", cEnd = 0, zFocus = 0, m5 = null, m5Acc = "";
-const NC = 96;                                                     // candles in view
+let NC = Math.min(240, Math.max(20, Math.round(num(LS.get("zt.cn", "96"))) || 96));     // candles in view (two fingers change it; the phone remembers it)
+let cVs = 1;                                                       // the candles stretched (above 1) or pressed together (below 1) by a thumb on the price scale
+let cFull = false;                                                 // the chart fills the whole window
+const ZLN = 50;                                                    // 1-minute chart: the two short lines at an arrow are this many candles long
+let cEa = LS.get("zt.cea", "0") === "1";                           // the long entry lines of the EA on the 1-minute chart (off: he wants only the short lines at the arrows)
 let dayC = {}, dayP = {}, dayAcc = "", dList = [], dListT = 0, ovV = 0, lvC = [], lvStep = 0, cView = null, cBusy = false, zMore = 80, zCacheK = "", zCache = [], cSrv = 0;
+let px = null, pxAcc = "", pxGot = 0, pxBusy = false, pxNext = 0, pxSeen = 0, pxT0 = 0, pxMv = 0, pxPast = false, m1L = [], cDone = false, m5Try = 0;      // the every-second price and the newest 1-minute candles it brought
 const cStep = () => (cTf === "1" ? 60 : cTf === "15" ? 900 : 300);
 // the broker's clock: seconds ahead of GMT (the EA v1.04 sends it; an older EA: worked out from its two clocks)
 function srvOff() {
@@ -653,9 +696,57 @@ const dKey = (t) => { const d = new Date(t * 1000); return "" + d.getUTCFullYear
 const dKeyT = (k) => Date.UTC(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6, 8)) / 1000;
 const dIso = (t) => { const d = new Date(t * 1000); return d.getUTCFullYear() + "-" + p2(d.getUTCMonth() + 1) + "-" + p2(d.getUTCDate()); };
 const dayTx = (t) => { const d = new Date(t * 1000); return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getUTCDay()] + " " + d.getUTCDate() + " " + T("mon")[d.getUTCMonth()]; };
-async function getR(k, path) {                                     // [the request worked, its answer]
-  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
+async function getR(k, path, ms) {                                 // [the request worked, its answer]
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms || 9000);
   try { const r = await fetch(baseN(k) + path, { cache: "no-store", signal: ctl.signal }); return r.ok ? [true, await r.json()] : [false, null]; } catch (e) { return [false, null]; } finally { clearTimeout(tm); }
+}
+// the price of now, every second (EA v1.05). Only while the live chart is on the screen; an older EA has no such place: then asked only now and then
+const pxOk = () => !!px && pxAcc === cur && num(px.b) > 0 && Date.now() - pxGot < 12000;
+async function pxLoop() {
+  if (document.hidden || !ready() || !cur || !cShow) { pxT0 = 0; return; }
+  if (!pxT0) { pxT0 = Date.now(); pxNext = 0; }                                                         // the chart has just come on the screen
+  if (!cEnd && pxPast) pxNext = 0;                                                                      // back at NOW from a view of the past: the fast price at once
+  pxPast = !!cEnd;
+  if (pxBusy || Date.now() < pxNext) return;
+  const early = Date.now() - pxT0 < 20000, t0 = Date.now();                                             // the EA needs some seconds to notice the phone: ask often meanwhile
+  pxBusy = true;
+  try {
+    const acc = cur, r = await getR("zt1", "/acc/" + encodeURIComponent(acc) + "/px.json", 3500), q = r[1];
+    if (acc !== cur) return;
+    if (!r[0] || !q || !(num(q.b) > 0)) { pxNext = Date.now() + (early ? 1500 : r[0] ? 10000 : 3000); return; }         // no such place (EA before v1.05) or no answer
+    const first = !px || pxAcc !== acc, moved = first || num(q.t) !== num(px.t) || num(q.b) !== num(px.b);
+    if (first) { m1L = []; pxGot = Math.abs(Date.now() - num(q.t)) < 150000 ? Date.now() : 0; } else if (moved) pxGot = Date.now();
+    px = q; pxAcc = acc; pxSeen++; if (moved) pxMv = Date.now();
+    // how soon it is asked again: 3 times a second while the price moves, once a second while it stands still, every 5 seconds in a view of the past
+    // or when the EA has stopped sending
+    pxNext = cEnd || (Date.now() - pxGot > 30000 && !early) ? Date.now() + 5000 : t0 + (Date.now() - pxMv < 4000 || early ? 330 : 1000);
+    if (!moved) return;
+    const A = Array.isArray(q.c) ? q.c.filter((x) => Array.isArray(x) && x.length >= 5 && num(x[0]) > 0) : [];
+    A.forEach((x, i) => {                                                                                // every candle but the last one is complete
+      const v = { t: num(x[0]), o: num(x[1]), h: num(x[2]), l: num(x[3]), c: num(x[4]), fin: i < A.length - 1 ? 1 : 0 };
+      let j = m1L.length - 1; while (j >= 0 && m1L[j].t > v.t) j--;
+      if (j >= 0 && m1L[j].t === v.t) { if (v.fin || !m1L[j].fin) m1L[j] = v; } else m1L.splice(j + 1, 0, v);
+    });
+    if (m1L.length > 600) m1L = m1L.slice(-600);
+    if (m5 && num(q.s) > 0 && Math.floor(num(q.s) / 300) > Math.floor(num(m5.t) / 300) && Date.now() - m5Try > 15000) { m5Try = Date.now(); loadChart(); }   // a new 5-minute candle: the light packet again
+    drawChart();
+  } finally { pxBusy = false; }
+}
+// what the chart needs first: the list of the days and the light M5 packet (the 1-minute packets are fetched by the drawing). It does not wait for the systems
+async function loadChart() {
+  if (!ready() || !cur) return;
+  const acc = cur, a = encodeURIComponent(cur);
+  if (dayAcc !== cur) { dayC = {}; dList = []; dListT = 0; dayAcc = cur; cEnd = 0; zFocus = 0; lvC = []; m1L = []; px = null; cDone = false; }
+  if (!cShow) return;
+  const jobs = [];
+  if (!dListT || Date.now() - dListT > 300000 || (dList.length < 60 && Date.now() - dListT > 55000)) jobs.push(loadDays());
+  const sA = st() || ORDER.map((k) => (ov[k] || {}).st).find((x) => x), srvA = pxOk() ? num(px.s) : sA ? num(sA.srvT) : 0;
+  if (m5Acc !== cur || !m5 || !srvA || Math.floor(srvA / 300) > Math.floor(num(m5.t) / 300)) jobs.push((async () => {
+    const m = await getN("zt1", "/acc/" + a + "/m5.json"); if (acc !== cur) return;
+    if (m && Array.isArray(m.c) && m.c.length) m5 = m; else if (m5Acc !== cur) m5 = null;
+    m5Acc = cur;
+  })());
+  await Promise.all(jobs); if (acc === cur) { cDone = true; drawChart(); }
 }
 // the days that have 1-minute candles in the database
 async function loadDays() {
@@ -694,9 +785,39 @@ function agg(C, step) {
   for (const x of C) { const bt = Math.floor(x.t / step) * step, y = A[A.length - 1]; if (y && y.t === bt) { if (x.h > y.h) y.h = x.h; if (x.l < y.l) y.l = x.l; y.c = x.c; } else A.push({ t: bt, o: x.o, h: x.h, l: x.l, c: x.c }); }
   return A;
 }
+// the newest candles follow the live price. EA v1.05: the newest 1-minute candles come every second (m1L); an older EA: only a price every few seconds
+function liveMerge(C, step, bid, srv) {
+  C = C.slice();                                                     // the stored candles are never changed
+  const bt = Math.floor(srv / step) * step;
+  if (m1L.length) {
+    for (const v of m1L) {
+      const vb = Math.floor(v.t / step) * step, n = C.length, Lc = C[n - 1];
+      if (vb > Lc.t) { if (step === 60 || vb - Lc.t <= 6 * step) C.push({ t: vb, o: v.o, h: v.h, l: v.l, c: v.c }); continue; }
+      for (let j = n - 1; j >= 0 && j >= n - 14; j--) if (C[j].t === vb) { const q = C[j];
+        if (step === 60 && v.fin) C[j] = { t: vb, o: v.o, h: v.h, l: v.l, c: v.c };                                   // a complete candle from the EA: exact
+        else C[j] = { t: vb, o: q.o, h: Math.max(q.h, v.h), l: Math.min(q.l, v.l), c: v.fin && v.t + 60 >= vb + step ? v.c : q.c };
+        break; }
+    }
+  } else {
+    if (lvStep !== step) { lvC = []; lvStep = step; }
+    let q = lvC[lvC.length - 1];
+    if (!q || q.t !== bt) { q = { t: bt, o: bid, h: bid, l: bid, c: bid }; lvC.push(q); if (lvC.length > 8) lvC.shift(); }
+    else { q.c = bid; if (bid > q.h) q.h = bid; if (bid < q.l) q.l = bid; }
+    for (const v of lvC) {
+      const Lc = C[C.length - 1];
+      if (v.t === Lc.t) C[C.length - 1] = { t: Lc.t, o: Lc.o, h: Math.max(Lc.h, v.h), l: Math.min(Lc.l, v.l), c: v.c };
+      else if (v.t > Lc.t && v.t - Lc.t <= 4 * step) C.push({ t: v.t, o: v.o, h: v.h, l: v.l, c: v.c });
+    }
+  }
+  const n = C.length, Lc = C[n - 1];                                 // the candle of this moment closes at the price of now
+  if (Lc.t === bt) C[n - 1] = { t: bt, o: Lc.o, h: Math.max(Lc.h, bid), l: Math.min(Lc.l, bid), c: bid };
+  else if (bt > Lc.t && bt - Lc.t <= 4 * step) C.push({ t: bt, o: bid, h: bid, l: bid, c: bid });
+  return C;
+}
 // the candles to draw
 function chartView() {
-  const step = cStep(), sL = st() || ORDER.map((k) => (ov[k] || {}).st).find((x) => x), fresh = !!sL && Date.now() - num(sL.t) < 150000, bid = sL ? num(sL.bid) : 0, srv = sL ? num(sL.srvT) : 0;
+  const step = cStep(), sL = st() || ORDER.map((k) => (ov[k] || {}).st).find((x) => x), pOk = pxOk();
+  const fresh = pOk || (!!sL && Date.now() - num(sL.t) < 150000), bid = pOk ? num(px.b) : sL ? num(sL.bid) : 0, srv = pOk ? num(px.s) : sL ? num(sL.srvT) : 0;
   let C = [], wait = false, src = "";
   const liveV = cEnd === 0; cSrv = fresh ? srv : 0;                  // the EA's clock, when the EA is running
   if (liveV && step >= 300 && m5 && Array.isArray(m5.c) && m5.c.length >= 3) {
@@ -704,27 +825,17 @@ function chartView() {
     C = agg(m5.c.filter((x) => Array.isArray(x) && x.length >= 5).map((x) => ({ t: t0 + num(x[0]) * 300, o: b0 + num(x[1]) / kk, h: b0 + num(x[2]) / kk, l: b0 + num(x[3]) / kk, c: b0 + num(x[4]) / kk })), step); src = "m5";
   } else if (dList.length) {
     const kMax = liveV ? "99999999" : dKey(cEnd - 1);
-    let i = -1; for (let j = dList.length - 1; j >= 0; j--) if (dList[j] <= kMax) { i = j; break; }
+    let i = -1, jLast = -1; for (let j = dList.length - 1; j >= 0; j--) if (dList[j] <= kMax) { i = j; break; }
     for (let j = i; j >= 0 && j > i - 6 && C.length < NC; j--) {
       const p = dayOf(dList[j]); if (!p) { wait = true; break; }
       if (p.C) C = agg(liveV ? p.C : p.C.filter((x) => x.t < cEnd), step).concat(C);
+      jLast = j;
     }
+    if (!wait && jLast > 0) { const pk = dList[jLast - 1]; if (!dayC[pk] && !dayP[pk]) loadDay(pk); }   // the day before is fetched ahead, so the next step back is there at once
     src = "d1";
   } else if (!dListT) wait = true;
-  if (liveV && fresh && bid > 0 && srv > 0 && C.length) {            // the candle that is still forming follows the live price
-    const bt = Math.floor(srv / step) * step;
-    if (lvStep !== step) { lvC = []; lvStep = step; }
-    let q = lvC[lvC.length - 1];
-    if (!q || q.t !== bt) { q = { t: bt, o: bid, h: bid, l: bid, c: bid }; lvC.push(q); if (lvC.length > 8) lvC.shift(); }
-    else { q.c = bid; if (bid > q.h) q.h = bid; if (bid < q.l) q.l = bid; }
-    C = C.slice();                                                   // the stored candles are never changed
-    for (const v of lvC) {
-      const Lc = C[C.length - 1];
-      if (v.t === Lc.t) C[C.length - 1] = { t: Lc.t, o: Lc.o, h: Math.max(Lc.h, v.h), l: Math.min(Lc.l, v.l), c: v.c };
-      else if (v.t > Lc.t && v.t - Lc.t <= 4 * step) C.push({ t: v.t, o: v.o, h: v.h, l: v.l, c: v.c });
-    }
-  }
-  return { C: C.slice(-NC), step: step, live: liveV, wait: wait, fresh: fresh, bid: bid, srv: srv, sL: sL, src: src, cw: 2 };
+  if (liveV && fresh && bid > 0 && srv > 0 && C.length) C = liveMerge(C, step, bid, srv);
+  return { C: C.slice(-NC), all: C, step: step, live: liveV, wait: wait, fresh: fresh, bid: bid, srv: srv, sL: sL, src: src, cw: 2, px: pOk };
 }
 // every zone of the systems that are shown, newest first: the zone log (alive and ended, with their times) and the list of the 90-day test
 function zonesAll() {
@@ -772,8 +883,8 @@ async function chartGo(what, arg) {
   cBusy = true;
   const was = cEnd, V = cView, step = cStep(), n = V && V.C ? V.C.length : 0;
   try {
-    if (what === "back") { if (n) cEnd = n - 1 - NC / 2 >= 0 ? V.C[n - 1 - NC / 2].t + step : V.C[0].t; }
-    else if (what === "fwd") { if (cEnd) cEnd = await fwdEnd(cEnd, NC / 2, step); }
+    if (what === "back") { if (n) cEnd = n - 1 - Math.floor(NC / 2) >= 0 ? V.C[n - 1 - Math.floor(NC / 2)].t + step : V.C[0].t; }
+    else if (what === "fwd") { if (cEnd) cEnd = await fwdEnd(cEnd, Math.floor(NC / 2), step); }
     else if (what === "shift") {
       const k = Math.max(-NC, Math.min(NC - 1, Math.round(num(arg))));
       if (k > 0 && n) cEnd = n - 1 - k >= 0 ? V.C[n - 1 - k].t + step : V.C[0].t; else if (k < 0 && cEnd) cEnd = await fwdEnd(cEnd, -k, step);
@@ -801,26 +912,92 @@ async function chartGo(what, arg) {
     if (cEnd) { const now = srvNow(); if (now && cEnd > now) cEnd = 0; }
   } finally { cBusy = false; render(); }
 }
+const ICO_FS = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const ICO_FX = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
 function vChart() {
-  let h = '<div class="card zc"><div class="lbl"><span>CHART &middot; M' + cTf + " &middot; " + (cEnd ? '<b class="chist">HISTORY</b>' : '<b class="clive">LIVE</b>') + '</span><button class="zt' + (cShow ? " on" : "") + '" data-cs="1">' + (cShow ? "<i></i>CHART ON" : "CHART OFF") + "</button></div>";
-  if (!cShow) return h + "</div>";
+  const B = (attr, val, tx, on, dis) => '<button class="zr' + (on ? " on" : "") + '" ' + attr + '="' + val + '"' + (dis ? " disabled" : "") + ">" + tx + "</button>";
+  // ONE line with every button of the chart
+  const line = '<div class="zline">' +
+    (cShow ? [["1", "M1"], ["5", "M5"], ["15", "M15"]].map((x) => B("data-ct", x[0], x[1], cTf === x[0], false)).join("") +
+      B("data-cg", "pz", "&#9664;Z", false, false) + B("data-cg", "back", "&#9664;", false, false) + B("data-cg", "now", "NOW", !cEnd, false) + B("data-cg", "fwd", "&#9654;", false, !cEnd) + B("data-cg", "nz", "Z&#9654;", false, false) : "") +
+    '<button class="zr zcb' + (cShow ? " on" : "") + '" data-cs="1">' + (cShow ? "<i></i>CHART" : "CHART OFF &middot; press to show the chart") + "</button>" +
+    '<button class="zr zgb" data-set="1" aria-label="settings">&#9881;</button></div>';
+  if (!cShow) return '<div class="card zc ztop">' + line + "</div>";
+  let h = '<div class="card zc ztop' + (cFull ? " zfull" : "") + '"><div class="zcw" id="zcw"><canvas id="zch" class="zch" style="height:' + chartH() + 'px"></canvas><div id="zsc" class="zsc"></div>' +
+    '<button class="zfs" data-cf="1" aria-label="full screen">' + (cFull ? ICO_FX : ICO_FS) + "</button></div>" + line;
+  if (cFull) return h + "</div>";
   const now = srvNow(), dv = cEnd ? dIso(cEnd - 1) : now ? dIso(now) : "", dmin = dList.length ? dIso(dKeyT(dList[0])) : "", dmax = now ? dIso(now) : "";
-  h += '<div class="zseg">' + [["1", "M1"], ["5", "M5"], ["15", "M15"]].map((x) => '<button class="zr' + (cTf === x[0] ? " on" : "") + '" data-ct="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>" +
-    '<div class="cnav"><button class="zr" data-cg="pz">&#9664; ZONE</button><button class="zr" data-cg="back">&#9664;</button><button class="zr' + (cEnd ? "" : " on") + '" data-cg="now">NOW</button><button class="zr" data-cg="fwd"' + (cEnd ? "" : " disabled") + '>&#9654;</button><button class="zr" data-cg="nz">ZONE &#9654;</button></div>' +
-    '<div class="zcw"><canvas id="zch" class="zch"></canvas></div>';
+  h += '<div class="zin">' + vBars();
   if (zFocus) {                                                        // the zone the chart was moved to
     const G = zGroups(zonesAll().filter((z) => z.born === zFocus)).slice(0, 3);
     for (const g of G) h += '<div class="zfo"><b class="' + (g.side > 0 ? "zg" : "zrd") + '">' + (g.side > 0 ? "&#9650; BUY zone " : "&#9660; SELL zone ") + N(fmt(g.lvl, 2)) + "</b> &middot; " + zNames(g, 4) + " &middot; made " + dayTx(g.born) + " " + N(hm(g.born)) +
       (g.alive ? " &middot; alive, " + tkS(g.born) + " ago" : g.tEnd > 0 ? " &middot; ended " + dayTx(g.tEnd) + " " + N(hm(g.tEnd)) : " &middot; a zone of the past") + "</div>";
   }
   h += '<div class="cdate"><label for="cdt">GO TO A DAY</label><input type="date" id="cdt" value="' + dv + '"' + (dmin ? ' min="' + dmin + '"' : "") + (dmax ? ' max="' + dmax + '"' : "") + "></div>" +
-    '<div class="ovnote"><span class="zrd">&#9660; red = SELL ZONE</span> &middot; <span class="zg">&#9650; green = BUY ZONE</span>. ALIVE zone: line + arrow + name. PAST zone (90 days): a small arrow with a small name on the candle where it was made. ' +
-    "&#9664; ZONE / ZONE &#9654;: the zone before / after. &#9664; &#9654; or a finger on the chart: move. Zones of the RUNNING systems. Broker time. Display only - it changes no trade.</div>";
-  return h + "</div>";
+    '<div class="cdate cea"><label>EA ENTRY LINES (M1)</label><button class="zr' + (cEa ? " on" : "") + '" data-ce="1">' + (cEa ? "ON" : "OFF") + "</button></div>" +
+    '<div class="ovnote"><b>The chart (page v19):</b> slide it with one finger to go back (up to 90 days). <b>Two fingers</b> apart or together = fewer or more candles. ' +
+    "<b>A thumb up or down on the prices at the right</b> = bigger or smaller candles. <b>Double tap</b> = back to normal. The button at the top right of the chart = full screen. " +
+    "<b>Buttons:</b> &#9664;Z / Z&#9654; = the zone before / after, &#9664; / &#9654; = back / forward, NOW = the price of now. " +
+    "<b>1-minute chart:</b> every arrow has two thin lines, " + ZLN + " candles long, at the top and at the bottom of the arrow candle. " +
+    '<span class="zg">Green arrow</span>: green line on top, red line below. <span class="zrd">Red arrow</span>: red line on top, green line below. ' +
+    "M5 and M15 show the arrows only. Small arrow + name = where a zone was made. Broker time. Display only." +
+    (cEa ? " <b>EA entry lines:</b> solid with a full price tag = the EA enters when a 1-minute candle closes across it; dashed = ready; dotted = no entry now." : "") + "</div>";
+  return h + "</div></div>";
+}
+// full screen: the chart with its line of buttons takes the whole window. Where the browser has a real full screen (a computer, Android) that is used
+// as well; an iPhone has none for a web page - there the window of the browser is filled (from the Home Screen the page has the whole screen).
+function fullSet(on) {
+  cFull = !!on; document.documentElement.classList.toggle("zfsl", cFull);
+  try {
+    const d = document, el = d.documentElement, cur1 = d.fullscreenElement || d.webkitFullscreenElement;
+    if (cFull) { const rq = el.requestFullscreen || el.webkitRequestFullscreen; if (rq && !cur1) { const p = rq.call(el); if (p && p.catch) p.catch(() => {}); } }
+    else { const ex = d.exitFullscreen || d.webkitExitFullscreen; if (ex && cur1) { const p = ex.call(d); if (p && p.catch) p.catch(() => {}); } }
+  } catch (e) {}
+  if (cFull) window.scrollTo(0, 0);
+  cHold = false; render(); setTimeout(drawChart, 80); setTimeout(drawChart, 400);
+}
+["fullscreenchange", "webkitfullscreenchange"].forEach((ev) => document.addEventListener(ev, () => { if (!(document.fullscreenElement || document.webkitFullscreenElement) && cFull) fullSet(false); else setTimeout(drawChart, 120); }));
+// ONE BUY % / SELL % bar above the chart for everything. The eleven systems are different sums of the same eight sensors (1,000 systems each),
+// so every sensor is counted once: the biggest system whose sensors all deliver comes first, then the smaller ones for the sensors that are left.
+const PKSYS = { "U-AD": "zuad", "AE-AN": "zaean", "AO-AX": "zaoax", "CA-CJ": "zcacj", "CK-CU": "zckcu", "DA-DJ": "zdadj", "DK-DU": "zdkdu", "EA-EJ": "zeaej" };
+const stAny = (k) => (k === node && st() ? st() : (ov[k] || {}).st);
+const sysPk = (k) => SRC[k].pk.slice(0, SRC[k].ntr);
+// the sensors' numbers of a system are those of the running hour (in the first minutes of an hour those of the hour before still count)
+function numOk(s1) {
+  if (!s1 || Date.now() - num(s1.t) > 150000 || !(num(s1.hT) > 0) || !(num(s1.srvT) > 0)) return false;
+  const hr = Math.floor(num(s1.srvT) / 3600) * 3600, d = hr - num(s1.hT);
+  return d === 0 || (d === 3600 && num(s1.srvT) - hr < 180);
+}
+// the sensors a system is waiting for (as far as the phone can see); none = its numbers come
+function sensMiss(k) {
+  if (numOk(stAny(k))) return [];
+  const P = sysPk(k), M = P.filter((p) => !PKSYS[p] || !numOk(stAny(PKSYS[p])));
+  return M.length ? M : P;
+}
+function allBar() {
+  const done = {}; let cb = 0, cs = 0, n = 0;
+  for (const k of ORDER.slice().sort((x, y) => SRC[y].ntr - SRC[x].ntr)) {
+    const s1 = stAny(k), P = sysPk(k); if (!numOk(s1) || P.some((p) => done[p])) continue;
+    cb += num(s1.cb); cs += num(s1.cs); P.forEach((p) => { done[p] = 1; n++; });
+  }
+  return { cb: cb, cs: cs, n: n };
+}
+function vBars() {
+  const a = allBar(), tot = a.cb + a.cs;
+  return '<div class="cbars"><div class="cbar"><span class="cbn">ALL</span>' + bar(a.cb, a.cs, false) + '</div><div class="cbm ' + (a.n ? "cmu" : "am") + '">' +
+    (a.n ? N(fmt(tot, 0)) + " systems in a trade &middot; " + N(a.n) + " of 8 sensors" : "Waiting for the sensors' numbers") + "</div></div>";
+}
+// the height of the chart: 70% of the phone's screen, like the chart of a trading app. Worked out from the size of the screen (not of the window,
+// which changes while the page is scrolled); it always fits into the window together with the line of buttons. Full screen: all the room there is.
+function chartH() {
+  if (cFull) { const w = $("zcw"), h = w ? w.clientHeight : 0; return Math.max(200, h || ((window.innerHeight || 600) - 56)); }
+  const sh = (window.screen && window.screen.height) || window.innerHeight || 700, vis = window.innerHeight || sh;
+  return Math.round(Math.max(280, Math.min(sh * 0.70, vis - 62, 900)));
 }
 function drawChart() {
   const cv = $("zch"); if (!cv || !cShow) return;
-  const W = Math.max(240, cv.clientWidth || 300), H = 290, dpr = Math.min(3, window.devicePixelRatio || 1);
+  const H = chartH(); if (cv.style.height !== H + "px") cv.style.height = H + "px";
+  const W = Math.max(240, cv.clientWidth || 300), dpr = Math.min(3, window.devicePixelRatio || 1);
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   const g = cv.getContext("2d"), cs = getComputedStyle(document.documentElement), col = (n, d) => (cs.getPropertyValue(n) || "").trim() || d;
   const cTxt = col("--txt", "#E9EEF7"), cSec = col("--sec", "#A3AEC2"), cMut = col("--mut", "#6B7891"), cLine = col("--line", "#222C42"), cBg = col("--bg", "#0E1320"), cAcc = col("--acc", "#4F8CFF");
@@ -829,28 +1006,45 @@ function drawChart() {
   const msg = (a, b) => { g.fillStyle = cSec; g.font = "600 12.5px " + F; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(a, W / 2, H / 2 - (b ? 9 : 0)); if (b) { g.fillStyle = cMut; g.font = "500 11px " + F; g.fillText(b, W / 2, H / 2 + 11); } };
   const V = chartView(), step = V.step, C = V.C, n = C.length; cView = V;
   if (n < 3) {
-    if (V.wait || !ovDone) msg("Loading the candles...");
+    if (!ready()) msg("No settings on this phone yet", "Press the wheel button under the chart");
+    else if (V.wait || !cDone) msg("Loading the candles...");
     else if (cEnd) msg("No candles at this time", "Press NOW or the right arrow");
     else if (cTf === "1") msg("No 1-minute candles from the EA yet", "They come from the main EA v1.04 or later");
     else msg("No candles from the EA yet", "They come from the main EA v1.03 or later");
     return;
   }
   const bid = V.live ? V.bid : 0, fresh = V.fresh, sL = V.sL;
-  const padL = 4, padR = 56, padT = 22, padB = 20, PW = W - padL - padR, PH = H - padT - padB, cw = PW / Math.max(n, 40), PR = padL + PW; V.cw = cw;
+  const padL = 4, padR = 56, padT = 22, padB = 20, PW = W - padL - padR, PH = H - padT - padB, cw = PW / Math.max(n, Math.min(NC, 40)), PR = padL + PW; V.cw = cw;
   let lo = Infinity, hi = -Infinity; for (const x of C) { if (x.l < lo) lo = x.l; if (x.h > hi) hi = x.h; }
-  const r0 = Math.max(hi - lo, 0.5), tA = C[0].t, tB = C[n - 1].t + step;
+  const r0 = Math.max(hi - lo, 0.5), tA = C[0].t, tB = C[n - 1].t + step, hi0 = hi, lo0 = lo;
   const idxAt = (t) => { if (t <= C[0].t) return 0; let a = 0, b = n - 1; while (a < b) { const m = (a + b + 1) >> 1; if (C[m].t <= t) a = m; else b = m - 1; } return a; }, xAt = (t) => padL + (idxAt(t) + 0.5) * cw;
-  // the zones: alive ones that were made before the right edge; zones of the past that were made inside the window
-  const ZA = zonesAll(), live = [], past = [];
-  for (const z of ZA) { if (z.born >= tB) continue; if (zAlive(z)) { if (z.born + 4 * 86400 >= tA) live.push(z); } else if (z.born >= tA) past.push(z); }
-  const far = [], hi0 = hi, lo0 = lo; for (const z of live) { if (z.lvl > hi0 + 0.5 * r0 || z.lvl < lo0 - 0.5 * r0) far.push(z); else { if (z.lvl > hi) hi = z.lvl; if (z.lvl < lo) lo = z.lvl; } }   // an alive zone far from the candles is named at the edge, so the candles stay large
-  const pad = Math.max((hi - lo) * 0.11, 0.3), yHi = hi + pad, yLo = lo - pad, Y = (p) => padT + (yHi - p) / (yHi - yLo) * PH;
+  // the LINES. He trades by hand and only looks at the line: "when the line is crossed, I enter". So a zone that is alive is drawn as its ENTRY line,
+  // very thin: BUY = a little above the zone price, SELL = a little below (zone price + / - 0.1 ATR: where the EA itself enters when a 1-minute candle
+  // closes across it). SOLID = the price has come back and the numbers of its system allow this side now: a close across it is the entry. dashed = ready
+  // (the price has to come back). dotted = no entry now (not ready yet, or the numbers of its system do not allow this side now).
+  // A big zone also has its breakout line (solid while allowed). They come every second from the EA v1.05 (px.z); an older EA: the zone price itself, dashed.
+  const ZA = zonesAll(), LN = [], addLn = (o) => { const q = LN.find((v) => v.side === o.side && v.kind === o.kind && Math.abs(v.p - o.p) < 0.3); if (q) { if (o.st > q.st) q.st = o.st; if (o.born < q.born) q.born = o.born; } else LN.push(o); };
+  const pz = px && pxAcc === cur && Array.isArray(px.z) && Date.now() - pxGot < 180000 ? px.z : null; V.pz = pz ? 1 : 0;
+  const eaL = cEa && step === 60;                                    // the long lines of the EA: only when he has switched them on, and only on the 1-minute chart
+  if (!eaL) { /* no long lines */ }
+  else if (pz) { for (const q of pz) { if (!Array.isArray(q) || q.length < 6) continue; const born = num(q[0]), side = num(q[1]) > 0 ? 1 : -1, zs = num(q[2]); if (born >= tB) continue;
+      // the EA's word on the permission: 2 = the numbers of its system allow this side now, + 1 = and the system that takes the entry is on
+      const fl = q.length > 7 ? num(q[7]) : 3, okE = (fl & 1) === 1, okX = (fl & 2) === 2;
+      if (num(q[3]) > 0) addLn({ p: num(q[3]), side: side, st: !okE ? 0 : zs === 2 ? 2 : zs === 1 ? 1 : 0, kind: "e", born: born });
+      if (num(q[4]) > 0) addLn({ p: num(q[4]), side: side, st: okX ? 2 : 0, kind: "x", born: born }); } }
+  else for (const z of ZA) { if (zAlive(z) && z.born < tB && z.born + 4 * 86400 >= tA) addLn({ p: z.lvl, side: z.side, st: 1, kind: "z", born: z.born }); }
+  const now = srvNow(), pxNow = bid > 0 ? bid : C[n - 1].c;
+  for (const q of LN) { q.far = q.p > hi0 + 0.5 * r0 ? 1 : q.p < lo0 - 0.5 * r0 ? -1 : 0; if (!q.far) { if (q.p > hi) hi = q.p; if (q.p < lo) lo = q.p; } }   // a line far from the candles is only named at the edge, so the candles stay large
+  LN.sort((x, y) => Math.abs(x.p - pxNow) - Math.abs(y.p - pxNow));
+  if (cVs !== 1) { const mid = (hi + lo) / 2, half = Math.max(hi - lo, 0.3) / 2 / cVs; hi = mid + half; lo = mid - half; }      // a thumb on the price scale has stretched or pressed the candles
+  const topRes = 22, botRes = 22, span = Math.max(hi - lo, 0.3), inner = PH - topRes - botRes, Y = (p) => padT + topRes + (hi - p) / span * inner, yHi = hi + topRes / inner * span, yLo = lo - botRes / inner * span;
+  V.lines = LN.map((q) => [q.p, q.side, q.st, q.kind, q.far]); V.nLive = LN.length;
   // price grid
-  const raw = (yHi - yLo) / 5, pw = Math.pow(10, Math.floor(Math.log10(raw))), q = raw / pw, stp = (q < 1.5 ? 1 : q < 3.5 ? 2 : q < 7.5 ? 5 : 10) * pw;
+  const raw = (yHi - yLo) / Math.max(5, Math.round(PH / 58)), pw = Math.pow(10, Math.floor(Math.log10(raw))), q0 = raw / pw, stp = (q0 < 1.5 ? 1 : q0 < 3.5 ? 2 : q0 < 7.5 ? 5 : 10) * pw;
   g.lineWidth = 1; g.font = "500 10.5px " + F; g.textBaseline = "middle"; g.textAlign = "left";
   for (let p = Math.ceil(yLo / stp) * stp; p < yHi; p += stp) { const y = Math.round(Y(p)) + 0.5; g.strokeStyle = cLine; g.beginPath(); g.moveTo(padL, y); g.lineTo(PR, y); g.stroke(); g.fillStyle = cMut; g.fillText(fmt(p, stp < 1 ? 1 : 0), PR + 6, y); }
   // time labels (broker time)
-  const tl = step === 900 ? 21600 : step === 300 ? 7200 : 1200; let lastDay = -1, lastR = -99; g.textBaseline = "alphabetic"; g.textAlign = "center";
+  const tl = [60, 120, 300, 600, 1200, 1800, 3600, 7200, 14400, 21600, 43200, 86400].find((x) => x >= step && x >= n * step / 5) || 86400; let lastDay = -1, lastR = -99; g.textBaseline = "alphabetic"; g.textAlign = "center";
   for (let i = 0; i < n; i++) { const newDay = i > 0 && Math.floor(C[i].t / 86400) !== Math.floor(C[i - 1].t / 86400); if (C[i].t % tl !== 0 && !newDay) continue;
     const d = new Date(C[i].t * 1000), x = padL + (i + 0.5) * cw, tx = (lastDay >= 0 && lastDay !== d.getUTCDate() ? d.getUTCDate() + " " + T("mon")[d.getUTCMonth()] + " " : "") + p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()), w2 = g.measureText(tx).width / 2;
     if (x - w2 < padL + 2 || x + w2 > PR + 24 || x - w2 < lastR + 7) continue;
@@ -858,96 +1052,234 @@ function drawChart() {
     g.fillStyle = cMut; g.fillText(tx, x, H - 6); lastDay = d.getUTCDate(); lastR = x + w2; }
   // the zone the chart was moved to: a faint mark on its candle
   if (zFocus >= tA && zFocus < tB) { const x = Math.round(xAt(zFocus)) + 0.5; g.strokeStyle = cAcc; g.globalAlpha = 0.55; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(x, padT); g.lineTo(x, padT + PH); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
-  // candles
+  // candles (kept inside the plot when they are stretched)
+  g.save(); g.beginPath(); g.rect(padL, padT, PW, PH); g.clip();
   const bw = Math.max(1.2, cw * 0.62);
   for (let i = 0; i < n; i++) { const x = padL + (i + 0.5) * cw, c1 = C[i], up = c1.c >= c1.o; g.strokeStyle = g.fillStyle = up ? UP : DN; g.lineWidth = 1;
     g.beginPath(); g.moveTo(Math.round(x) + 0.5, Y(c1.h)); g.lineTo(Math.round(x) + 0.5, Y(c1.l)); g.stroke();
     const y1 = Y(Math.max(c1.o, c1.c)), y2 = Y(Math.min(c1.o, c1.c)); g.fillRect(x - bw / 2, y1, bw, Math.max(1, y2 - y1)); }
-  const boxes = [], strong = [], hitIn = (L, r) => L.some((b) => r.x < b.x + b.w + 3 && b.x < r.x + r.w + 3 && r.y < b.y + b.h + 2 && b.y < r.y + r.h + 2), hit = (r) => hitIn(boxes, r);
-  // zones that are alive: line, arrow where the zone was made (if that candle is in view), name
-  g.save(); g.beginPath(); g.rect(padL, padT - 14, PW, PH + 28); g.clip();
-  const liveN = live.filter((z) => far.indexOf(z) < 0), grp = zGroups(liveN);
-  for (const z of liveN) { const y = Y(z.lvl), cl = z.side > 0 ? ZB : ZS, inV = z.born >= tA, xb = inV ? Math.max(padL + 7, xAt(z.born)) : padL;
-    g.strokeStyle = cl; g.lineWidth = 1.8; g.beginPath(); g.moveTo(xb, y); g.lineTo(PR, y); g.stroke();
-    if (inV) { g.fillStyle = cl; g.beginPath(); if (z.side > 0) { g.moveTo(xb, y + 2); g.lineTo(xb - 6.5, y + 13); g.lineTo(xb + 6.5, y + 13); } else { g.moveTo(xb, y - 2); g.lineTo(xb - 6.5, y - 13); g.lineTo(xb + 6.5, y - 13); } g.closePath(); g.fill();
-      const ab = { x: xb - 7, y: z.side > 0 ? y + 1 : y - 14, w: 14, h: 13 }; boxes.push(ab); strong.push(ab); } }
-  // zones of the past: only a small arrow with a small name, on the candle where the zone was made
-  const pg = zGroups(past), stack = {}; V.nPast = pg.length; V.nLive = grp.length; V.nNamed = 0;
+  g.restore();
+  const boxes = [], hit = (r) => boxes.some((b) => r.x < b.x + b.w + 3 && b.x < r.x + r.w + 3 && r.y < b.y + b.h + 2 && b.y < r.y + r.h + 2);
+  const rr = (x, y, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); };
+  g.save(); g.beginPath(); g.rect(padL, padT, PW, PH); g.clip();
+  // the entry lines: hairlines over the candles
+  for (const q of LN) { if (q.far) continue; const y = Math.round(Y(q.p)) + 0.5, xb = q.born >= tA ? Math.max(padL, xAt(q.born)) : padL;
+    g.strokeStyle = q.side > 0 ? ZB : ZS; g.lineWidth = q.st === 2 ? 0.8 : 0.7; g.globalAlpha = q.st === 2 ? 1 : 0.9; g.setLineDash(q.st === 2 ? [] : q.st === 1 ? [6, 4] : [1.5, 3.5]);     // very thin
+    g.beginPath(); g.moveTo(xb, y); g.lineTo(PR, y); g.stroke(); }
+  g.setLineDash([]); g.globalAlpha = 1;
+  // HIS RULE FOR TRADING BY HAND - only on the 1-minute chart: at every arrow two short lines as thin as the screen can draw, ZLN candles long, at the
+  // top (high) and at the bottom (low) of the arrow candle. GREEN arrow: green on top, red below. RED arrow: the other way round. M5 / M15: arrows only.
+  V.aL = [];
+  if (step === 60) {
+    const A = V.all && V.all.length >= n ? V.all : C, off = A.length - n, T2I = {}, seenC = {}, lw = dpr >= 3 ? 2 / dpr : 1 / dpr;
+    const hair = (p) => (dpr >= 3 ? Math.round(Y(p) * dpr) : Math.round(Y(p) * dpr) + 0.5) / dpr;                    // on a whole screen dot: a sharp hairline
+    for (let j = Math.max(0, off - ZLN); j < A.length; j++) T2I[A[j].t] = j;
+    g.lineWidth = lw;
+    for (const z of ZA) {
+      const bt = Math.floor(z.born / 60) * 60, j = T2I[bt]; if (j === undefined || seenC[bt]) continue; seenC[bt] = 1;
+      const a = j - off, b = a + ZLN; if (b <= 0) continue;          // the candles a .. b-1 of the window
+      const c0 = A[j], sd = z.side > 0 ? 1 : -1, x1 = padL + Math.max(0, a) * cw, x2 = Math.min(PR, padL + b * cw), yH = hair(c0.h), yL = hair(c0.l);
+      g.strokeStyle = sd > 0 ? ZB : ZS; g.beginPath(); g.moveTo(x1, yH); g.lineTo(x2, yH); g.stroke();              // the top of the arrow candle
+      g.strokeStyle = sd > 0 ? ZS : ZB; g.beginPath(); g.moveTo(x1, yL); g.lineTo(x2, yL); g.stroke();              // its bottom
+      V.aL.push([bt, sd, c0.h, c0.l, a, b, x1, x2, yH, yL]);
+    }
+    g.lineWidth = 1;
+  }
+  // every zone that was made inside the window (alive or of the past): a small arrow with a small name on the candle where it was made
+  const born = []; for (const z of ZA) if (z.born >= tA && z.born < tB) born.push(z);
+  const pg = zGroups(born), stack = {}; V.nPast = pg.length; V.nNamed = 0;
   for (const z of pg) { const i = idxAt(z.born), c1 = C[i], x = padL + (i + 0.5) * cw, cl = z.side > 0 ? ZB : ZS, sk = i + "|" + z.side, k = stack[sk] || 0; stack[sk] = k + 1;
     const yt = z.side > 0 ? Y(Math.min(z.lvl, c1.l)) + 4 + k * 10 : Y(Math.max(z.lvl, c1.h)) - 4 - k * 10, yb = z.side > 0 ? yt + 8 : yt - 8;
     g.globalAlpha = 0.95; g.fillStyle = cl; g.beginPath(); g.moveTo(x, yt); g.lineTo(x - 4.5, yb); g.lineTo(x + 4.5, yb); g.closePath(); g.fill(); g.globalAlpha = 1;
     z.x = x; z.yt = yt; z.yb = yb; boxes.push({ x: x - 5, y: Math.min(yt, yb), w: 10, h: 8 }); }
-  // the names of the alive zones are placed first (at most six: the zones nearest to the price), then the small names of the past find their room
-  const now = srvNow(), pxNow = bid > 0 ? bid : C[n - 1].c, byPx = grp.slice().sort((a, b) => Math.abs(a.lvl - pxNow) - Math.abs(b.lvl - pxNow)), named = [];
-  const small = !V.live, nFont = (small ? "700 9px " : "800 10px ") + F;      // a view of the past: the alive zones keep their line, their names are small
-  g.font = nFont;
-  for (const z of byPx) { if (named.length >= 6) break; const y = Y(z.lvl);     // at most six names, the zones nearest to the price first; a name stays near its line or is left out
-    let tx = (z.side > 0 ? "BUY ZONE " : "SELL ZONE ") + fmt(z.lvl, 2) + "  " + zNames(z, 2); const ag = !small && now > z.born ? "  " + ageT(now - z.born) : ""; if (ag && g.measureText(tx + ag).width + 12 <= PW - 10) tx += ag;
-    const tw = g.measureText(tx).width + (small ? 8 : 12), th = small ? 13 : 16, dy = z.side > 0 ? -(th + 2) : th + 2;
-    const y0 = z.side > 0 ? y - 4 - th : y + 4, cand = [], fits = (c) => c.y >= 2 && c.y + th <= H - padB;      // the name on the other side of the line than the arrow, so the two never cover each other
-    for (const dx of [0, tw + 6]) for (const j of [0, 1, -1, 2, -2]) cand.push({ x: Math.max(padL + 2, PR - 4 - tw - dx), y: y0 + j * dy, w: tw, h: th });
-    const r = cand.find((c) => fits(c) && !hit(c)) || cand.find((c) => fits(c) && !hitIn(strong, c)); if (!r) continue;
-    boxes.push(r); strong.push(r); z.r = r; z.tx = tx; named.push(z); }
   g.font = "700 8.5px " + F; g.textBaseline = "middle"; g.textAlign = "left";
   for (const z of pg) { const tx = zNames(z, 2), tw = g.measureText(tx).width + 6, th = 11, cl = z.side > 0 ? ZB : ZS, cand = [], cx = Math.min(Math.max(padL + 1, z.x - tw / 2), PR - tw - 1);
     if (z.side > 0) { cand.push({ x: cx, y: z.yb + 2 }, { x: z.x + 7, y: z.yt - 1 }, { x: z.x - 7 - tw, y: z.yt - 1 }, { x: cx, y: z.yb + 14 }, { x: z.x + 7, y: z.yb + 6 }, { x: z.x - 7 - tw, y: z.yb + 6 }); }
     else { cand.push({ x: cx, y: z.yb - 2 - th }, { x: z.x + 7, y: z.yb - 2 }, { x: z.x - 7 - tw, y: z.yb - 2 }, { x: cx, y: z.yb - 14 - th }, { x: z.x + 7, y: z.yb - 6 - th }, { x: z.x - 7 - tw, y: z.yb - 6 - th }); }
-    const r = cand.map((c) => ({ x: c.x, y: c.y, w: tw, h: th })).find((c) => c.x >= padL && c.x + c.w <= PR && c.y >= padT - 12 && c.y + c.h <= padT + PH + 12 && !hit(c)); if (!r) continue;
+    const r = cand.map((c) => ({ x: c.x, y: c.y, w: tw, h: th })).find((c) => c.x >= padL && c.x + c.w <= PR && c.y >= padT && c.y + c.h <= padT + PH && !hit(c)); if (!r) continue;
     boxes.push(r); V.nNamed++; g.globalAlpha = 0.78; g.fillStyle = cBg; g.fillRect(r.x, r.y, r.w, r.h); g.globalAlpha = 1; g.fillStyle = cl; g.fillText(tx, r.x + 3, r.y + th / 2 + 0.5); }
   g.restore();
-  g.font = nFont;
-  for (const z of named) { const r = z.r, cl = z.side > 0 ? ZB : ZS;
-    g.fillStyle = cl; g.beginPath(); if (g.roundRect) g.roundRect(r.x, r.y, r.w, r.h, small ? 4 : 5); else g.rect(r.x, r.y, r.w, r.h); g.fill();
-    g.fillStyle = z.side > 0 ? "#04261a" : "#2b0808"; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(z.tx, r.x + (small ? 4 : 6), r.y + r.h / 2 + 0.5); }
-  // the price now
-  if (bid > 0 && bid < yHi && bid > yLo) { const y = Math.round(Y(bid)) + 0.5; g.strokeStyle = cSec; g.lineWidth = 1; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(padL, y); g.lineTo(PR, y); g.stroke(); g.setLineDash([]);
-    g.fillStyle = cAcc; g.beginPath(); if (g.roundRect) g.roundRect(PR + 2, y - 9, padR - 4, 18, 4); else g.rect(PR + 2, y - 9, padR - 4, 18); g.fill();
+  // the price of every line on the price scale, in its colour (full = a close across it is the entry now, hollow = not yet); the tags keep clear of the price now and of each other
+  const yNow = bid > 0 && bid < yHi && bid > yLo ? Math.round(Y(bid)) + 0.5 : -99, tags = yNow > 0 ? [{ y: yNow, h: 18 }] : [];
+  g.font = "700 9px " + F; g.textAlign = "left"; g.textBaseline = "middle";
+  for (const z of LN) { if (z.far) continue; const y0 = Math.round(Y(z.p)) + 0.5, dir = yNow > 0 && y0 > yNow ? 1 : -1, cl = z.side > 0 ? ZB : ZS; let y = y0;
+    for (let k = 0; k < 8; k++) { const t = tags.find((v) => Math.abs(v.y - y) < (v.h + 14) / 2 + 1); if (!t) break; y = t.y + dir * ((t.h + 14) / 2 + 1); }
+    if (y < padT + 8 || y > padT + PH - 8 || tags.some((v) => Math.abs(v.y - y) < (v.h + 14) / 2 + 1)) continue;
+    tags.push({ y: y, h: 14 });
+    if (z.st === 2) { g.fillStyle = cl; rr(PR + 2, y - 7, padR - 4, 14, 3); g.fill(); g.fillStyle = z.side > 0 ? "#04261a" : "#2b0808"; }
+    else { g.fillStyle = cBg; rr(PR + 2, y - 7, padR - 4, 14, 3); g.fill(); g.strokeStyle = cl; g.lineWidth = 1; rr(PR + 2.5, y - 6.5, padR - 5, 13, 3); g.stroke(); g.fillStyle = cl; }
+    g.fillText(fmt(z.p, 2), PR + 5, y + 0.5); }
+  if (yNow > 0) { const y = yNow; g.strokeStyle = cSec; g.lineWidth = 1; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(padL, y); g.lineTo(PR, y); g.stroke(); g.setLineDash([]);
+    g.fillStyle = cAcc; rr(PR + 2, y - 9, padR - 4, 18, 4); g.fill();
     g.fillStyle = "#FFFFFF"; g.font = "700 10.5px " + F; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText(fmt(bid, 2), PR + 5, y + 0.5); }
-  // header: the symbol, the candle size, LIVE or the day of the window; and the alive zones that are too far away to draw
-  const upF = far.filter((z) => z.lvl > hi0).sort((a, b) => a.lvl - b.lvl)[0], dnF = far.filter((z) => z.lvl < lo0).sort((a, b) => b.lvl - a.lvl)[0];
-  const ft = (z, w) => w + ": " + (z.side > 0 ? "BUY ZONE " : "SELL ZONE ") + fmt(z.lvl, 2);
-  g.textBaseline = "alphabetic"; g.font = "700 10px " + F; const wUp = upF ? g.measureText(ft(upF, "above")).width + 10 : 0;
-  g.textAlign = "left"; g.font = "600 10.5px " + F;
-  const h2 = V.live ? "LIVE" : dayTx(tB - step), h3 = (V.live && !fresh ? "  EA offline" : "") + (V.wait ? "  loading..." : "");
-  let h1 = (sL && sL.sym ? String(sL.sym) + "  " : "") + "M" + cTf + "  "; if (padL + 4 + g.measureText(h1 + h2 + h3).width > PR - wUp) h1 = "M" + cTf + "  ";
+  // the nearest line above and below the chart, if there is one out of view
+  const upF = LN.filter((q) => q.far > 0).sort((x, y) => x.p - y.p)[0], dnF = LN.filter((q) => q.far < 0).sort((x, y) => y.p - x.p)[0], ft = (q, ar) => (q.side > 0 ? "BUY line " : "SELL line ") + fmt(q.p, 2) + " " + ar;
+  g.font = "700 9.5px " + F; g.textAlign = "right"; g.textBaseline = "alphabetic";
+  if (upF) { g.globalAlpha = upF.st === 2 ? 1 : 0.55; g.fillStyle = upF.side > 0 ? ZB : ZS; g.fillText(ft(upF, "↑"), PR - 48, 14); }             // faint = no entry there now
+  if (dnF) { g.globalAlpha = dnF.st === 2 ? 1 : 0.55; g.fillStyle = dnF.side > 0 ? ZB : ZS; g.fillText(ft(dnF, "↓"), PR - 4, padT + PH - 5); }
+  g.globalAlpha = 1;
+  // header: the symbol, the candle size, LIVE or the day of the window
+  g.textBaseline = "alphabetic"; g.textAlign = "left"; g.font = "600 10.5px " + F;
+  const h2 = V.live ? "LIVE" : dayTx(tB - step), h3 = (V.live && !fresh ? "  EA offline" : "") + (V.wait ? "  loading..." : ""), wUp = upF ? g.measureText(ft(upF, "\u2191")).width + 12 : 0;
+  g.font = "600 10.5px " + F; let h1 = (sL && sL.sym ? String(sL.sym) + "  " : "") + "M" + cTf + "  "; if (padL + 4 + g.measureText(h1 + h2 + h3).width > PR - wUp) h1 = "M" + cTf + "  ";
   g.fillStyle = cMut; g.fillText(h1, padL + 4, 14); let hx = padL + 4 + g.measureText(h1).width;
   g.fillStyle = V.live ? (fresh ? UP : cMut) : AMB; g.fillText(h2, hx, 14); hx += g.measureText(h2).width;
-  if (h3) { g.fillStyle = cMut; g.fillText(h3, hx, 14); }
-  g.font = "700 10px " + F; g.textAlign = "right";
-  if (upF) { g.fillStyle = upF.side > 0 ? ZB : ZS; g.fillText(ft(upF, "above"), PR - 4, 14); }
-  if (dnF) { g.fillStyle = dnF.side > 0 ? ZB : ZS; g.fillText(ft(dnF, "below"), PR - 4, padT + PH - 5); }
+  if (h3) { g.fillStyle = cMut; g.fillText(h3, hx, 14); hx += g.measureText(h3).width; }
+  // BUY % / SELL % of everything together, small, in the head of the chart (the bar itself is under the chart)
+  const ab = allBar(), abT = ab.cb + ab.cs;
+  if (abT > 0) { const pb = Math.round(100 * ab.cb / abT), tx = pb >= 50 ? "BUY " + pb + "%" : "SELL " + (100 - pb) + "%"; g.font = "800 10.5px " + F; g.fillStyle = pb >= 50 ? ZB : ZS; if (hx + 12 + g.measureText(tx).width < PR - 50) g.fillText(tx, hx + 12, 14); }
+  V.vs = cVs; V.nc = NC;
 }
-// a finger (or the mouse) drags the chart sideways: the candles move with it
-let cDrag = null;
-document.addEventListener("pointerdown", (e) => { if (!e.target || e.target.id !== "zch" || !cView || cView.C.length < 3) return; cDrag = { x: e.clientX, y: e.clientY, id: e.pointerId, dx: 0, on: false }; });
-document.addEventListener("pointermove", (e) => {
-  if (!cDrag || e.pointerId !== cDrag.id) return;
-  const dx = e.clientX - cDrag.x, dy = e.clientY - cDrag.y;
-  if (!cDrag.on) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return; cDrag.on = true; }
-  cDrag.dx = dx; const c = $("zch"); if (c) c.style.transform = "translateX(" + Math.round(dx) + "px)";
-});
-function cDragEnd(e, go) {
-  if (!cDrag || (e && e.pointerId !== cDrag.id)) return;
-  const d = cDrag; cDrag = null; const c = $("zch"); if (c) c.style.transform = "";
-  if (go && d.on && cView && cView.cw > 0) { const k = Math.round(d.dx / cView.cw); if (k) chartGo("shift", k); }
+// the chart goes to a zone as soon as the step before it has finished (M5 -> M15 -> M1 pressed quickly must not lose the zone)
+function jumpSoon(t) { if (cBusy) { setTimeout(() => { if (zFocus === t) jumpSoon(t); }, 120); return; } chartGo("jump", t); }
+// THE FINGER (or the mouse) MOVES THE CHART SIDEWAYS, LIKE TRADINGVIEW: the candles follow at once, a flick lets them run on, back to the oldest of
+// the 90 days. Touch events with their own handling (iPhone Safari: a touch move that is not stopped here scrolls the page instead); an up / down
+// move still scrolls the page. While a finger is on the chart the card is not rebuilt (cHold), so the canvas under the finger stays the same one.
+let cPan = null, cHold = false, glideId = 0, glideT = 0, panQ = false;
+const panDraw = () => { if (panQ) return; panQ = true; requestAnimationFrame(() => { panQ = false; drawChart(); }); };
+// k candles back (k > 0) or forward (k < 0), from the candles the phone holds - no waiting. true = the window has moved
+function panBy(k) {
+  const V = cView; if (!V || !k || !dList.length) return false;      // the past needs the day packets of the EA v1.04 or later
+  const step = V.step, A = V.all && V.all.length ? V.all : V.C, n = A.length, was = cEnd; if (n < 3) return false;
+  if (k > 0) {
+    let i = n - 1 - k; const oldest = dKey(A[0].t) <= dList[0];
+    if (oldest && i < Math.min(n - 1, 40)) i = Math.min(n - 1, 40);  // the oldest candles on the phone: the window stops there
+    cEnd = i >= 0 ? A[i].t + step : A[0].t;
+  } else {
+    if (!cEnd) return false;                                         // it is at NOW already
+    const i0 = dList.findIndex((d) => d >= dKey(cEnd)); let rem = -k, e = 0, last = 0;
+    for (let j = i0; i0 >= 0 && j < dList.length && j < i0 + 5; j++) {
+      const p = dayC[dList[j]];
+      if (!p) { if (!dayP[dList[j]]) loadDay(dList[j]).then(() => { drawChart(); }); return false; }               // that day is on its way: wait there
+      if (!p.C) continue;
+      const B = agg(p.C.filter((x) => x.t >= cEnd), step); if (!B.length) continue;
+      if (last) { e = last; break; }                                 // a candle follows the one that was reached: still a view of the past
+      if (B.length > rem) { e = B[rem - 1].t + step; break; }
+      if (B.length === rem) { last = B[rem - 1].t + step; rem = 0; continue; }                                        // the last candle of that day: is there a later one?
+      rem -= B.length;
+    }
+    cEnd = e;                                                        // 0 = it has reached the newest candle on the phone: NOW
+  }
+  if (cEnd && dList.length && dKey(cEnd - 1) < dList[0]) cEnd = was;
+  return cEnd !== was;                                                // (the candles themselves say where NOW is - no clock is asked)
 }
-document.addEventListener("pointerup", (e) => cDragEnd(e, true));
-document.addEventListener("pointercancel", (e) => cDragEnd(e, false));
+function panStart(x, y, id) {
+  if (!cView || !cView.C || cView.C.length < 3 || cBusy) return;
+  if (glideId) { cancelAnimationFrame(glideId); glideId = 0; }
+  cPan = { x: x, y: y, id: id, on: false, ax: x, lx: x, lt: performance.now(), vx: 0 };
+}
+function panMove(x, y, ev) {
+  const d = cPan; if (!d) return;
+  if (!d.on) {
+    const dx = x - d.x, dy = y - d.y;
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+    if (Math.abs(dy) > Math.abs(dx)) { cPan = null; panDone(); return; }                                              // up / down: the page scrolls
+    d.on = true; d.ax = d.x; d.lx = x; d.lt = performance.now(); cHold = true;                                      // the candles follow from where the finger came down
+  }
+  if (ev && ev.cancelable) ev.preventDefault();                      // sideways on the chart: the page stays where it is
+  const now = performance.now(), dt = now - d.lt;
+  if (dt > 8) { d.vx = d.vx * 0.4 + (x - d.lx) / dt * 0.6; d.lx = x; d.lt = now; }
+  const cw = cView && cView.cw > 0 ? cView.cw : 3.5, k = Math.trunc((x - d.ax) / cw);
+  if (k) { d.ax += k * cw; let mv = false; try { mv = panBy(k); } catch (e) { mv = false; } if (mv) panDraw(); }
+}
+function panDone() { if (cHold) { cHold = false; render(); } }
+function panEnd(cancel) {
+  const d = cPan; cPan = null; if (!d || !d.on) { if (!glideId) panDone(); return; }
+  const v = performance.now() - d.lt < 120 ? d.vx : 0;               // screen dots a millisecond at the moment the finger left
+  if (!cancel && d.id >= 0 && Math.abs(v) > 0.3) glide(v); else panDone();                                           // a flick of the finger runs on (not the mouse)
+}
+// after a flick the chart runs on and slows down
+function glide(v) {
+  let last = performance.now(), acc = 0;
+  const f = (t) => {
+    let ok = true;
+    try {
+      const dt = Math.max(0, Math.min(40, t - last)); last = t; glideT = performance.now(); acc += v * dt; v *= Math.pow(0.997, dt);
+      const cw = cView && cView.cw > 0 ? cView.cw : 3.5, k = Math.trunc(acc / cw);
+      if (k) { acc -= k * cw; ok = panBy(k); if (ok) drawChart(); }
+    } catch (e) { ok = false; }
+    if (ok && Math.abs(v) > 0.03) glideId = requestAnimationFrame(f); else { glideId = 0; panDone(); }
+  };
+  glideT = performance.now(); glideId = requestAnimationFrame(f);
+}
+const touchOf = (L, id) => { for (let i = 0; i < L.length; i++) if (L[i].identifier === id) return L[i]; return null; };
+// a touch or a click anywhere else ends a run that is still going (a button pressed right after a flick must count at once). The card is
+// rebuilt only when the click itself arrives: a button that is rebuilt between the finger coming down and going up would lose its click.
+const glideStop = () => { if (glideId) { cancelAnimationFrame(glideId); glideId = 0; } };
+document.addEventListener("click", () => { if (cHold && !cPan && !glideId) panDone(); }, true);
+// ZOOM LIKE A TRADING APP. Two fingers on the chart, apart or together: fewer or more candles. One thumb up or down on the price scale (the right
+// edge of the chart): the candles get bigger or smaller. A double tap: back to normal. The number of candles is remembered by the phone.
+let cPinch = null, cVz = null, cTapT = 0, cTapX = 0, cTapY = 0;
+const onChart = (t) => !!t && (t.id === "zch" || t.id === "zsc");      // the chart, or the strip over its prices
+const NCMIN = 20, NCMAX = 240;
+const inScale = (x) => { const c = $("zch"); if (!c) return false; return x >= c.getBoundingClientRect().right - 60; };
+function zoomN(n) { n = Math.max(NCMIN, Math.min(NCMAX, Math.round(n))); if (n === NC) return false; NC = n; LS.set("zt.cn", String(NC)); return true; }
+function zoomV(v) { v = Math.max(0.25, Math.min(8, v)); if (Math.abs(v - 1) < 0.04) v = 1; if (Math.abs(v - cVs) < 0.003) return false; cVs = v; return true; }
+const tDist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+function tapAt(x, y, onScale) {
+  const now = Date.now(), dbl = now - cTapT < 340 && Math.abs(x - cTapX) < 32 && Math.abs(y - cTapY) < 32;
+  cTapT = dbl ? 0 : now; cTapX = x; cTapY = y;
+  if (!dbl) return;
+  let ch = false; if (cVs !== 1) { cVs = 1; ch = true; } if (!onScale && NC !== 96) { NC = 96; LS.set("zt.cn", "96"); ch = true; }
+  if (ch) drawChart();
+}
+document.addEventListener("touchstart", (e) => {
+  const onC = onChart(e.target);
+  if (e.touches.length === 2 && onC && cView && cView.C && cView.C.length >= 3) {             // two fingers: zoom
+    cPan = null; glideStop(); cVz = null; cPinch = { d0: Math.max(24, tDist(e.touches[0], e.touches[1])), n0: NC }; cHold = true; return;
+  }
+  if (e.touches.length !== 1 || !onC) { if (cPan) panEnd(true); glideStop(); return; }
+  const t = e.touches[0];
+  if (inScale(t.clientX) && cView && cView.C && cView.C.length >= 3) { glideStop(); cPan = null; cVz = { y0: t.clientY, s0: cVs, id: t.identifier, mv: false }; cHold = true; return; }   // the price scale
+  panStart(t.clientX, t.clientY, t.identifier);
+}, { passive: true });
+document.addEventListener("touchmove", (e) => {
+  if (cFull && e.cancelable && e.target && e.target.closest && e.target.closest(".zfull")) e.preventDefault();       // full screen: the page behind never moves
+  if (cPinch) { if (e.touches.length < 2) return; if (e.cancelable) e.preventDefault(); if (zoomN(cPinch.n0 * cPinch.d0 / Math.max(24, tDist(e.touches[0], e.touches[1])))) panDraw(); return; }
+  if (cVz) { const t = touchOf(e.touches, cVz.id); if (!t) return; if (e.cancelable) e.preventDefault(); if (Math.abs(t.clientY - cVz.y0) > 4) cVz.mv = true; if (zoomV(cVz.s0 * Math.exp((cVz.y0 - t.clientY) / 110))) panDraw(); return; }
+  if (!cPan || cPan.id < 0) return; const t = touchOf(e.touches, cPan.id); if (t) panMove(t.clientX, t.clientY, e);
+}, { passive: false });
+document.addEventListener("touchend", (e) => {
+  const ct = e.changedTouches && e.changedTouches[0];
+  if (cPinch) { if (e.touches.length < 2) { cPinch = null; panDone(); } return; }
+  if (cVz) { if (!touchOf(e.touches, cVz.id)) { const mv = cVz.mv; cVz = null; panDone(); if (!mv && ct) tapAt(ct.clientX, ct.clientY, true); } return; }
+  if (!cPan || cPan.id < 0 || touchOf(e.touches, cPan.id)) return;
+  const tap = !cPan.on; panEnd(false); if (tap && ct) tapAt(ct.clientX, ct.clientY, false);
+}, { passive: true });
+document.addEventListener("touchcancel", () => { cPinch = null; cVz = null; if (cPan && cPan.id >= 0) panEnd(true); else panDone(); }, { passive: true });
+// an iPhone has its own two-finger signal: it must not make the whole page bigger
+document.addEventListener("gesturestart", (e) => { if (onChart(e.target) && e.cancelable) e.preventDefault(); });
+// a computer: the wheel zooms while the chart has the full screen (on the price scale: the height of the candles); a double click sets it back
+document.addEventListener("wheel", (e) => {
+  if (!cFull || !onChart(e.target)) return; e.preventDefault();
+  if (inScale(e.clientX) ? zoomV(cVs * (e.deltaY < 0 ? 1.12 : 1 / 1.12)) : zoomN(NC * (e.deltaY < 0 ? 0.88 : 1 / 0.88))) drawChart();
+}, { passive: false });
+document.addEventListener("dblclick", (e) => { if (onChart(e.target)) { cTapT = Date.now(); cTapX = e.clientX; cTapY = e.clientY; tapAt(e.clientX, e.clientY, inScale(e.clientX)); } });
+// the mouse of a PC (a finger is handled above)
+document.addEventListener("pointerdown", (e) => { if (!onChart(e.target)) { glideStop(); return; } if (e.pointerType !== "mouse") return; if (inScale(e.clientX)) { cVz = { y0: e.clientY, s0: cVs, id: -1, mv: false }; return; } panStart(e.clientX, e.clientY, -1); }, true);
+document.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; if (cVz && cVz.id === -1) { if (zoomV(cVz.s0 * Math.exp((cVz.y0 - e.clientY) / 110))) drawChart(); return; } if (cPan && cPan.id === -1) panMove(e.clientX, e.clientY, null); });
+document.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") return; if (cVz && cVz.id === -1) { cVz = null; return; } if (cPan && cPan.id === -1) panEnd(false); });
+// a slide that never ended (the finger left the screen without a signal): the card is set free again
+setInterval(() => {
+  if (glideId && performance.now() - glideT > 3000) { cancelAnimationFrame(glideId); glideId = 0; }
+  if (cPan && performance.now() - cPan.lt > 15000) panEnd(true); else if (cHold && !cPan && !glideId) panDone();
+}, 1000);
 document.addEventListener("change", (e) => { if (e.target && e.target.id === "cdt" && e.target.value) chartGo("date", e.target.value); });
 setInterval(tick, 500);
+setInterval(pxLoop, 110);
+// the entry line of an alive zone, as the EA sent it (0 = not known)
+function entOf(z) {
+  if (!px || pxAcc !== cur || !Array.isArray(px.z)) return 0;
+  const nm = META[z.k][0], q = px.z.find((v) => Array.isArray(v) && num(v[0]) === z.born && (num(v[1]) > 0 ? 1 : -1) === z.side && v[6] === nm);
+  return q ? num(q[3]) : 0;
+}
+let zPast = LS.get("zt.zpast", "0") === "1";                         // the zones of the past are shown only when he asks for them (the list is long)
 function vZoneLog(stOf) {
   const nowS = srvNow() || Math.floor(Date.now() / 1000);
   let h = '<div class="card zc"><div class="lbl"><span>ZONES</span><button class="zt' + (zShow ? " on" : "") + '" data-zs="1">' + (zShow ? "<i></i>ZONES ON" : "ZONES OFF") + "</button></div>";
   if (!zShow) return h + '<div class="ovnote">The ZONES button only shows or hides this card. It does not start or stop any trading.</div></div>';
-  const d0 = new Date(nowS * 1000), day0 = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), d0.getUTCDate()) / 1000, wd = (d0.getUTCDay() + 6) % 7;
-  const from = zRange === "d" ? day0 : zRange === "w" ? day0 - wd * 86400 : zRange === "q" ? day0 - 90 * 86400 : day0 - 30 * 86400;
-  const L = zonesAll().filter((z) => z.born >= from);
-  const dm2 = (t) => dayTx(t);
-  const nB = L.filter((z) => z.side > 0).length, nV = L.filter((z) => zAlive(z)).length, nT = L.filter((z) => z.ntr > 0).length;
-  h += '<div class="zseg zseg4">' + [["d", "TODAY"], ["w", "WEEK"], ["m", "30 DAYS"], ["q", "90 DAYS"]].map((x) => '<button class="zr' + (zRange === x[0] ? " on" : "") + '" data-zr="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>" +
-    '<div class="zsum"><b>' + N(L.length) + "</b> zones &middot; <span class=\"zg\">" + N(nB) + " BUY</span> &middot; <span class=\"zrd\">" + N(L.length - nB) + " SELL</span> &middot; " + N(nV) + " valid now &middot; " + N(nT) + " traded</div>";
-  if (!L.length) h += '<div class="ovnote">' + (ovDone ? "No zone in this period yet. A zone is made at the start of an hour when many systems open the same way together." : "Loading the zones...") + "</div>";
-  L.slice(0, zMore).forEach((z) => {
+  const ALL = zonesAll(), V = ALL.filter((z) => zAlive(z)), dm2 = (t) => dayTx(t);
+  const item = (z) => {
     const kindT = z.kind >= 60 ? "big" : z.kind >= 40 ? "middle" : z.kind >= 30 ? "small" : "mini", al = zAlive(z);
     let chip, cc;
     if (z.ntr > 0) { chip = "TRADED" + (z.ntr > 1 ? " x" + z.ntr : ""); cc = "tr"; }
@@ -955,14 +1287,32 @@ function vZoneLog(stOf) {
     else if (!z.log) { chip = "PAST"; cc = "nv"; }
     else if (z.nsig > 0) { chip = "SIGNAL &middot; no trade"; cc = "sg"; }
     else { chip = "NOT VALID"; cc = "nv"; }
-    h += '<div class="zi ' + (z.side > 0 ? "zb" : "zs") + (al ? "" : " old") + '" data-zj="' + z.born + '"><div class="z1"><span class="zside">' + (z.side > 0 ? "BUY ZONE" : "SELL ZONE") + "</span><b>" + N(fmt(z.lvl, 2)) + '</b><span class="chip c' + cc + '">' + chip + "</span></div>" +
+    return '<div class="zi ' + (z.side > 0 ? "zb" : "zs") + (al ? "" : " old") + '" data-zj="' + z.born + '"><div class="z1"><span class="zside">' + (z.side > 0 ? "BUY ZONE" : "SELL ZONE") + "</span><b>" + N(fmt(z.lvl, 2)) + '</b><span class="chip c' + cc + '">' + chip + "</span></div>" +
       '<div class="z2">' + META[z.k][0] + " &middot; " + kindT + " &middot; " + N(z.big) + " systems together</div>" +
-      '<div class="z3">Made ' + dm2(z.born) + " " + N(hm(z.born)) + (al ? " &middot; " + tkS(z.born) + " ago" : "") +
+      '<div class="z3">Made ' + dm2(z.born) + " " + N(hm(z.born)) + (al ? " &middot; " + tkS(z.born) + " ago" + (entOf(z) > 0 ? ' &middot; <b class="' + (z.side > 0 ? "zg" : "zrd") + '">entry line ' + N(fmt(entOf(z), 2)) + "</b>" : "") : "") +
       (!z.log ? " &middot; from the 90-day test on this broker" : (z.tArm > 0 ? " &middot; active " + N(hm(z.tArm)) : " &middot; not active yet") + (z.tSig > 0 ? " &middot; entry signal " + N(hm(z.tSig)) : "") +
       (al ? " &middot; valid about 24 trading hours" : z.tEnd > 0 ? " &middot; ended " + dm2(z.tEnd) + " " + N(hm(z.tEnd)) : "")) + ' &middot; <span class="zgo">SHOW ON CHART &#9654;</span></div></div>';
-  });
-  if (L.length > zMore) h += '<button class="zmore" data-zm="1">SHOW 80 MORE (' + N(Math.min(zMore, L.length)) + " of " + N(L.length) + ")</button>";
-  return h + '<div class="ovnote">Zones of the systems that are RUNNING (if none runs: of the system chosen below). Tap a zone to see it on the chart. Red = SELL zone, green = BUY zone. VALID = still alive, with a clock that shows how long ago it was made (waiting: the price must first move away; ready: an entry is possible when the price comes back). TRADED = the EA opened a trade from it. SIGNAL &middot; no trade = it gave an entry but a filter said no or the system was OFF. NOT VALID = ended without an entry. PAST = a zone of the last 90 days from the test on this broker (the EA works it out once a day). Times are broker time. This card only shows zones; it does not change trading.</div></div>';
+  };
+  // the zones that are valid now: always shown
+  const vB = V.filter((z) => z.side > 0).length;
+  h += '<div class="zsum"><b>' + N(V.length) + "</b> valid zone" + (V.length === 1 ? "" : "s") + " now" + (V.length ? ' &middot; <span class="zg">' + N(vB) + ' BUY</span> &middot; <span class="zrd">' + N(V.length - vB) + " SELL</span>" : "") + "</div>";
+  if (!V.length) h += '<div class="ovnote">' + (ovDone ? "No valid zone now. A zone is made at the start of an hour when many systems open the same way together." : "Loading the zones...") + "</div>";
+  V.forEach((z) => { h += item(z); });
+  // the zones of the past: only after the button PAST ZONES
+  h += '<button class="zmore zpb' + (zPast ? " on" : "") + '" data-zp="1">' + (zPast ? "PAST ZONES &#9650; &nbsp;hide" : "PAST ZONES &#9660;") + "</button>";
+  if (zPast) {
+    const d0 = new Date(nowS * 1000), day0 = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), d0.getUTCDate()) / 1000, wd = (d0.getUTCDay() + 6) % 7;
+    const from = zRange === "d" ? day0 : zRange === "w" ? day0 - wd * 86400 : zRange === "q" ? day0 - 90 * 86400 : day0 - 30 * 86400;
+    const L = ALL.filter((z) => !zAlive(z) && z.born >= from), nB = L.filter((z) => z.side > 0).length, nT = L.filter((z) => z.ntr > 0).length;
+    h += '<div class="zseg zseg4">' + [["d", "TODAY"], ["w", "WEEK"], ["m", "30 DAYS"], ["q", "90 DAYS"]].map((x) => '<button class="zr' + (zRange === x[0] ? " on" : "") + '" data-zr="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>" +
+      '<div class="zsum"><b>' + N(L.length) + "</b> past zones &middot; <span class=\"zg\">" + N(nB) + " BUY</span> &middot; <span class=\"zrd\">" + N(L.length - nB) + " SELL</span> &middot; " + N(nT) + " traded</div>";
+    if (!L.length) h += '<div class="ovnote">' + (ovDone ? "No past zone in this period." : "Loading the zones...") + "</div>";
+    L.slice(0, zMore).forEach((z) => { h += item(z); });
+    if (L.length > zMore) h += '<button class="zmore" data-zm="1">SHOW 80 MORE (' + N(Math.min(zMore, L.length)) + " of " + N(L.length) + ")</button>";
+  }
+  return h + '<div class="ovnote">Zones of the systems that are RUNNING (if none runs: of the system chosen below). Tap a zone to see it on the chart. Red = SELL zone, green = BUY zone. VALID = still alive, with a clock that shows how long ago it was made (waiting: the price must first move away; ready: an entry is possible when the price comes back). ' +
+    (zPast ? "PAST ZONES: TRADED = the EA opened a trade from it. SIGNAL &middot; no trade = it gave an entry but a filter said no or the system was OFF. NOT VALID = ended without an entry. PAST = a zone of the last 90 days from the test on this broker (the EA works it out once a day). " : "The button PAST ZONES opens the zones that have ended (up to 90 days back). ") +
+    "Times are broker time. This card only shows zones; it does not change trading.</div></div>";
 }
 function vOver() {
   const stOf = (k) => (k === node && st() ? st() : (ov[k] || {}).st);
@@ -990,7 +1340,8 @@ function vOver() {
     else if (l1 >= 0.01) sug = "Turn ON only <b>1 PRIME</b>, lot <b>0.01</b>. Keep the others OFF.";
     else sug = "This balance is small for lot 0.01 (a tested drop would be " + fmt(100 * 952 * cvf / bal, 0) + "% of it). Use a cent account, or demo only.";
   }
-  let h = vZoneLog(stOf) + '<div class="card"><div class="lbl"><span>MY SYSTEMS</span><span>' + N(SHOW.length) + " systems &middot; " + N(nOn) + " running</span></div>" +
+  const nW = ORDER.filter((k) => { const s1 = stOf(k); return !!s1 && Date.now() - num(s1.t) < 150000 && num(s1.on) === 1 && sensMiss(k).length > 0; }).length;
+  let h = vZoneLog(stOf) + '<div class="card"><div class="lbl"><span>MY SYSTEMS</span><span>' + N(SHOW.length) + " systems &middot; " + N(nOn - nW) + " running" + (nW ? " &middot; " + N(nW) + " wait for a sensor" : "") + "</span></div>" +
     '<div class="sugg"><div class="sh">SUGGESTION FOR YOUR BALANCE' + (bal > 0 ? " (" + N(fmt(bal, 0)) + " " + curr + ")" : "") + "</div>" + sug + "</div>" +
     '<div class="comb"><div class="sh">RUNNING NOW, TOGETHER: ' + (nOn ? N(nOn) + " system" + (nOn > 1 ? "s" : "") + " (" + names.join(" + ") + ")" : "nothing is running") + "</div>" +
     (nOn ? "<div>Last 90 days on this broker: " + (has90 ? money(t90) : "no test yet") + "</div><div>12-month test: " + money(net12) + " &middot; about " + money(net12 / 11.6) + " a month</div><div>Biggest drop in that test: " + N(fmt(dd, 0)) +
@@ -998,9 +1349,11 @@ function vOver() {
   SHOW.forEach((k, i) => {
     const s1 = stOf(k), te = teOf(k), R = RSA[k], lot = s1 && num(s1.lot) > 0 ? num(s1.lot) : 0.01, fresh = !!s1 && Date.now() - num(s1.t) < 150000, on = fresh && num(s1.on) === 1;
     const can = fresh && num(s1.btn) === 1 && num(s1.lock) !== 1, scT = te ? lot / (te.lot > 0 ? te.lot : 0.01) : 1, scR = (lot / 0.01) * cvf, M = META[k], R7 = RS7A[k];
-    h += '<div class="src' + (k === node ? " sel" : "") + (on ? " run" : "") + '" data-node="' + k + '"><div class="s1"><div class="nm"><span class="rk">' + (i + 1) + "</span><div><b>" + M[0] + "</b> " + stars(M[1]) +
+    const miss = on ? sensMiss(k) : [], swt = miss.length > 0;      // switched on, but its sensor does not deliver: it cannot make zones or trades
+    h += '<div class="src' + (k === node ? " sel" : "") + (on ? " run" : "") + (swt ? " wt" : "") + '" data-node="' + k + '"><div class="s1"><div class="nm"><span class="rk">' + (i + 1) + "</span><div><b>" + M[0] + "</b> " + stars(M[1]) +
       '<span class="stt">' + SRC[k].name.replace("ZONE", "Zone") + " &middot; lot " + N(fmt(lot, 2)) + (!s1 ? " &middot; no data" : !fresh ? ' &middot; <span class="dn">EA offline</span>' : "") + "</span></div></div>" +
-      '<button class="tg' + (on ? " on" : "") + '" data-rnode="' + k + '" data-rop="' + (on ? "pause" : "resume") + '"' + (can ? "" : " disabled") + ">" + (on ? "<i></i>RUNNING" : !s1 ? "NOT LOADED" : "OFF") + "</button></div>" +
+      '<button class="tg' + (on ? " on" : "") + (swt ? " wt" : "") + '" data-rnode="' + k + '" data-rop="' + (on ? "pause" : "resume") + '"' + (can ? "" : " disabled") + ">" + (swt ? "<i></i>SENSOR WAITING" : on ? "<i></i>RUNNING" : !s1 ? "NOT LOADED" : "OFF") + "</button></div>" +
+      (swt ? '<div class="swt">Waiting for ' + (miss.length > 1 ? "its sensors: " : "its sensor: ") + miss.join(", ") + ". No zones and no trades until " + (miss.length > 1 ? "these sensor EAs run" : "this sensor EA runs") + " in MetaTrader.</div>" : "") +
       '<div class="sl">' + (bal > 0 ? "Suggested lot if all 11 run: <b>" + fmt(Math.max(0.01, Math.floor(0.17 * (M[1] / 5) * (bal / 400000) / cvf * 100) / 100), 2) + "</b>" : "") + (!s1 && ovDone ? ' <span class="dn">&middot; this system is not in the EA that runs now (needs the ZoneOne EA with 11 systems)</span>' : "") + "</div>" +
       '<div class="kp"><div><span>LIVE (REAL TRADES)</span><b>' + (s1 ? money(s1.all) : "&ndash;") + "</b><em>" + (s1 ? N(fmt(s1.n, 0)) + " closed trades" : "no data") + "</em></div>" +
       "<div><span>LAST 90 DAYS HERE</span><b>" + (te ? money((te.gw - te.gl) * scT) : "&ndash;") + "</b><em>" + (te ? N(fmt(te.n, 0)) + " trades (test)" : "no broker test yet") + "</em></div>" +
@@ -1010,7 +1363,7 @@ function vOver() {
   });
   if (!ovDone) h += '<div class="ovnote">Looking for the other systems...</div>';
   const tailB = '<div class="belongs" id="belongs">DETAILS BELOW: <b>' + (ORDER.indexOf(node) + 1) + " " + META[node][0] + "</b> (" + SRC[node].name.replace("ZONE", "Zone") + ")<span>Status, lot buttons, zones, trades and the calendar with LIVE / 90 DAYS / 12 MONTHS / 6.5 YEARS - all of this system. Tap another system above to change.</span></div>";
-  return h + '<div class="ovnote">Stars = profit for its risk in the 12-month test (5 = best). The button starts or stops one system (RUNNING / OFF); several running systems work together and the box above adds them up. Tap a system to see its details, lot buttons and calendar below. Money is shown for each system\'s lot now.</div></div>' + tailB;
+  return h + '<div class="ovnote">Stars = profit for its risk in the 12-month test (5 = best). The button starts or stops one system (RUNNING / OFF). SENSOR WAITING = switched on, but its sensor EA does not run in MetaTrader yet, so it makes no zones and no trades. Several running systems work together and the box above adds them up. Tap a system to see its details, lot buttons and calendar below. Money is shown for each system\'s lot now.</div></div>' + tailB;
 }
 function render() {
   const s = st(), on = online();
@@ -1019,7 +1372,7 @@ function render() {
   let top = vOver();
   if (!ready()) top += '<div class="err">' + T("e_cfg") + "</div>"; else if (conn.err) top += '<div class="err">' + T(conn.err) + "</div>";
   if (!$("v0")) { $("view").innerHTML = '<div id="vc"></div><div id="v0"></div><div id="v1"></div><div id="v2"></div><div id="v3"></div><div id="v4"></div><div id="v5"></div><div id="v6"></div><div id="v7"></div>'; last = {}; }
-  put("vc", vChart()); put("v0", top); put("v1", vStatus()); put("v2", vAgree()); put("v3", vZones()); put("v4", vOpen()); put("v5", vResult()); put("v6", vClosed()); put("v7", vFoot()); drawChart(); tick();
+  if (!cHold) put("vc", vChart()); put("v0", top); put("v1", vStatus()); put("v2", vAgree()); put("v3", vZones()); put("v4", vOpen()); put("v5", vResult()); put("v6", vClosed()); put("v7", vFoot()); drawChart(); tick();
 }
 window.addEventListener("resize", () => { drawChart(); });
 //--- dialogs ------------------------------------------------------------------------------------------------------------------
@@ -1099,18 +1452,23 @@ async function loop() {
     if (cur && now - tOv > 60000) { tOv = now; loadOv(); }
   } finally { looping = false; render(); }
 }
-function start() { tLive = tMark = tAcc = tHist = 0; loop(); }
+function start() { tLive = tMark = tAcc = tHist = 0; if (ready() && cur) loadChart(); loop(); }
 let tOv = 0;
 document.addEventListener("click", (ev) => {
-  const b = ev.target.closest ? ev.target.closest("[data-cs],[data-ct],[data-cg],[data-zm],[data-zs],[data-zr],[data-zj],[data-rop],[data-lot],[data-op],[data-cal],[data-cm],[data-node]") : null; if (!b || b.disabled) return;
+  const b = ev.target.closest ? ev.target.closest("[data-cs],[data-ct],[data-cg],[data-ce],[data-cf],[data-set],[data-zp],[data-zm],[data-zs],[data-zr],[data-zj],[data-rop],[data-lot],[data-op],[data-cal],[data-cm],[data-node]") : null; if (!b || b.disabled) return;
   if (b.hasAttribute("data-cs")) { cShow = !cShow; LS.set("zt.cshow", cShow ? "1" : "0"); tOv = 0; render(); return; }
   if (b.hasAttribute("data-ct")) {
     const v = b.getAttribute("data-ct"); if (["1", "5", "15"].indexOf(v) < 0 || v === cTf) return;
+    const V0 = cView, zIn = zFocus > 0 && !!V0 && V0.C.length > 0 && zFocus >= V0.C[0].t && zFocus < V0.C[V0.C.length - 1].t + V0.step;
     cTf = v; LS.set("zt.ctf", v); lvC = [];
-    if (cEnd && zFocus) chartGo("jump", zFocus); else { if (cEnd) cEnd = Math.ceil(cEnd / cStep()) * cStep(); render(); }
+    if (zIn) { render(); jumpSoon(zFocus); } else { if (cEnd) cEnd = Math.ceil(cEnd / cStep()) * cStep(); render(); }
     return;
   }
+  if (b.hasAttribute("data-cf")) { fullSet(!cFull); return; }
+  if (b.hasAttribute("data-set")) { settings(); return; }
+  if (b.hasAttribute("data-ce")) { cEa = !cEa; LS.set("zt.cea", cEa ? "1" : "0"); render(); return; }
   if (b.hasAttribute("data-cg")) { const q = b.getAttribute("data-cg"); if (q === "pz" || q === "nz") chartGo("zone", q === "pz" ? -1 : 1); else chartGo(q, 0); return; }
+  if (b.hasAttribute("data-zp")) { zPast = !zPast; LS.set("zt.zpast", zPast ? "1" : "0"); zMore = 80; render(); return; }
   if (b.hasAttribute("data-zm")) { zMore += 80; render(); return; }
   if (b.hasAttribute("data-zj")) {
     const t = +b.getAttribute("data-zj"); if (!cShow) { cShow = true; LS.set("zt.cshow", "1"); }
