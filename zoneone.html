@@ -370,15 +370,39 @@ select.acc{border:1px solid var(--line);background:var(--card2);color:var(--txt)
 .zsec.a{margin-top:8px}
 .cbar .cbn{width:72px}.cbar.a .cbn{color:#2ECC8F}.cbar.v .cbn{color:#8FB6FF}.cbar .cbn i{font-style:normal;color:var(--mut);font-weight:700;margin-left:4px}
 .mk{font-size:9px;margin-left:2px}
-/* v42: every section under its full-width bar */
+/* v42: every section under its full-width bar. v43: bigger bars - an icon box, the name over its summary, a round arrow -
+   and a light that runs round the edge of every bar (svg.bm, moved by beams()) */
 #v5{order:4} #v0{order:5} #vIT{order:6} #vSB{order:6} #vS{order:7}
-.sbar{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 8px;padding:0 14px 0 0;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-family:inherit;text-align:start;box-shadow:var(--shadow);overflow:hidden}
-.sbar>i{flex:none;align-self:stretch;width:5px;background:var(--sbk)}
-.sbar>b{flex:none;font-size:12.5px;font-weight:800;letter-spacing:.07em}
-.sbar>span{flex:1;min-width:0;text-align:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:600;color:var(--sec)}
-.sbar>em{flex:none;font-style:normal;font-size:10px;color:var(--mut)}
-.sbar.on{border-color:var(--sbk);background:linear-gradient(90deg,color-mix(in srgb,var(--sbk) 18%,transparent),transparent 75%),var(--card)}
+.sbar{--sbk:#4F8CFF;position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:66px;margin:0 0 10px;padding:9px 12px 9px 11px;border-radius:18px;border:1px solid var(--line);border-color:color-mix(in srgb,var(--sbk) 32%,var(--line));background:var(--card);background:radial-gradient(120% 150% at 0% 0%,color-mix(in srgb,var(--sbk) 15%,transparent),transparent 58%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 55%),var(--card);color:var(--txt);font-family:inherit;text-align:start;box-shadow:0 10px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06);cursor:pointer;-webkit-user-select:none;user-select:none;transition:transform .12s}
+.sbar:active{transform:scale(.985)}
+.sbar>.bm{position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible;pointer-events:none;z-index:1}
+.bm rect{fill:none;stroke:var(--sbk);stroke-linecap:round}
+.bm .g{stroke-width:8;opacity:.2}.bm .t{stroke-width:2.2;opacity:.62}.bm .h{stroke-width:3;stroke:#fff;stroke:color-mix(in srgb,var(--sbk) 40%,#fff)}
+html[data-bml="o"] .bm{display:none}
+.sbar>.bi,.sbar>.bt,.sbar>em{position:relative;z-index:2}
+.sbar svg{display:block}
+.sbar>.bi{flex:none;width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--sbk);box-shadow:0 6px 16px rgba(0,0,0,.3);background:linear-gradient(145deg,color-mix(in srgb,var(--sbk) 88%,#fff),color-mix(in srgb,var(--sbk) 64%,#000));box-shadow:0 6px 16px color-mix(in srgb,var(--sbk) 36%,transparent),inset 0 1px 0 rgba(255,255,255,.3)}
+.sbar>.bi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sbar>.bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sbar>.bt>b{font-size:15.5px;font-weight:800;letter-spacing:.07em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar>.bt>span{font-size:13px;font-weight:600;line-height:1.3;color:var(--sec);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.sbar>em{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--sec);background:var(--card2);background:color-mix(in srgb,var(--sbk) 12%,var(--card2));border:1px solid var(--line);border-color:color-mix(in srgb,var(--sbk) 30%,var(--line))}
+.sbar>em svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sbar.on{border-color:var(--sbk);border-color:color-mix(in srgb,var(--sbk) 70%,transparent);background:var(--card);background:radial-gradient(130% 170% at 0% 0%,color-mix(in srgb,var(--sbk) 28%,transparent),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 55%),var(--card);box-shadow:0 10px 30px rgba(0,0,0,.4);box-shadow:0 10px 30px color-mix(in srgb,var(--sbk) 20%,rgba(0,0,0,.4)),inset 0 1px 0 rgba(255,255,255,.08)}
+.sbar.on>em{transform:rotate(180deg);color:#fff;background:var(--sbk);border-color:var(--sbk)}
 .sbar.kr{--sbk:#22C55E}.sbar.kz{--sbk:#A78BFA}.sbar.kt{--sbk:#F59E0B}.sbar.km{--sbk:#4F8CFF}.sbar.ks{--sbk:#14B8A6}.sbar.ku{--sbk:#94A3B8}.sbar.ko{--sbk:#F97316}.sbar.kc{--sbk:#64748B}
+.sbar.kg{--sbk:#EAB308}.sbar.kl{--sbk:#38BDF8}.sbar.kx{--sbk:#818CF8}.sbar.kp{--sbk:#F472B6}
+.sbar.sub{min-height:56px;margin:10px 0 0;padding:7px 10px 7px 9px;border-radius:15px;gap:10px;background:var(--card2);background:radial-gradient(120% 150% at 0% 0%,color-mix(in srgb,var(--sbk) 13%,transparent),transparent 58%),var(--card2);box-shadow:0 6px 16px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.05)}
+.sbar.sub.on{background:var(--card2);background:radial-gradient(130% 170% at 0% 0%,color-mix(in srgb,var(--sbk) 24%,transparent),transparent 62%),var(--card2)}
+.sbar.sub>.bi{width:34px;height:34px;border-radius:11px}.sbar.sub>.bi svg{width:18px;height:18px}
+.sbar.sub>.bt>b{font-size:13px;letter-spacing:.08em}.sbar.sub>.bt>span{font-size:12.5px}
+.sbar.sub>em{width:28px;height:28px}.sbar.sub>em svg{width:14px;height:14px}
+.sbar.kg>.bt>span{color:var(--txt)}
+.sbar.kp{margin:0 0 10px}.lbl+.sbar.sub{margin-top:0}.sbar.sub+.sugg{margin-top:8px}.sbar.sub.on+.tbl{margin-top:8px}
+html[data-skin="light"] .sbar{box-shadow:0 6px 18px rgba(22,32,51,.10),inset 0 1px 0 #fff}
+html[data-skin="light"] .sbar.sub{box-shadow:0 3px 10px rgba(22,32,51,.08)}
+html[data-skin="light"] .bm .h{stroke:var(--sbk)}html[data-skin="light"] .bm .g{opacity:.12}
+@media (max-width:350px){.sbar{gap:10px;padding:8px 10px 8px 9px}.sbar>.bi{width:38px;height:38px;border-radius:12px}.sbar>.bt>b{font-size:14.5px;letter-spacing:.05em}.sbar>.bt>span{font-size:12.5px}}
 .sbar .ktag{margin-left:4px}
 .sbx.nl>.card>.lbl:first-child{display:none}
 @media (max-width:400px){.src.cpt .nm{gap:5px}.src.cpt .nm .star0{margin-left:-5px}}
@@ -530,7 +554,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v42.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v43.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -799,7 +823,7 @@ function vResult() {
 function rBtns() {                                                  // v41: one line (what is chosen); a tap opens all the buttons, choosing one closes them
   const cTx = rGrp === "a" ? '<span class="atag">ALL ACTUAL</span> &middot; ' + N(grpKeys("a").length) : rGrp === "v" ? '<span class="vtag">ALL VIRTUAL</span> &middot; ' + N(grpKeys("v").length) :
     rGrp === "x" ? "A + V ALL &middot; " + N(grpKeys("x").length) : N(ORDER.indexOf(node) + 1) + " " + META[node][0];
-  let h = '<button class="rpk' + (rbOpen ? " on" : "") + '" data-rbo="1"><b>SYSTEMS</b><span>' + cTx + "</span><i>" + (rbOpen ? "&#9650;" : "&#9660;") + "</i></button>";
+  let h = xbar("sub kp", 'data-rbo="1"', "p", "SYSTEMS", cTx, rbOpen);                           // v43: a bar like the others
   if (!rbOpen) return h;
   h += '<div class="rbt">';
   for (const k of ORDER) { const s1 = stAny(k); h += '<button class="rb' + (!s1 ? "" : isAct(s1) ? " a" : " v") + (!rGrp && k === node ? " on" : "") + '" data-rs="' + k + '">' + META[k][0] + "</button>"; }
@@ -927,7 +951,7 @@ function statTable(o, sc) {
 // v41: a table under its own button (closed at the start; the phone remembers it)
 function tTog(name, sub, html) {
   if (!html) return "";
-  return '<button class="ttg' + (stOpen ? " on" : "") + '" data-sto="1"><b>' + name + "</b><span>" + sub + "</span><i>" + (stOpen ? "&#9650;" : "&#9660;") + "</i></button>" + (stOpen ? html : "");
+  return xbar("sub kx", 'data-sto="1"', "x", name, sub, stOpen) + (stOpen ? html : "");          // v43: a bar like the others
 }
 function sysTable(sys, sc) {
   if (!sys || !sys.length) return "";
@@ -955,7 +979,7 @@ function vFoot() {
   const s = st(); if (!s) return "";
   const g = s.sig || [];
   return '<div class="note" style="text-align:center">' + T("f_bal") + " " + N(fmt(s.bal, 2)) + " &middot; " + T("f_eq") + " " + N(fmt(s.eq, 2)) + " " + N(esc(s.cur || "")) + "<br>" +
-    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v42") + "</div>";
+    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v43") + "</div>";
 }
 //--- all the zone sources: state, lot and the last 90 days on this broker (two small requests a source, once a minute) -------
 let ov = {}, ovDone = false;
@@ -1019,9 +1043,46 @@ function vInTrade() {
 // v42: every section under its own full-width bar (the chart stays open): RESULT, ZONES, IN TRADE NOW, MY SYSTEMS, SYSTEMS, STATUS, OPEN TRADES,
 // CLOSED TRADES. A tap opens the section under its bar, another tap closes it; any number open; the phone remembers (zt.sec). All closed at the first start.
 const isOpen = (c) => secO.indexOf(c) >= 0;
-function sbar(c, name, sub) {
-  const on = isOpen(c);
-  return '<button class="sbar k' + c + (on ? " on" : "") + '" data-sec="' + c + '"><i></i><b>' + name + "</b><span>" + sub + "</span><em>" + (on ? "&#9650;" : "&#9660;") + "</em></button>";
+// v43: every bar - an icon box, the name over its summary, a round arrow, and a light that runs round its edge
+const BIC = { r: "M4 20h16M7 16.5V12M12 16.5V7M17 16.5v-6.5", z: "M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5", t: "M2 12h4l3-7 4 14 3-7h6",
+  m: "M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z", s: "M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z",
+  u: "M3.5 17a8.5 8.5 0 0 1 17 0M12 17l4.5-5.5M13.5 17a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z", o: "M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4",
+  c: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12.5l2.7 2.7L16 9.8", g: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3Z",
+  l: "M3 5h18v14H3ZM3 10h18M3 15h18M9 5v14", x: "M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01", p: "M3 6h9M16 6h5M3 12h3M10 12h11M3 18h11M18 18h3M14 4v4M8 10v4M16 16v4" };
+const BMS = '<svg class="bm" aria-hidden="true"><rect class="g"></rect><rect class="t"></rect><rect class="h"></rect></svg>';
+const bico = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + BIC[k] + '"></path></svg>';
+function xbar(cls, attr, ic, name, sub, on) {
+  return '<button class="sbar ' + cls + (on ? " on" : "") + '" ' + attr + ">" + BMS + '<i class="bi">' + bico(ic) + '</i><span class="bt"><b>' + name + "</b><span>" + sub +
+    '</span></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"></path></svg></em></button>';
+}
+function sbar(c, name, sub) { return xbar("k" + c, 'data-sec="' + c + '"', c, name, sub, isOpen(c)); }
+// the light: three strokes (glow, tail, head) on the edge of each bar, one lap at the same speed on every bar. Its place comes from the clock
+// (the same on every bar of the same size), so a bar that is drawn again goes on where it was. BAR LIGHT in the settings: moving / still / off.
+let bmMode = ["m", "s", "o"].indexOf(LS.get("zt.bml", "m")) >= 0 ? LS.get("zt.bml", "m") : "m";
+const BM_V = 0.18;                                                   // px a millisecond: a big bar in about 5 s
+function beams() { try { beams0(); } catch (e) {} }                // the light can never stop the page
+function beams0() {
+  const de = document.documentElement; if (de.getAttribute("data-bml") !== bmMode) de.setAttribute("data-bml", bmMode);
+  const all = document.querySelectorAll("svg.bm");
+  for (let j = 0; j < all.length; j++) {
+    const sv = all[j], b = sv.parentNode, w = b.offsetWidth, h = b.offsetHeight;
+    if (bmMode !== "o" && (!w || !h)) continue;
+    const key = bmMode === "o" ? "o" : w + "x" + h + bmMode; if (sv.__k === key) continue; sv.__k = key;
+    const R = parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0, W = Math.max(1, w - 2), H = Math.max(1, h - 2), r = Math.max(0, Math.min(R - 1, H / 2, W / 2));
+    const P = 2 * (W + H) - (8 - 2 * Math.PI) * r, C = Math.min(150, 0.18 * P), F = { g: 0.55, t: 1, h: 0.3 }, rs = sv.querySelectorAll("rect");
+    for (let i = 0; i < rs.length; i++) {
+      const rc = rs[i], L = C * (F[rc.getAttribute("class")] || 1);
+      if (rc.__an) { try { rc.__an.cancel(); } catch (e) {} rc.__an = null; }
+      if (bmMode === "o") continue;
+      rc.setAttribute("x", 1); rc.setAttribute("y", 1); rc.setAttribute("width", W); rc.setAttribute("height", H); rc.setAttribute("rx", r); rc.setAttribute("ry", r);
+      rc.style.strokeDasharray = L.toFixed(1) + "px " + (P - L).toFixed(1) + "px";
+      if (bmMode === "s" || !rc.animate) { rc.style.strokeDashoffset = (L - 0.1 * P).toFixed(1) + "px"; continue; }      // still: on the top edge
+      rc.style.strokeDashoffset = "";
+      const an = rc.animate([{ strokeDashoffset: L.toFixed(1) + "px" }, { strokeDashoffset: (L - P).toFixed(1) + "px" }], { duration: P / BM_V, iterations: Infinity, easing: "linear" });
+      try { an.startTime = 0; } catch (e) {}
+      rc.__an = an;
+    }
+  }
 }
 function barsOf() {
   const B = { r: "", z: "", t: "", m: "", s: "", u: "", o: "", c: "" };
@@ -2066,7 +2127,7 @@ function vOver(fM, fS) {                                              // v42: MY
   const nAct = ORDER.filter((k) => fr1(k) && isAct(stOf(k))).length, nVir = ORDER.filter((k) => fr1(k) && !isAct(stOf(k))).length, oldEA = ORDER.some((k) => fr1(k) && !isNewEA(stOf(k)));
   let h = '<div class="card ovc"><div class="lbl"><span>' + (OVM ? "MY SYSTEMS" : "SYSTEMS") + "</span><span>" + N(nAct) + " ACTUAL &middot; " + N(nVir) + " VIRTUAL" + (nW ? " &middot; " + N(nW) + " wait for a sensor" : "") + "</span></div>" +
     (OVM || secO.indexOf("m") < 0 ? mcSum(stOf) + (oldEA ? '<div class="swt">The EA that runs now is older than v1.07: there VIRTUAL means OFF (no virtual record). Install ZoneAllIn EA v1.07.</div>' : "") : "") + (!OVM ? "" :
-    '<button class="sgb' + (sgOpen ? " on" : "") + '" data-sg="1"><span><b>SUGGESTION:</b> ' + sug1 + "</span><i>" + (sgOpen ? "&#9650;" : "&#9660;") + "</i></button>" +
+    xbar("sub kg", 'data-sg="1"', "g", "SUGGESTION", sug1, sgOpen) +                                  // v43: a bar like the others
     (sgOpen ? '<div class="sugg">' + (bal > 0 ? '<div class="sh">FOR YOUR BALANCE (' + N(fmt(bal, 0)) + " " + curr + ")</div>" : "") + sug + (lots11 ? '<div class="sl11">' + lots11 + "</div>" : "") + "</div>" : "") +
     ltBtn(stOf) + (ltOpen ? vModeTables(stOf, { has90: has90, t90: t90, net12: net12, dd: dd, bal: bal }) : ""));
   if (OVS) ORDER.forEach((k, i) => {
@@ -2104,7 +2165,7 @@ function ltBtn(stOf) {
     const s1 = stOf(k); if (!s1 || Date.now() - num(s1.t) >= 150000 || !isAct(s1)) continue;
     if (isNewEA(s1) && Array.isArray(s1.rp)) { m += num(s1.rp[pi]); n += num(s1.rp[pi + 1]); } else { m += num(per === "d" ? s1.day : per === "w" ? s1.wk : s1.mon); n += per === "d" ? num(s1.nd) : 0; }
   }
-  return '<button class="ttg lt' + (ltOpen ? " on" : "") + '" data-lto="1"><b>LIVE TABLE</b><span>' + plab + " &middot; " + N(fmt(n, 0)) + " trades &middot; " + money(m) + "</span><i>" + (ltOpen ? "&#9650;" : "&#9660;") + "</i></button>";
+  return xbar("sub kl", 'data-lto="1"', "l", "LIVE TABLE", plab + " &middot; " + N(fmt(n, 0)) + " trades &middot; " + money(m), ltOpen);   // v43: a bar like the others
 }
 function vModeTables(stOf, A) {
   const per = perSel, pi = per === "d" ? 0 : per === "w" ? 2 : 4, plab = per === "d" ? "TODAY" : per === "w" ? "7 DAYS" : "30 DAYS";
@@ -2140,9 +2201,9 @@ function render() {
   let er = "";
   if (!ready()) er = '<div class="err">' + T("e_cfg") + "</div>"; else if (conn.err) er = '<div class="err">' + T(conn.err) + "</div>";
   if (!$("vSB")) { $("view").innerHTML = '<div id="vc"></div><div id="ve"></div><div id="v0"></div><div id="vIT"></div><div id="vSB"></div><div id="v5"></div><div id="vS"></div><div id="v1"></div><div id="v4"></div><div id="v6"></div><div id="v7"></div>'; last = {}; }
-  chartCard(); put("ve", er); const B = barsOf(); put("v5", B.r); put("v0", B.z); put("vIT", B.t); put("vSB", ""); put("vS", B.m + B.s); put("v1", B.u); put("v4", B.o); put("v6", B.c); put("v7", vFoot()); drawChart(); tick();   // v42: the bars
+  chartCard(); put("ve", er); const B = barsOf(); put("v5", B.r); put("v0", B.z); put("vIT", B.t); put("vSB", ""); put("vS", B.m + B.s); put("v1", B.u); put("v4", B.o); put("v6", B.c); put("v7", vFoot()); drawChart(); tick(); beams();   // v42: the bars; v43: their light
 }
-window.addEventListener("resize", () => { chartCard(); drawChart(); });
+window.addEventListener("resize", () => { chartCard(); drawChart(); beams(); });
 //--- dialogs ------------------------------------------------------------------------------------------------------------------
 let toastT = 0;
 function toast(html, ms) { const e = $("toast"); e.innerHTML = html; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { e.hidden = true; }, ms || 5000); }
@@ -2164,11 +2225,13 @@ function settings() {
   const sk = ["midnight", "carbon", "light"];
   dialog("<h3>" + T("set_t") + "</h3><p>" + T("set_hint") + "</p><label>" + T("set_db") + '</label><input type="url" id="idb" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(cfg.db) + '"><label>' + T("set_key") +
     '</label><input type="text" id="ikey" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(cfg.key) + '"><label>' + T("set_skin") + '</label><select id="iskin">' + sk.map((k) => '<option value="' + k + '"' + (k === cfg.skin ? " selected" : "") + ">" + k + "</option>").join("") +
+    '</select><label>Light on the bars</label><select id="ibml">' + [["m", "moving"], ["s", "still"], ["o", "off"]].map((x) => '<option value="' + x[0] + '"' + (x[0] === bmMode ? " selected" : "") + ">" + x[1] + "</option>").join("") +
     '</select><div class="chk"><input type="checkbox" id="ifc"><span>' + T("set_code") + '</span></div><div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">' + T("save") + "</button></div>",
-    () => ({ db: $("idb").value.trim(), key: cleanKey($("ikey").value), skin: $("iskin").value, fc: $("ifc").checked })).then((v) => {
+    () => ({ db: $("idb").value.trim(), key: cleanKey($("ikey").value), skin: $("iskin").value, bml: $("ibml").value, fc: $("ifc").checked })).then((v) => {
       if (!v) return;
       const ch = v.db !== cfg.db || v.key !== cfg.key;
       cfg = { db: v.db, key: v.key, skin: v.skin }; LS.set("zt1.cfg", cfg); document.documentElement.setAttribute("data-skin", v.skin);
+      if (["m", "s", "o"].indexOf(v.bml) >= 0 && v.bml !== bmMode) { bmMode = v.bml; LS.set("zt.bml", bmMode); }   // v43: BAR LIGHT
       if (v.fc) { ccode = ""; LS.del("zt1.cc"); }
       if (ch) { accs = []; cur = ""; live = null; hist = null; histKey = ""; test = null; testT = -1; conn = { err: "", got: 0, tried: false }; keepLink(); start(); }
       render();
