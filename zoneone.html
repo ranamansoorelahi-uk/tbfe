@@ -370,6 +370,18 @@ select.acc{border:1px solid var(--line);background:var(--card2);color:var(--txt)
 .zsec.a{margin-top:8px}
 .cbar .cbn{width:72px}.cbar.a .cbn{color:#2ECC8F}.cbar.v .cbn{color:#8FB6FF}.cbar .cbn i{font-style:normal;color:var(--mut);font-weight:700;margin-left:4px}
 .mk{font-size:9px;margin-left:2px}
+/* v42: every section under its full-width bar */
+#v5{order:4} #v0{order:5} #vIT{order:6} #vSB{order:6} #vS{order:7}
+.sbar{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 8px;padding:0 14px 0 0;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-family:inherit;text-align:start;box-shadow:var(--shadow);overflow:hidden}
+.sbar>i{flex:none;align-self:stretch;width:5px;background:var(--sbk)}
+.sbar>b{flex:none;font-size:12.5px;font-weight:800;letter-spacing:.07em}
+.sbar>span{flex:1;min-width:0;text-align:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:600;color:var(--sec)}
+.sbar>em{flex:none;font-style:normal;font-size:10px;color:var(--mut)}
+.sbar.on{border-color:var(--sbk);background:linear-gradient(90deg,color-mix(in srgb,var(--sbk) 18%,transparent),transparent 75%),var(--card)}
+.sbar.kr{--sbk:#22C55E}.sbar.kz{--sbk:#A78BFA}.sbar.kt{--sbk:#F59E0B}.sbar.km{--sbk:#4F8CFF}.sbar.ks{--sbk:#14B8A6}.sbar.ku{--sbk:#94A3B8}.sbar.ko{--sbk:#F97316}.sbar.kc{--sbk:#64748B}
+.sbar .ktag{margin-left:4px}
+.sbx.nl>.card>.lbl:first-child{display:none}
+@media (max-width:400px){.src.cpt .nm{gap:5px}.src.cpt .nm .star0{margin-left:-5px}}
 /* v41: SYSTEMS / SYSTEM TABLE / LIVE TABLE buttons, compact rows, polish */
 .card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 72px),var(--card)}
 .rpk,.ttg{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:12.5px;text-align:start;font-family:inherit}
@@ -518,7 +530,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v41.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v42.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -943,7 +955,7 @@ function vFoot() {
   const s = st(); if (!s) return "";
   const g = s.sig || [];
   return '<div class="note" style="text-align:center">' + T("f_bal") + " " + N(fmt(s.bal, 2)) + " &middot; " + T("f_eq") + " " + N(fmt(s.eq, 2)) + " " + N(esc(s.cur || "")) + "<br>" +
-    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v41") + "</div>";
+    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v42") + "</div>";
 }
 //--- all the zone sources: state, lot and the last 90 days on this broker (two small requests a source, once a minute) -------
 let ov = {}, ovDone = false;
@@ -1004,6 +1016,42 @@ function vInTrade() {
   return h + '<div class="ovnote">RUNNING = this system has open trades. Tap a system to see its details below (status, lot, open and closed trades).</div></div>';
 }
 // the three buttons: RESULT, MY SYSTEMS, SYSTEMS (closed at the start, like ZONES)
+// v42: every section under its own full-width bar (the chart stays open): RESULT, ZONES, IN TRADE NOW, MY SYSTEMS, SYSTEMS, STATUS, OPEN TRADES,
+// CLOSED TRADES. A tap opens the section under its bar, another tap closes it; any number open; the phone remembers (zt.sec). All closed at the first start.
+const isOpen = (c) => secO.indexOf(c) >= 0;
+function sbar(c, name, sub) {
+  const on = isOpen(c);
+  return '<button class="sbar k' + c + (on ? " on" : "") + '" data-sec="' + c + '"><i></i><b>' + name + "</b><span>" + sub + "</span><em>" + (on ? "&#9650;" : "&#9660;") + "</em></button>";
+}
+function barsOf() {
+  const B = { r: "", z: "", t: "", m: "", s: "", u: "", o: "", c: "" };
+  if (!ready() || !cur) return B;
+  const stOf = (k) => (k === node && st() ? st() : (ov[k] || {}).st), fr = (k) => { const s1 = stOf(k); return !!s1 && Date.now() - num(s1.t) < 150000 ? s1 : null; };
+  let nA = 0, nV = 0, mT = 0, nT = 0, nR = 0, nW = 0, nIn = 0, plIn = 0;
+  for (const k of ORDER) {
+    const s1 = fr(k); if (!s1) continue;
+    if (isAct(s1)) { nA++; if (isNewEA(s1) && Array.isArray(s1.rp)) { mT += num(s1.rp[0]); nT += num(s1.rp[1]); } else { mT += num(s1.day); nT += num(s1.nd); } } else nV++;
+    const o = openOf(k), L = o.open.concat(o.vopen), n = L.length || o.n0 || 0;
+    if (n > 0) { nR++; nIn += n; plIn += L.length ? L.reduce((x, q) => x + num(q.pl), 0) : num(s1.fl) + num(s1.vf); }
+    if (num(s1.on) === 1 && sensMiss(k).length > 0) nW++;
+  }
+  B.r = sbar("r", "RESULT", nA ? "ACTUAL today " + money(mT) + " &middot; " + N(fmt(nT, 0)) + " trades" : "all systems &middot; all tests") + (isOpen("r") ? vResult() : "");
+  const ZA = zonesAll().filter((z) => zAlive(z)), zbN = ZA.filter((z) => z.side > 0).length;
+  B.z = sbar("z", "ZONES", ZA.length ? N(ZA.length) + " alive &middot; " + N(zbN) + " BUY &middot; " + N(ZA.length - zbN) + " SELL" : "no zone alive now") + (isOpen("z") ? vZoneLog(stAny) : "");
+  B.t = sbar("t", "IN TRADE NOW", nIn ? N(nIn) + " open &middot; " + money(plIn) : "nothing open") + (isOpen("t") ? '<div class="sbx nl">' + vInTrade() + "</div>" : "");
+  B.m = sbar("m", "MY SYSTEMS", N(nA) + " ACTUAL &middot; " + N(nV) + " VIRTUAL" + (nW ? " &middot; " + N(nW) + " wait" : "")) + (isOpen("m") ? '<div class="sbx nl">' + vOver(1, 0) + "</div>" : "");
+  B.s = sbar("s", "SYSTEMS", N(ORDER.length) + " systems &middot; " + N(nR) + " running") + (isOpen("s") ? '<div class="sbx nl">' + vOver(0, 1) + "</div>" : "");
+  const s = st(), nmB = '<span id="belongs">' + N(ORDER.indexOf(node) + 1) + " " + META[node][0] + ttag(node, 1) + "</span>";
+  if (!s) { B.u = sbar("u", "STATUS", nmB + " &middot; no data yet"); B.o = sbar("o", "OPEN TRADES", "no data yet"); B.c = sbar("c", "CLOSED TRADES", "no data yet"); }   // the bars stay while a system loads
+  else {
+    const nO = arrOf(live && live.open).length + arrOf(live && live.vopen).length, stx = !online() ? "offline" : num(s.on) !== 1 ? "paused" : nO > 0 ? "RUNNING" : "WAITING";
+    B.u = sbar("u", "STATUS", nmB + " &middot; " + (isAct(s) ? "ACTUAL" : "VIRTUAL") + " &middot; " + stx) + (isOpen("u") ? vStatus() : "");
+    B.o = sbar("o", "OPEN TRADES", nO ? N(nO) + " open &middot; " + money(num(s.fl) + num(s.vf)) : "none open") + (isOpen("o") ? '<div class="sbx nl">' + vOpen() + "</div>" : "");
+    const HC = liveKindOf(s) === "v" ? vt : hist, nC = ((HC && HC.list) || []).filter(Boolean).length;
+    B.c = sbar("c", "CLOSED TRADES", nC ? N(nC) + (liveKindOf(s) === "v" ? " virtual" : "") + " trades &middot; the last 40" : "none yet") + (isOpen("c") ? vClosed() : "");
+  }
+  return B;
+}
 function vSecBtns() {
   if (!ready() || !cur) return "";
   const fr = (k) => { const s1 = k === node && st() ? st() : (ov[k] || {}).st; return !!s1 && Date.now() - num(s1.t) < 150000 ? s1 : null; };
@@ -1941,8 +1989,7 @@ function entOf(z) {
 let zPast = LS.get("zt.zpast", "0") === "1";                         // the zones of the past are shown only when he asks for them (the list is long)
 function vZoneLog(stOf) {
   const nowS = srvNow() || Math.floor(Date.now() / 1000);
-  let h = '<div class="card zc"><div class="lbl"><span>ZONES</span><button class="zt' + (zShow ? " on" : "") + '" data-zs="1">' + (zShow ? "<i></i>ZONES ON" : "ZONES OFF") + "</button></div>";
-  if (!zShow) return h + '<div class="ovnote">The ZONES button only shows or hides this card. It does not start or stop any trading.</div></div>';
+  let h = '<div class="card zc">';                                    // v42: the ZONES bar shows / hides this card
   const ALL = zonesAll(), V = ALL.filter((z) => zAlive(z)), dm2 = (t) => dayTx(t), isA = (z) => isAct(stAny(z.k)), VA = V.filter(isA), VV = V.filter((z) => !isA(z));
   const item = (z) => {
     const kindT = z.kind >= 60 ? "big" : z.kind >= 40 ? "middle" : z.kind >= 30 ? "small" : "mini", al = zAlive(z);
@@ -1986,8 +2033,8 @@ function vZoneLog(stOf) {
   }
   return h + '<div class="ovnote">Tap a zone to see it on the chart. Green = BUY, red = SELL. Broker time. On the chart beside an arrow: <span class="zg">B%</span> / <span class="zrd">S%</span> = BUY / SELL share of its systems in a trade when the zone was made.' + (zPast ? " TRADED = the EA opened a trade from it. SIGNAL &middot; no trade = an entry came but a filter said no. NOT VALID = ended without an entry. PAST = from the 90-day test on this broker." : "") + "</div></div>";
 }
-function vOver() {
-  const OVM = secO.indexOf("m") >= 0, OVS = secO.indexOf("s") >= 0;
+function vOver(fM, fS) {                                              // v42: MY SYSTEMS (fM) or SYSTEMS (fS), each under its own bar
+  const OVM = !!fM, OVS = !!fS;
   const stOf = (k) => (k === node && st() ? st() : (ov[k] || {}).st);
   const teOf = (k) => (k === node && test && num(test.to) > 0 ? { n: num(test.n), gw: num(test.gw), gl: num(test.gl), lot: num(test.lot) } : (ov[k] || {}).te);
   const any = ORDER.map(stOf).find((x) => x), bal = any ? num(any.bal) : 0, curr = any ? esc(any.cur || "") : "", cvf = any && num(any.cv) > 0 ? num(any.cv) / 100 : 1;
@@ -2018,7 +2065,7 @@ function vOver() {
   const fr1 = (k) => { const s1 = stOf(k); return !!s1 && Date.now() - num(s1.t) < 150000; };
   const nAct = ORDER.filter((k) => fr1(k) && isAct(stOf(k))).length, nVir = ORDER.filter((k) => fr1(k) && !isAct(stOf(k))).length, oldEA = ORDER.some((k) => fr1(k) && !isNewEA(stOf(k)));
   let h = '<div class="card ovc"><div class="lbl"><span>' + (OVM ? "MY SYSTEMS" : "SYSTEMS") + "</span><span>" + N(nAct) + " ACTUAL &middot; " + N(nVir) + " VIRTUAL" + (nW ? " &middot; " + N(nW) + " wait for a sensor" : "") + "</span></div>" +
-    mcSum(stOf) + (oldEA ? '<div class="swt">The EA that runs now is older than v1.07: there VIRTUAL means OFF (no virtual record). Install ZoneAllIn EA v1.07.</div>' : "") + (!OVM ? "" :
+    (OVM || secO.indexOf("m") < 0 ? mcSum(stOf) + (oldEA ? '<div class="swt">The EA that runs now is older than v1.07: there VIRTUAL means OFF (no virtual record). Install ZoneAllIn EA v1.07.</div>' : "") : "") + (!OVM ? "" :
     '<button class="sgb' + (sgOpen ? " on" : "") + '" data-sg="1"><span><b>SUGGESTION:</b> ' + sug1 + "</span><i>" + (sgOpen ? "&#9650;" : "&#9660;") + "</i></button>" +
     (sgOpen ? '<div class="sugg">' + (bal > 0 ? '<div class="sh">FOR YOUR BALANCE (' + N(fmt(bal, 0)) + " " + curr + ")</div>" : "") + sug + (lots11 ? '<div class="sl11">' + lots11 + "</div>" : "") + "</div>" : "") +
     ltBtn(stOf) + (ltOpen ? vModeTables(stOf, { has90: has90, t90: t90, net12: net12, dd: dd, bal: bal }) : ""));
@@ -2045,8 +2092,8 @@ function vOver() {
   });
   if (!ovDone && OVS) h += '<div class="ovnote">Looking for the other systems...</div>';
   const tailB = '<div class="belongs" id="belongs">BELOW: <b>' + (ORDER.indexOf(node) + 1) + " " + META[node][0] + "</b>" + ttag(node, 1) + " (" + SRC[node].name.replace("ZONE", "Zone") + ") &middot; status, lot, open and closed trades</div>";
-  if (!OVM && !OVS) return tailB;
-  return h + (OVS ? '<div class="ovnote">RUNNING = open trades now, WAITING = switched on, no open trade (it opens one at its next signal). Stars = profit for its risk in the 12-month test (5 = best). Systems 12 - 50 are the newer systems: 2 stars = it was fixed first and then tested once (12, 13, 24 - 28, 31 - 50); 1 star = not a passed system (14 - 23, 29, 30) - trading them is your choice. The tag under a name says how the system was chosen: BASE = the first set of rules, the same on every sensor group (1 - 11; 28 and 31 - 50 have them too: each was fixed first, tested once, and met your bar). SEALED = own rules fixed first, then tested once on the last 12 months (12 - 15 and 19: an honest test, whatever it showed; 24 - 27 met your bar in it). PICKED = chosen because its last 12 months were good - that 12-month figure is not a test. LIVE = this account. 90 DAYS HERE = the test on this broker. 12 MONTHS / 6.5 YEARS = the EA v1.23 test with TRAILING. All at the lot of now. Tap a system for its details below.</div>' : "") + "</div>" + tailB;
+  if (!OVM && !OVS) return "";                                          // v42: the chosen system is named on the STATUS bar
+  return h + (OVS ? '<div class="ovnote">RUNNING = open trades now, WAITING = switched on, no open trade (it opens one at its next signal). Stars = profit for its risk in the 12-month test (5 = best). Systems 12 - 50 are the newer systems: 2 stars = it was fixed first and then tested once (12, 13, 24 - 28, 31 - 50); 1 star = not a passed system (14 - 23, 29, 30) - trading them is your choice. The tag under a name says how the system was chosen: BASE = the first set of rules, the same on every sensor group (1 - 11; 28 and 31 - 50 have them too: each was fixed first, tested once, and met your bar). SEALED = own rules fixed first, then tested once on the last 12 months (12 - 15 and 19: an honest test, whatever it showed; 24 - 27 met your bar in it). PICKED = chosen because its last 12 months were good - that 12-month figure is not a test. LIVE = this account. 90 DAYS HERE = the test on this broker. 12 MONTHS / 6.5 YEARS = the EA v1.23 test with TRAILING. All at the lot of now. Tap a system for its details below.</div>' : "") + "</div>";
 }
 // v22: two tables - ACTUAL (real money) and VIRTUAL (written down only); a system is on the side of its mode now, counted from the time it came there
 // v41: the LIVE TABLE button - one line: the ACTUAL systems' trades and result in the chosen period (TODAY / 7 DAYS / 30 DAYS)
@@ -2090,10 +2137,10 @@ function render() {
   const s = st(), on = online();
   $("dot").className = "dot " + (!ready() || conn.err ? "bad" : s ? (on ? "ok" : "bad") : "wait");
   $("livetx").innerHTML = !ready() ? "" : s ? (on ? T("ago", { s: N(Math.max(0, Math.round((Date.now() - num(s.t)) / 1000))) }) : T("off")) : (conn.tried ? T("never") : T("conn"));
-  let top = vOver(), er = "";
+  let er = "";
   if (!ready()) er = '<div class="err">' + T("e_cfg") + "</div>"; else if (conn.err) er = '<div class="err">' + T(conn.err) + "</div>";
   if (!$("vSB")) { $("view").innerHTML = '<div id="vc"></div><div id="ve"></div><div id="v0"></div><div id="vIT"></div><div id="vSB"></div><div id="v5"></div><div id="vS"></div><div id="v1"></div><div id="v4"></div><div id="v6"></div><div id="v7"></div>'; last = {}; }
-  chartCard(); put("ve", er); put("v0", vZoneLog(stAny)); put("vIT", vInTrade()); put("vSB", vSecBtns()); put("v5", secO.indexOf("r") >= 0 ? vResult() : ""); put("vS", top); put("v1", vStatus()); put("v4", vOpen()); put("v6", vClosed()); put("v7", vFoot()); drawChart(); tick();
+  chartCard(); put("ve", er); const B = barsOf(); put("v5", B.r); put("v0", B.z); put("vIT", B.t); put("vSB", ""); put("vS", B.m + B.s); put("v1", B.u); put("v4", B.o); put("v6", B.c); put("v7", vFoot()); drawChart(); tick();   // v42: the bars
 }
 window.addEventListener("resize", () => { chartCard(); drawChart(); });
 //--- dialogs ------------------------------------------------------------------------------------------------------------------
@@ -2252,7 +2299,8 @@ document.addEventListener("click", (ev) => {
   if (b.hasAttribute("data-zv")) { zVir = !zVir; LS.set("zt.zvir", zVir ? "1" : "0"); render(); return; }
   if (b.hasAttribute("data-zy")) { zSys = !zSys; LS.set("zt.zsys", zSys ? "1" : "0"); render(); return; }
   if (b.hasAttribute("data-sg")) { sgOpen = !sgOpen; LS.set("zt.sgo", sgOpen ? "1" : "0"); render(); return; }
-  if (b.hasAttribute("data-node")) { const k = b.getAttribute("data-node"); if (SRC[k] && !busy) { if (k !== node) selNode(k); else if (rGrp) { rGrp = ""; LS.set("zt.rgrp", ""); render(); } setTimeout(() => { const e = document.querySelector(".belongs"); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); }, 350); } }
+  if (b.hasAttribute("data-node")) { const k = b.getAttribute("data-node"); if (SRC[k] && !busy) { if (k !== node) selNode(k); else if (rGrp) { rGrp = ""; LS.set("zt.rgrp", ""); render(); } if (secO.indexOf("u") < 0) secO += "u"; if (secO.indexOf("o") < 0) secO += "o"; LS.set("zt.sec", secO); render();
+    setTimeout(() => { const e = document.querySelector('[data-sec="u"]'); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); }, 350); } }
   if (b.hasAttribute("data-op")) send(b.getAttribute("data-op"));
   else if (b.hasAttribute("data-cm")) { const k = +b.getAttribute("data-cm"); if ([0, 1, 2, 3, 4].indexOf(k) >= 0 && k !== calMode) { calMs[calMode] = calM; calMode = k; LS.set("zt1.cm", k); render(); } }
   else { const d = +b.getAttribute("data-cal"), y = +calM.slice(0, 4), m = +calM.slice(4, 6) - 1 + d, x = new Date(Date.UTC(y, m, 1)); calM = x.getUTCFullYear() + p2(x.getUTCMonth() + 1); calMs[calMode] = calM; render(); }
