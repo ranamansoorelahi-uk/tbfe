@@ -399,6 +399,7 @@ html[data-bml="o"] .bm{display:none}
 .sbar.sub>em{width:28px;height:28px}.sbar.sub>em svg{width:14px;height:14px}
 .sbar.kg>.bt>span{color:var(--txt)}
 .sbar.kp{margin:0 0 10px}.lbl+.sbar.sub{margin-top:0}.sbar.sub+.sugg{margin-top:8px}.sbar.sub.on+.tbl{margin-top:8px}
+.utr{padding:10px 10px 11px}.utr>.sbar.sub:first-child{margin-top:0}.utr .uin{margin:8px 3px 2px}.utr .uin>.small{margin:2px 0 4px}
 html[data-skin="light"] .sbar{box-shadow:0 6px 18px rgba(22,32,51,.10),inset 0 1px 0 #fff}
 html[data-skin="light"] .sbar.sub{box-shadow:0 3px 10px rgba(22,32,51,.08)}
 html[data-skin="light"] .bm .h{stroke:var(--sbk)}html[data-skin="light"] .bm .g{opacity:.12}
@@ -554,7 +555,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v43.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v46.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -979,7 +980,7 @@ function vFoot() {
   const s = st(); if (!s) return "";
   const g = s.sig || [];
   return '<div class="note" style="text-align:center">' + T("f_bal") + " " + N(fmt(s.bal, 2)) + " &middot; " + T("f_eq") + " " + N(fmt(s.eq, 2)) + " " + N(esc(s.cur || "")) + "<br>" +
-    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v43") + "</div>";
+    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v46") + "</div>";
 }
 //--- all the zone sources: state, lot and the last 90 days on this broker (two small requests a source, once a minute) -------
 let ov = {}, ovDone = false;
@@ -1022,7 +1023,7 @@ function vInTrade() {
     const pl = L.length ? L.reduce((x, q) => x + num(q.pl), 0) : num(s1.fl) + num(s1.vf);
     nAll += n; plAll += pl; rows.push({ k: k, s1: s1, L: L, n: n, pl: pl });
   }
-  let h = '<div class="card itc"><div class="lbl"><span>IN TRADE NOW</span><span>' + (nAll ? N(nAll) + " open &middot; " + money(plAll) : "nothing open") + "</span></div>";
+  let h = '<div class="card itc"><div class="lbl"><span>ALL OPEN TRADES</span><span>' + (nAll ? N(nAll) + " open &middot; " + money(plAll) : "nothing open") + "</span></div>";
   if (!rows.length) return h + '<div class="small">' + (ovDone ? "No system is in a trade now - all are WAITING for their next signal." : "Looking at the systems...") + "</div></div>";
   for (const r of rows) {
     const dg = num(r.s1.dg) || 2, act = isAct(r.s1);
@@ -1037,14 +1038,16 @@ function vInTrade() {
     }
     h += "</div>";
   }
-  return h + '<div class="ovnote">RUNNING = this system has open trades. Tap a system to see its details below (status, lot, open and closed trades).</div></div>';
+  return h + '<div class="ovnote">RUNNING = this system has open trades. Tap a trade or its system: STATUS opens with the open and closed trades of that system.</div></div>';
 }
 // the three buttons: RESULT, MY SYSTEMS, SYSTEMS (closed at the start, like ZONES)
 // v42: every section under its own full-width bar (the chart stays open): RESULT, ZONES, IN TRADE NOW, MY SYSTEMS, SYSTEMS, STATUS, OPEN TRADES,
 // CLOSED TRADES. A tap opens the section under its bar, another tap closes it; any number open; the phone remembers (zt.sec). All closed at the first start.
+// v46: ONE open-trades bar - OPEN TRADES (t, was IN TRADE NOW) = all systems; the chosen system's OPEN TRADES (o) and CLOSED TRADES (c) are two
+// small bars inside STATUS (u). Big bars: RESULT, ZONES, OPEN TRADES, MY SYSTEMS, SYSTEMS, STATUS.
 const isOpen = (c) => secO.indexOf(c) >= 0;
 // v43: every bar - an icon box, the name over its summary, a round arrow, and a light that runs round its edge
-const BIC = { r: "M4 20h16M7 16.5V12M12 16.5V7M17 16.5v-6.5", z: "M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5", t: "M2 12h4l3-7 4 14 3-7h6",
+const BIC = { r: "M4 20h16M7 16.5V12M12 16.5V7M17 16.5v-6.5", z: "M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5", t: "M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4",
   m: "M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z", s: "M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z",
   u: "M3.5 17a8.5 8.5 0 0 1 17 0M12 17l4.5-5.5M13.5 17a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z", o: "M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4",
   c: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12.5l2.7 2.7L16 9.8", g: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3Z",
@@ -1056,31 +1059,56 @@ function xbar(cls, attr, ic, name, sub, on) {
     '</span></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"></path></svg></em></button>';
 }
 function sbar(c, name, sub) { return xbar("k" + c, 'data-sec="' + c + '"', c, name, sub, isOpen(c)); }
-// the light: three strokes (glow, tail, head) on the edge of each bar, one lap at the same speed on every bar. Its place comes from the clock
-// (the same on every bar of the same size), so a bar that is drawn again goes on where it was. BAR LIGHT in the settings: moving / still / off.
+// v45: ONE light on the page at a time. It goes once round one bar (clockwise), then the next bar below starts - down to the last bar,
+// then the first again; the small bars of an open section are in the chain too. The order is the place on the screen (top to bottom).
+// Its place comes from the page clock (every animation starts at 0 and lasts one round of the chain), so a bar that is drawn again goes
+// on where it was. BAR LIGHT in the settings: moving / still / off; LIGHT SPEED: slow 12 s / medium 8 s / fast 5 s a lap
+// (v43 - v44: every bar at once, about 5 s a lap).
 let bmMode = ["m", "s", "o"].indexOf(LS.get("zt.bml", "m")) >= 0 ? LS.get("zt.bml", "m") : "m";
-const BM_V = 0.18;                                                   // px a millisecond: a big bar in about 5 s
+let bmSpeed = ["s", "m", "f"].indexOf(LS.get("zt.bms", "m")) >= 0 ? LS.get("zt.bms", "m") : "m";
+const BM_D = { s: 12000, m: 8000, f: 5000 };                         // one lap round one bar, ms
 function beams() { try { beams0(); } catch (e) {} }                // the light can never stop the page
 function beams0() {
   const de = document.documentElement; if (de.getAttribute("data-bml") !== bmMode) de.setAttribute("data-bml", bmMode);
-  const all = document.querySelectorAll("svg.bm");
-  for (let j = 0; j < all.length; j++) {
-    const sv = all[j], b = sv.parentNode, w = b.offsetWidth, h = b.offsetHeight;
-    if (bmMode !== "o" && (!w || !h)) continue;
-    const key = bmMode === "o" ? "o" : w + "x" + h + bmMode; if (sv.__k === key) continue; sv.__k = key;
+  const all = [];
+  document.querySelectorAll("svg.bm").forEach((sv) => {
+    const b = sv.parentNode, w = b.offsetWidth, h = b.offsetHeight;
+    if (bmMode !== "o" && (!w || !h)) return;
+    const q = b.getBoundingClientRect(); all.push({ sv: sv, b: b, w: w, h: h, y: q.top, x: q.left });
+  });
+  all.sort((p, q) => (Math.abs(p.y - q.y) > 2 ? p.y - q.y : p.x - q.x));          // top to bottom as on the screen
+  const N = all.length, D = BM_D[bmSpeed] || BM_D.m, CY = N * D, fd = Math.min(0.25, 300 / D) / Math.max(1, N);   // fade in / out 0.3 s
+  for (let j = 0; j < N; j++) {
+    const sv = all[j].sv, b = all[j].b, w = all[j].w, h = all[j].h;
+    const key = bmMode === "o" ? "o" : w + "x" + h + bmMode + "|" + j + "/" + N + "|" + D; if (sv.__k === key) continue; sv.__k = key;
+    if (sv.__an) { try { sv.__an.cancel(); } catch (e) {} sv.__an = null; }
     const R = parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0, W = Math.max(1, w - 2), H = Math.max(1, h - 2), r = Math.max(0, Math.min(R - 1, H / 2, W / 2));
     const P = 2 * (W + H) - (8 - 2 * Math.PI) * r, C = Math.min(150, 0.18 * P), F = { g: 0.55, t: 1, h: 0.3 }, rs = sv.querySelectorAll("rect");
+    const a0 = j / N, a1 = (j + 1) / N, moving = bmMode === "m" && !!sv.animate;
     for (let i = 0; i < rs.length; i++) {
       const rc = rs[i], L = C * (F[rc.getAttribute("class")] || 1);
       if (rc.__an) { try { rc.__an.cancel(); } catch (e) {} rc.__an = null; }
       if (bmMode === "o") continue;
       rc.setAttribute("x", 1); rc.setAttribute("y", 1); rc.setAttribute("width", W); rc.setAttribute("height", H); rc.setAttribute("rx", r); rc.setAttribute("ry", r);
       rc.style.strokeDasharray = L.toFixed(1) + "px " + (P - L).toFixed(1) + "px";
-      if (bmMode === "s" || !rc.animate) { rc.style.strokeDashoffset = (L - 0.1 * P).toFixed(1) + "px"; continue; }      // still: on the top edge
+      if (!moving || !rc.animate) { rc.style.strokeDashoffset = (L - 0.1 * P).toFixed(1) + "px"; continue; }      // still: on the top edge
       rc.style.strokeDashoffset = "";
-      const an = rc.animate([{ strokeDashoffset: L.toFixed(1) + "px" }, { strokeDashoffset: (L - P).toFixed(1) + "px" }], { duration: P / BM_V, iterations: Infinity, easing: "linear" });
+      const s0 = L.toFixed(1) + "px", s1 = (L - P).toFixed(1) + "px", kf = [{ offset: 0, strokeDashoffset: s0 }];   // one lap, in this bar's turn
+      if (a0 > 0) kf.push({ offset: a0, strokeDashoffset: s0 });
+      kf.push({ offset: a1, strokeDashoffset: s1 });
+      if (a1 < 1) kf.push({ offset: 1, strokeDashoffset: s1 });
+      const an = rc.animate(kf, { duration: CY, iterations: Infinity, easing: "linear" });
       try { an.startTime = 0; } catch (e) {}
       rc.__an = an;
+    }
+    if (moving) {                                                    // the light is seen only in this bar's turn
+      const ok = [{ offset: 0, opacity: 0 }];
+      if (a0 > 0) ok.push({ offset: a0, opacity: 0 });
+      ok.push({ offset: a0 + fd, opacity: 1 }, { offset: a1 - fd, opacity: 1 }, { offset: a1, opacity: 0 });
+      if (a1 < 1) ok.push({ offset: 1, opacity: 0 });
+      const an = sv.animate(ok, { duration: CY, iterations: Infinity, easing: "linear" });
+      try { an.startTime = 0; } catch (e) {}
+      sv.__an = an;
     }
   }
 }
@@ -1099,17 +1127,20 @@ function barsOf() {
   B.r = sbar("r", "RESULT", nA ? "ACTUAL today " + money(mT) + " &middot; " + N(fmt(nT, 0)) + " trades" : "all systems &middot; all tests") + (isOpen("r") ? vResult() : "");
   const ZA = zonesAll().filter((z) => zAlive(z)), zbN = ZA.filter((z) => z.side > 0).length;
   B.z = sbar("z", "ZONES", ZA.length ? N(ZA.length) + " alive &middot; " + N(zbN) + " BUY &middot; " + N(ZA.length - zbN) + " SELL" : "no zone alive now") + (isOpen("z") ? vZoneLog(stAny) : "");
-  B.t = sbar("t", "IN TRADE NOW", nIn ? N(nIn) + " open &middot; " + money(plIn) : "nothing open") + (isOpen("t") ? '<div class="sbx nl">' + vInTrade() + "</div>" : "");
+  B.t = sbar("t", "OPEN TRADES", "all systems &middot; " + (nIn ? N(nIn) + " open &middot; " + money(plIn) : "nothing open")) + (isOpen("t") ? '<div class="sbx nl">' + vInTrade() + "</div>" : "");   // v46: the one OPEN TRADES bar (was IN TRADE NOW)
   B.m = sbar("m", "MY SYSTEMS", N(nA) + " ACTUAL &middot; " + N(nV) + " VIRTUAL" + (nW ? " &middot; " + N(nW) + " wait" : "")) + (isOpen("m") ? '<div class="sbx nl">' + vOver(1, 0) + "</div>" : "");
   B.s = sbar("s", "SYSTEMS", N(ORDER.length) + " systems &middot; " + N(nR) + " running") + (isOpen("s") ? '<div class="sbx nl">' + vOver(0, 1) + "</div>" : "");
   const s = st(), nmB = '<span id="belongs">' + N(ORDER.indexOf(node) + 1) + " " + META[node][0] + ttag(node, 1) + "</span>";
-  if (!s) { B.u = sbar("u", "STATUS", nmB + " &middot; no data yet"); B.o = sbar("o", "OPEN TRADES", "no data yet"); B.c = sbar("c", "CLOSED TRADES", "no data yet"); }   // the bars stay while a system loads
+  if (!s) { B.u = sbar("u", "STATUS", nmB + " &middot; no data yet"); }   // the bar stays while a system loads (v46: no OPEN / CLOSED TRADES bars at the bottom)
   else {
     const nO = arrOf(live && live.open).length + arrOf(live && live.vopen).length, stx = !online() ? "offline" : num(s.on) !== 1 ? "paused" : nO > 0 ? "RUNNING" : "WAITING";
-    B.u = sbar("u", "STATUS", nmB + " &middot; " + (isAct(s) ? "ACTUAL" : "VIRTUAL") + " &middot; " + stx) + (isOpen("u") ? vStatus() : "");
-    B.o = sbar("o", "OPEN TRADES", nO ? N(nO) + " open &middot; " + money(num(s.fl) + num(s.vf)) : "none open") + (isOpen("o") ? '<div class="sbx nl">' + vOpen() + "</div>" : "");
-    const HC = liveKindOf(s) === "v" ? vt : hist, nC = ((HC && HC.list) || []).filter(Boolean).length;
-    B.c = sbar("c", "CLOSED TRADES", nC ? N(nC) + (liveKindOf(s) === "v" ? " virtual" : "") + " trades &middot; the last 40" : "none yet") + (isOpen("c") ? vClosed() : "");
+    // v46: the chosen system's open and closed trades = two small bars inside STATUS (o, c); each opens its list under it
+    const HC = liveKindOf(s) === "v" ? vt : hist, nC = ((HC && HC.list) || []).filter(Boolean).length, nmS = N(ORDER.indexOf(node) + 1) + " " + META[node][0];
+    const uIn = (h) => '<div class="uin">' + String(h || "").replace(/^<div class="card"><div class="lbl">[\s\S]*?<\/div>/, "").replace(/<\/div>$/, "") + "</div>";
+    const uT = '<div class="card utr">' + xbar("ko sub", 'data-sec="o"', "o", "OPEN TRADES", nmS + " &middot; " + (nO ? N(nO) + " open &middot; " + money(num(s.fl) + num(s.vf)) : "none open"), isOpen("o")) +
+      (isOpen("o") ? uIn(vOpen()) : "") + xbar("kc sub", 'data-sec="c"', "c", "CLOSED TRADES", nmS + " &middot; " + (nC ? N(nC) + (liveKindOf(s) === "v" ? " virtual" : " trades") + " (last&nbsp;40)" : "none yet"), isOpen("c")) +
+      (isOpen("c") ? uIn(vClosed()) : "") + "</div>";
+    B.u = sbar("u", "STATUS", nmB + " &middot; " + (isAct(s) ? "ACTUAL" : "VIRTUAL") + " &middot; " + stx) + (isOpen("u") ? vStatus() + uT : "");
   }
   return B;
 }
@@ -2226,12 +2257,14 @@ function settings() {
   dialog("<h3>" + T("set_t") + "</h3><p>" + T("set_hint") + "</p><label>" + T("set_db") + '</label><input type="url" id="idb" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(cfg.db) + '"><label>' + T("set_key") +
     '</label><input type="text" id="ikey" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(cfg.key) + '"><label>' + T("set_skin") + '</label><select id="iskin">' + sk.map((k) => '<option value="' + k + '"' + (k === cfg.skin ? " selected" : "") + ">" + k + "</option>").join("") +
     '</select><label>Light on the bars</label><select id="ibml">' + [["m", "moving"], ["s", "still"], ["o", "off"]].map((x) => '<option value="' + x[0] + '"' + (x[0] === bmMode ? " selected" : "") + ">" + x[1] + "</option>").join("") +
+    '</select><label>Light speed</label><select id="ibms">' + [["s", "slow - 12 s a lap"], ["m", "medium - 8 s a lap"], ["f", "fast - 5 s a lap"]].map((x) => '<option value="' + x[0] + '"' + (x[0] === bmSpeed ? " selected" : "") + ">" + x[1] + "</option>").join("") +
     '</select><div class="chk"><input type="checkbox" id="ifc"><span>' + T("set_code") + '</span></div><div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">' + T("save") + "</button></div>",
-    () => ({ db: $("idb").value.trim(), key: cleanKey($("ikey").value), skin: $("iskin").value, bml: $("ibml").value, fc: $("ifc").checked })).then((v) => {
+    () => ({ db: $("idb").value.trim(), key: cleanKey($("ikey").value), skin: $("iskin").value, bml: $("ibml").value, bms: $("ibms").value, fc: $("ifc").checked })).then((v) => {
       if (!v) return;
       const ch = v.db !== cfg.db || v.key !== cfg.key;
       cfg = { db: v.db, key: v.key, skin: v.skin }; LS.set("zt1.cfg", cfg); document.documentElement.setAttribute("data-skin", v.skin);
       if (["m", "s", "o"].indexOf(v.bml) >= 0 && v.bml !== bmMode) { bmMode = v.bml; LS.set("zt.bml", bmMode); }   // v43: BAR LIGHT
+      if (["s", "m", "f"].indexOf(v.bms) >= 0 && v.bms !== bmSpeed) { bmSpeed = v.bms; LS.set("zt.bms", bmSpeed); }   // v45: LIGHT SPEED
       if (v.fc) { ccode = ""; LS.del("zt1.cc"); }
       if (ch) { accs = []; cur = ""; live = null; hist = null; histKey = ""; test = null; testT = -1; conn = { err: "", got: 0, tried: false }; keepLink(); start(); }
       render();
