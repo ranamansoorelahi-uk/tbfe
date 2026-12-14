@@ -214,7 +214,7 @@ html.zfsl,html.zfsl body{overflow:hidden}
 .mcb{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.mch{font-size:13px;font-weight:700}.mch.ok{color:var(--green)}.mch.bad{color:var(--amber)}.mch.na{color:var(--mut)}
 .mcd{margin-top:6px;font-size:11.5px;line-height:1.5}.mcd .x{color:var(--amber)}.mcd .c{color:var(--mut)}
 .ktag{margin-right:auto;display:inline-flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:.06em;border-radius:5px;padding:1px 7px;border:1px solid var(--line);color:var(--sec);white-space:nowrap}
-.ktag.s{color:#5FD0C5;border-color:rgba(95,208,197,.55)}.ktag.p{color:#F2A65A;border-color:rgba(242,166,90,.6)}.ktag.l{color:#34D399;border-color:rgba(52,211,153,.6)}.ktag.x{color:#8FB4FF;border-color:rgba(143,180,255,.55)}.mgbar{order:98;display:flex;align-items:center;gap:10px;width:calc(100% - 24px);margin:14px 12px 6px;padding:13px 14px;border:2px solid var(--acc);border-radius:14px;background:var(--card);color:var(--txt);font:inherit;text-align:left;cursor:pointer}.mgbar>span{font-size:10.5px;font-weight:800;letter-spacing:.07em;color:var(--sec);flex:none}.mgbar>b{font-size:14px;flex:1;min-width:0}.mgbar>i{font-style:normal;font-size:12px;color:var(--acc);flex:none;font-weight:800}.mgopt{display:block;width:100%;margin:8px 0 0;padding:12px 12px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--txt);font:inherit;text-align:left}.mgopt b{display:block;font-size:14px}.mgopt small{display:block;color:var(--sec);font-size:12px;margin-top:3px;line-height:1.35}.mgopt.on{border-color:var(--acc);background:rgba(79,140,255,.12)}.belongs span.ktag.inl{display:inline-flex;margin:0 0 0 7px;vertical-align:2px;font-size:10px}
+.ktag.s{color:#5FD0C5;border-color:rgba(95,208,197,.55)}.ktag.p{color:#F2A65A;border-color:rgba(242,166,90,.6)}.ktag.l{color:#34D399;border-color:rgba(52,211,153,.6)}.ktag.x{color:#8FB4FF;border-color:rgba(143,180,255,.55)}.mgbar{order:98;display:flex;align-items:center;gap:10px;width:calc(100% - 24px);margin:14px 12px 6px;padding:13px 14px;border:2px solid var(--acc);border-radius:14px;background:var(--card);color:var(--txt);font:inherit;text-align:left;cursor:pointer}.mgbar>span{font-size:10.5px;font-weight:800;letter-spacing:.07em;color:var(--sec);flex:none}.mgbar>b{font-size:14px;flex:1;min-width:0}.mgbar>i{font-style:normal;font-size:12px;color:var(--acc);flex:none;font-weight:800}.mgopt{display:block;width:100%;margin:8px 0 0;padding:12px 12px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--txt);font:inherit;text-align:left}.mgopt b{display:block;font-size:14px}.mgopt small{display:block;color:var(--sec);font-size:12px;margin-top:3px;line-height:1.35}.mgopt.on{border-color:var(--acc);background:rgba(79,140,255,.12)}.lobar{order:99;margin-top:6px}.logrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}.logrid .mgopt{margin:0;text-align:center;padding:11px 6px}.logrid .mgopt b{font-size:15px}.lolab{display:block;font-size:12.5px;color:var(--sec);margin:12px 0 4px}.lonote{font-size:12px;color:var(--sec);margin:10px 0 0;line-height:1.35}.belongs span.ktag.inl{display:inline-flex;margin:0 0 0 7px;vertical-align:2px;font-size:10px}
 .rwb{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--sec);white-space:nowrap}
 .rwb i{width:7px;height:7px;border-radius:50%;background:#2ECC8F;box-shadow:0 0 0 3px rgba(46,204,143,.18)}
 .rwb.run{color:#2ECC8F;border-color:rgba(46,204,143,.55);background:rgba(46,204,143,.10)}
@@ -449,6 +449,7 @@ html[data-skin="light"] .cbm input{color-scheme:light}
 </header>
 <main id="view"></main>
 <button id="mgbar" class="mgbar" type="button" hidden><span>HOW A TRADE ENDS</span><b id="mgtx"></b><i>CHANGE &#9656;</i></button>
+<button id="lobar" class="mgbar lobar" type="button" hidden><span>LOT FOR ALL SYSTEMS</span><b id="lotx"></b><i>CHANGE &#9656;</i></button>
 <div class="attr">Chart engine: TradingView Lightweight Charts&trade; &middot; Copyright (c) 2026 TradingView, Inc. &middot; <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">https://www.tradingview.com/</a></div>
 <div id="dlg" hidden><div class="box" id="dlgbox"></div></div>
 <div id="toast" hidden></div>
@@ -562,7 +563,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v52.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v53.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -987,7 +988,7 @@ function vFoot() {
   const s = st(); if (!s) return "";
   const g = s.sig || [];
   return '<div class="note" style="text-align:center">' + T("f_bal") + " " + N(fmt(s.bal, 2)) + " &middot; " + T("f_eq") + " " + N(fmt(s.eq, 2)) + " " + N(esc(s.cur || "")) + "<br>" +
-    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v52") + "</div>";
+    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v53") + "</div>";
 }
 //--- all the zone sources: state, lot and the last 90 days on this broker (two small requests a source, once a minute) -------
 let ov = {}, ovDone = false;
@@ -2629,7 +2630,7 @@ async function send(op, val) {
   const no = (live.open || []).length + (live.vopen || []).length;
   if (op === "closeall" && no === 0) { toast(T("q_close0")); return; }
   const LOTS = { lotup: "+0.01", lotdn: "-0.01", lotup10: "+0.10", lotdn10: "-0.10" };
-  if (op === "lotset" || op === "manage") { }                                             // v32: the LOT box was the question
+  if (op === "lotset" || op === "manage" || op === "lotall") { }                                             // v32: the LOT box was the question
   else if (LOTS[op]) { if ((op === "lotup10" || op === "lotdn10") && !(await ask("Change the lot of " + SRC[node].name + " by " + LOTS[op] + "? It is " + fmt(s.lot, 2) + " now. Open trades are not changed."))) return; }
   else if (!(await ask(op === "virtual" ? "Make " + META[node][0] + " VIRTUAL? Its next trades are only written down - no order at the broker, no money, no alerts. A real trade that is open runs on to its own exit." :
     op === "actual" ? "Make " + META[node][0] + " ACTUAL? Its next trades are REAL trades at lot " + fmt(s.lot, 2) + " on this account. A virtual trade that is open finishes virtually." :
@@ -2638,7 +2639,7 @@ async function send(op, val) {
   if (!ccode) { const c = await askCode(); if (!c) return; ccode = c.code; rem = c.rem; fresh = true; }
   busy = true;
   try {
-    const id = rid(10), t = String(Date.now()), acc = String(s.acc || cur), c = { id: id, t: t, acc: acc, op: op, m: "0", v: op === "lotset" ? Number(val).toFixed(2) : (op === "manage" ? String(val) : "0") };
+    const id = rid(10), t = String(Date.now()), acc = String(s.acc || cur), c = { id: id, t: t, acc: acc, op: op, m: "0", v: (op === "lotset" || op === "lotall") ? Number(val).toFixed(2) : (op === "manage" ? String(val) : "0") };
     c.sig = hmacHex(ccode, [node + "v1", id, t, acc, op, c.m, c.v].join("|"));
     mark();
     const r = await req("POST", "/in/cmd.json", c);
@@ -2688,6 +2689,46 @@ async function mgAsk() {
 }
 $("mgbar").addEventListener("click", mgAsk);
 setInterval(mgUpd, 1000);
+//--- v53: LOT FOR ALL SYSTEMS (EA v1.27: input InpLotAll and the phone command "lotall"; every system's status has its lot) ---------
+function loNow() {
+  const L = []; let v127 = false;
+  for (const k of ORDER) {
+    const x = k === node ? st() : (ov[k] || {}).st;
+    if (x && x.lot != null && isFinite(num(x.lot))) { L.push(Math.round(num(x.lot) * 100) / 100); if (eaNum(x) >= 1.27) v127 = true; }
+  }
+  if (!L.length) return null;
+  const mn = Math.min(...L), mx = Math.max(...L);
+  return { n: L.length, mn: mn, mx: mx, same: mx - mn < 0.005, v127: v127 };
+}
+function loUpd() {
+  const b = $("lobar"); if (!b) return;
+  if (!ready() || !st()) { b.hidden = true; return; }
+  const q = loNow(); b.hidden = false;
+  $("lotx").textContent = !q ? "..." : (q.same ? fmt(q.mn, 2) + " · all " + q.n + " systems" : fmt(q.mn, 2) + " – " + fmt(q.mx, 2) + " · not the same");
+}
+async function loAsk() {
+  const s = st(); if (!s || busy) return;
+  if (eaNum(s) < 1.27) { toast("This button needs Zone All-In EA v1.27 on the PC."); return; }
+  const q = loNow(), cur = q && q.same ? q.mn : null;
+  let pick = cur != null ? cur : 0.02;
+  const OPT = [0.01, 0.02, 0.03, 0.04, 0.05, 0.10];
+  const p = dialog("<h3>LOT FOR ALL SYSTEMS</h3><p>One lot for all " + (q ? q.n : 100) + " systems of this EA" + (q ? ". Now: <b>" + (q.same ? fmt(q.mn, 2) + " for all" : fmt(q.mn, 2) + " &ndash; " + fmt(q.mx, 2)) + "</b>" : "") +
+    ". Their next trades use the new lot; open trades are not changed. The lot of one system can still be changed in its STATUS.</p>" +
+    '<div class="logrid">' + OPT.map((v) => '<button type="button" class="mgopt' + (cur != null && Math.abs(v - cur) < 0.005 ? " on" : "") + '" data-la="' + v.toFixed(2) + '"><b>' + v.toFixed(2) + "</b></button>").join("") + "</div>" +
+    '<label class="lolab" for="ilotall">or type a lot</label><input type="text" id="ilotall" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="for example 0.02">' +
+    '<p class="lonote" id="ilotallm">20% rule (TRAILING + STOP ON ENTRY, drop with open trades): about 327,000 USC on the account for every 0.01 of lot.</p>' +
+    '<div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">SET</button></div>',
+    () => { const t = $("ilotall").value.trim(); if (!t) return pick; const v = lotNorm(t); if (v === null || v > 2) { $("ilotallm").innerHTML = '<b class="dn">Type a lot from 0.01 to 2.00 - for example 0.02</b>'; return null; } return v; });
+  $("dlgbox").querySelectorAll("[data-la]").forEach((b) => b.addEventListener("click", () => {
+    pick = Number(b.getAttribute("data-la")); $("ilotall").value = ""; $("dlgbox").querySelectorAll("[data-la]").forEach((x) => x.classList.toggle("on", x === b)); }));
+  const v = await p;
+  if (v === false || v == null) return;
+  if (cur != null && Math.abs(v - cur) < 0.005) { toast("All systems use " + fmt(v, 2) + " already."); return; }
+  await send("lotall", v);
+  tOv = 0;
+}
+$("lobar").addEventListener("click", loAsk);
+setInterval(loUpd, 1000);
 //--- the loop -----------------------------------------------------------------------------------------------------------------
 let tLive = 0, tMark = 0, tAcc = 0, tHist = 0, looping = false;
 async function loop() {
