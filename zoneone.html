@@ -182,6 +182,33 @@ header{position:static;padding:0 2px 6px;justify-content:flex-end;gap:6px;z-inde
 .zline .zcb i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4F8CFF;margin-right:4px;vertical-align:1px}
 .zline .zgb{flex:.95 1 0;font-size:15px}
 .zin{padding:3px 12px 10px}
+.zline .zer{flex:.9 1 0}
+.zline .zer.on{border-color:#00BCD4;color:#00BCD4;background:rgba(0,188,212,.12)}
+.erc{padding:8px 12px 10px;border-top:1px solid var(--line)}
+.erh{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--sec);white-space:nowrap}
+.erh b{font-size:12.5px;letter-spacing:.06em;color:var(--txt)}
+.erh em{font-style:normal;font-size:10px;font-weight:800;color:#00BCD4;border:1px solid rgba(0,188,212,.55);border-radius:6px;padding:0 5px;line-height:15px}
+.erh .erw{margin-left:auto;color:var(--mut);font-size:11px;font-weight:700}
+.erh .erg{min-height:30px;min-width:40px;padding:0 6px;font-size:14px}
+.erw2{font-size:12px;color:var(--sec);margin:5px 0 6px}
+.era{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:0 0 6px;background:var(--card2)}
+.era>span{font-size:11px;font-weight:700;color:var(--mut)}
+.era>b{font-size:16px;font-weight:800}
+.era>i{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--sec)}
+.era>i b{font-size:13px}
+.era.erb{border-color:rgba(0,230,118,.6);background:rgba(0,230,118,.10)} .era.erb>b{color:#00E676}
+.era.ers{border-color:rgba(255,82,82,.6);background:rgba(255,82,82,.10)} .era.ers>b{color:#FF5252}
+.era.erq{border-color:rgba(255,235,59,.45);background:rgba(255,235,59,.07)} .era.erq>b{color:#FFEB3B}
+html[data-skin="light"] .era.erq>b{color:#B7950B}
+.erg2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.erv{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:5px 8px;min-width:0}
+.erv>span{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.erv>b{font-size:11.5px;font-weight:800;white-space:nowrap}
+html[data-skin="light"] .erv>b[style*="#FFFFFF"]{color:var(--txt) !important}
+html[data-skin="light"] .erv>b[style*="#FFEB3B"]{color:#B7950B !important}
+.erx{font-size:11px;color:var(--mut);margin:7px 0 0;line-height:1.45}
+@media (max-width:400px){.zline .zcb i{display:none}}
+@media (max-width:350px){.zline .zer{flex:.75 1 0}.erg2{grid-template-columns:1fr}}
 .zline .zfp{flex:.9 1 0}
 .zline .zfp.on{border-color:#F0B90B;color:#F0B90B;background:rgba(240,185,11,.12)}
 .fpc{padding:8px 12px 11px;border-top:1px solid var(--line)}
@@ -605,7 +632,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v56.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v57.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -1049,7 +1076,7 @@ function vFoot() {
   const s = st(); if (!s) return "";
   const g = s.sig || [];
   return '<div class="note" style="text-align:center">' + T("f_bal") + " " + N(fmt(s.bal, 2)) + " &middot; " + T("f_eq") + " " + N(fmt(s.eq, 2)) + " " + N(esc(s.cur || "")) + "<br>" +
-    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v56") + "</div>";
+    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v57") + "</div>";
 }
 //--- all the zone sources: state, lot and the last 90 days on this broker (two small requests a source, once a minute) -------
 let ov = {}, ovDone = false;
@@ -1631,7 +1658,7 @@ async function runBuild(t, after) {
 // the engine gets new candles; the window stays where it is (follow = the newest candle was on the screen and stays there)
 function lwSet(prev, follow) {
   const ts = lw.chart.timeScale(), B = run.B, r = prev && prev.length ? ts.getVisibleLogicalRange() : null;
-  lw.ser.setData(B.map(lwBar));
+  erKeep(); lw.ser.setData(B.map(lwBar));                                  // v57: the ER pane follows the row
   if (!r || !B.length) return;
   const n0 = prev.length, n1 = B.length; let sh = n1 - n0;
   if (!(follow && r.to >= n0 - 1)) { const i0 = Math.max(0, Math.min(n0 - 1, Math.round(r.to))), i1 = bIdx(B, prev[i0].t); sh = (i1 < 0 ? 0 : i1) - i0; }     // held by the candle at the right edge
@@ -1648,7 +1675,7 @@ function lwGoto(t, f, after, bs) {
 }
 function lwEdge() { if (lw && run) lw.chart.timeScale().applyOptions({ fixLeftEdge: run.kL <= 0 && run.B.length >= 3 }); }       // the oldest candle on the phone: the chart stops there
 function lwPut() {                                                    // a new row into the engine
-  lw.ser.setData(run.B.map(lwBar)); lw.ser.applyOptions({ priceLineVisible: run.live }); lwEdge(); lwLive(); snkSync();
+  erKeep(); lw.ser.setData(run.B.map(lwBar)); lw.ser.applyOptions({ priceLineVisible: run.live }); lwEdge(); lwLive(); snkSync();
 }
 async function lwBuildGo(t, f, after) {
   runBusy = true; lwHead();
@@ -1661,7 +1688,7 @@ function lwNeed() {
   if (runBusy || !lw) return;
   const step = cStep();
   if (run && run.acc === cur && run.step === step && (run.B.length >= 3 || Date.now() - run.t0 < 2500)) return;
-  if (!ready() || !cur || (!dList.length && m5Bars(step).length < 3)) { if (run) { run = null; runJob++; lw.ser.setData([]); } return; }
+  if (!ready() || !cur || (!dList.length && m5Bars(step).length < 3)) { if (run) { run = null; runJob++; erClear(); lw.ser.setData([]); } return; }
   const k = lwKeep; lwKeep = null; lwBuildGo(k ? k.t : 0, k ? k.f : 1, false);
 }
 // older candles in front of the row (the finger went back)
@@ -2353,7 +2380,7 @@ function fpNeed(t) {                                                   // the da
   fpLoadT[k] = Date.now(); loadDay(k).then(() => { fpGen++; fpCard(); fpPaint(); });
 }
 function fpFresh() {                                                   // M5 / M15 of now from the light packet: today's 1-minute packet again every minute
-  if (!fpOn || !run || !run.live || run.src !== "m5" || !dList.length) return;
+  if (!(fpOn || erOn) || !run || !run.live || run.src !== "m5" || !dList.length) return;
   const k = dList[dList.length - 1], p = dayC[k]; if (!p || dayP[k]) return;
   const lastT = p.C && p.C.length ? p.C[p.C.length - 1].t : 0; if (p.C && m1L.length && m1L[0].t <= lastT + 60) return;   // the live candles carry on from the packet: nothing to fetch
   if ((p.C && Date.now() - p.got > 60000) || (p.bad && Date.now() - p.got > 15000)) loadDay(k).then(() => { fpGen++; fpCard(); fpPaint(); });
@@ -2622,6 +2649,269 @@ function fpCardH() {
     "<br>Estimate from the 1-minute candles and the MT5 tick volume &ndash; not real buy / sell volume." + (scr ? "" : " Tap a candle on the chart to see its footprint.") + "</p></div>";
   return h;
 }
+//--- v57: EFFORT & RESULT - his TradingView script "Effort & Result Multi-Feed [1m Fast Scalper + Colors]" (Pine v5), bar by bar -----
+// On the phone: ONE feed (the chart's Exness candles and the MT5 tick volume) = the script with "Include Chart Symbol" only; on TradingView
+// it averages the chart and 6 brokers' feeds, so its figures differ. The Pine functions as TradingView documents them: ta.sma = sum of
+// x[i] / len, ta.stdev = population (a deviation of 1e-10 or less counts 0), ta.ema seeded with the first value, ta.wma weights
+// (len - i) x len, ta.atr = ta.rma(true range) seeded with the SMA of the first 14, ta.cum; a comparison with na is false, nz(na) = 0.
+const ER_C = { up: "#00E676", dn: "#FF5252", vol: "rgba(120,123,134,0.4)", trap: "#E040FB", danger: "#FF9800", anom: "#00BCD4", dBuy: "#00E676", dSell: "#FF5252",
+  bS: "#00FF00", bM: "#88FF88", bW: "#4CAF50", sS: "#FF0000", sM: "#FF8888", sW: "#FFEB3B", f6: "rgba(255,82,82,0.3)", f3: "rgba(255,152,0,0.3)", f0: "rgba(120,123,134,0.1)", zero: "rgba(120,123,134,0.5)" };
+function erSma(X, i, L) { if (i + 1 < L) return NaN; let s = 0; for (let k = 0; k < L; k++) { const x = X[i - k]; if (x !== x) return NaN; s += x / L; } return s; }
+function erStd(X, i, L, avg) {
+  if (avg !== avg) return NaN; let q = 0;
+  for (let k = 0; k < L; k++) { let r = X[i - k] + -avg; if (Math.abs(r) <= 1e-10) r = 0; q += r * r; }
+  return Math.sqrt(q / L);
+}
+// R = the result of an earlier run on the same candles (or null): the work starts again at the candle "from"
+function erRun(IN, P, from, R, lastOpen) {
+  const n = IN.o.length, L = Math.max(1, Math.round(P.ma)), F = () => new Float64Array(n).fill(NaN);
+  if (!R || R.n !== n) { R = { n: n }; for (const k of ["d", "pc", "vMA", "pMA", "vSD", "pSD", "sV", "sD", "sP", "ab", "an", "hp", "fr", "e9", "e21", "pw", "tr", "atr", "aMA", "cvd", "cf", "cs", "conv", "dp"]) R[k] = F(); from = 0; }
+  from = Math.max(0, Math.min(from, n));
+  const a9 = 2 / 10, a21 = 2 / 22, a5 = 2 / 6, a20 = 2 / 21, aR = 1 / 14;
+  for (let i = from; i < n; i++) {
+    const o = IN.o[i], h = IN.h[i], l = IN.l[i], c = IN.c[i], v = IN.v[i], pc = i > 0 ? IN.c[i - 1] : NaN;
+    let d;
+    if (P.method === "ob") d = c > pc ? v : c < pc ? -v : 0;
+    else { const rng = h - l, br = rng !== 0 ? (c - l) / rng : 0.5, sr = rng !== 0 ? (h - c) / rng : 0.5; d = v * br - v * sr; }
+    d = d === d ? d : 0;                                              // nz()
+    R.d[i] = d; R.pc[i] = Math.abs(c - o);
+    const vMA = erSma(IN.v, i, L), pMA = erSma(R.pc, i, L); R.vMA[i] = vMA; R.pMA[i] = pMA;
+    const vOK = vMA === vMA && vMA !== 0, pOK = pMA === pMA && pMA !== 0;
+    const sV = vOK ? (v / vMA) * 2 : NaN, sD = vOK ? d / vMA : NaN, sP = pOK ? R.pc[i] / pMA : NaN; R.sV[i] = sV; R.sD[i] = sD; R.sP[i] = sP;
+    const vSD = erStd(IN.v, i, L, vMA), pSD = erStd(R.pc, i, L, pMA); R.vSD[i] = vSD; R.pSD[i] = pSD;
+    const ab = v > vMA + vSD * 1.5 && R.pc[i] < pMA - pSD * 0.5; R.ab[i] = ab ? 1 : 0;
+    const nz = (x) => (x === x ? x : 0), conf = !(lastOpen && i === n - 1);
+    R.an[i] = sV < nz(i > 0 ? R.sV[i - 1] : NaN) && Math.abs(sD) < Math.abs(nz(i > 0 ? R.sD[i - 1] : NaN)) && sP > nz(i > 0 ? R.sP[i - 1] : NaN) && conf ? 1 : 0;
+    let hs = 0, hn = 0; for (let k = Math.max(0, i - 49); k <= i; k++) { hs += R.ab[k]; hn++; }
+    const hp = hn > 0 ? hs / hn : 0; R.hp[i] = hp; R.fr[i] = hp > 0.3 && v > vMA * 1.5 ? 1 : 0;
+    R.e9[i] = i > 0 && R.e9[i - 1] === R.e9[i - 1] ? a9 * c + (1 - a9) * R.e9[i - 1] : c;
+    R.e21[i] = i > 0 && R.e21[i - 1] === R.e21[i - 1] ? a21 * c + (1 - a21) * R.e21[i - 1] : c;
+    R.pw[i] = i >= 2 ? (R.d[i] * 9 + R.d[i - 1] * 6 + R.d[i - 2] * 3) / 18 : NaN;
+    R.tr[i] = i > 0 ? Math.max(Math.max(h - l, Math.abs(h - IN.c[i - 1])), Math.abs(l - IN.c[i - 1])) : h - l;
+    R.atr[i] = i > 0 && R.atr[i - 1] === R.atr[i - 1] ? aR * R.tr[i] + (1 - aR) * R.atr[i - 1] : erSma(R.tr, i, 14);
+    R.aMA[i] = erSma(R.atr, i, 14);
+    R.cvd[i] = (i > 0 ? R.cvd[i - 1] : 0) + d;
+    R.cf[i] = i > 0 ? a5 * R.cvd[i] + (1 - a5) * R.cf[i - 1] : R.cvd[i];
+    R.cs[i] = i > 0 ? a20 * R.cvd[i] + (1 - a20) * R.cs[i - 1] : R.cvd[i];
+    const up = c > R.e9[i] && R.e9[i] > R.e21[i], dn = c < R.e9[i] && R.e9[i] < R.e21[i];
+    let cv = 0; if (up || dn) cv += 40; if ((up && R.pw[i] > 0) || (dn && R.pw[i] < 0)) cv += 30; if (sV > 1.0) cv += 15; if (!ab) cv += 15; R.conv[i] = Math.min(cv, 100);
+    R.dp[i] = vOK && v > 0 ? Math.abs(d) / v : 0;
+  }
+  return R;
+}
+// the figures of one candle as the script's colours and words
+function erLook(R, IN, i, P) {
+  const o = IN.o[i], c = IN.c[i], sD = R.sD[i], d = R.d[i], dp = R.dp[i], ab = R.ab[i] === 1, pcCol = c > o ? ER_C.up : ER_C.dn;
+  const dCol = P.solid ? (d > 0 ? ER_C.dBuy : ER_C.dSell) : d > 0 ? (dp > 0.6 ? ER_C.bS : dp > 0.3 ? ER_C.bM : ER_C.bW) : (dp > 0.6 ? ER_C.sS : dp > 0.3 ? ER_C.sM : ER_C.sW);
+  return { pc: ab ? ER_C.trap : pcCol, pc0: pcCol, d: dCol, fill: dp > 0.6 ? ER_C.f6 : dp > 0.3 ? ER_C.f3 : ER_C.f0, sP: R.sP[i], sV: R.sV[i], sD: sD };
+}
+// the 10 rows of the script's table for the candle i (the newest one on TradingView)
+function erDash(R, IN, i) {
+  const c = IN.c[i], up = c > R.e9[i] && R.e9[i] > R.e21[i], dn = c < R.e9[i] && R.e9[i] < R.e21[i], pw = R.pw[i], sV = R.sV[i], sP = R.sP[i], ab = R.ab[i] === 1, cv = R.conv[i];
+  const vol = R.atr[i] > R.aMA[i], acc = R.cf[i] > R.cs[i];
+  const act = ab ? "WAIT" : up && pw > 0 && cv >= 70 ? "BUY" : dn && pw < 0 && cv >= 70 ? "SELL" : "WAIT";
+  return [
+    ["Trend \u{1F9ED}", up ? "UPTREND \u{1F4C8}" : dn ? "DOWNTREND \u{1F4C9}" : "SIDEWAYS ➖", up ? "#00E676" : dn ? "#FF5252" : "#FFEB3B"],
+    ["Power \u{1F94A}", pw > 0 ? "BUYERS \u{1F7E2}" : "SELLERS \u{1F534}", pw > 0 ? "#00E676" : "#FF5252"],
+    ["Volume \u{1F4CA}", sV > 1.5 ? "HIGH" : sV < 0.5 ? "LOW" : "NORMAL", sV > 1.5 ? "#FF9800" : "#FFFFFF"],
+    ["Momentum \u{1F3CE}️", sP > 1.5 ? "FAST" : sP < 0.5 ? "STUCK" : "NORMAL", sP < 0.5 ? "#FF9800" : "#FFFFFF"],
+    ["Volatility ⚡", vol ? "HIGH \u{1F7E2}" : "CRUSHED \u{1F534}", vol ? "#00E676" : "#FF5252"],
+    ["Smart Money \u{1F9E0}", acc ? "ACCUMULATING \u{1F7E2}" : "DISTRIBUTING \u{1F534}", acc ? "#00E676" : "#FF5252"],
+    ["Traps \u{1F578}️", ab ? "TRAP! \u{1F6D1}" : "CLEAN ✅", ab ? "#E040FB" : "#00E676"],
+    ["Risk ⚠️", Math.round(R.hp[i] * 100) + "%", R.fr[i] === 1 ? "#FF9800" : "#FFFFFF"],
+    ["Conviction ⭐️", Math.round(cv) + "%", cv >= 80 ? "#00E676" : cv <= 40 ? "#FF5252" : "#FFEB3B"],
+    ["Action \u{1F3AF}", act === "BUY" ? "BUY \u{1F7E2}" : act === "SELL" ? "SELL \u{1F534}" : "WAIT \u{1F7E1}", act === "BUY" ? "#00E676" : act === "SELL" ? "#FF5252" : "#FFEB3B", act],
+  ];
+}
+//--- v57: the EFFORT & RESULT pane under the candles and its card. Display only - it changes nothing in trading --------------------
+// ER button (chart line): a pane under the candles (the chart engine's own second pane: same time line, moves with the candles), the
+// script's dashboard in a card under the chart (full screen: a small table in the pane). The pane's candles are always the chart's own.
+const ERO0 = { method: "pa", ma: 100, anom: "arrow", match: 1, solid: 0, ph: 2 };
+function erFix(o) {
+  const q = Object.assign({}, ERO0, o && typeof o === "object" ? o : {});
+  if (["pa", "ob"].indexOf(q.method) < 0) q.method = "pa";
+  q.ma = Math.round(+q.ma); if (!(q.ma >= 5 && q.ma <= 500)) q.ma = 100;
+  if (["arrow", "badge", "diamond", "tri"].indexOf(q.anom) < 0) q.anom = "arrow";
+  q.match = +q.match === 0 ? 0 : 1; q.solid = +q.solid === 1 ? 1 : 0; q.ph = [1, 2, 3].indexOf(+q.ph) >= 0 ? +q.ph : 2;
+  return q;
+}
+let erOn = LS.get("zt.er", "0") === "1", erO = erFix(LS.get("zt.ero", null)), erS = null, erR = null, erIN = null, erI0 = 0, erKey = "", erT = 0, erMsg = "", erAllV = true, erLastT = 0, erReq = null;
+const erVC = new Map();
+// the tick volume of a candle: M1 = its own; M5 / M15 = its minutes (the day's packet, the live minutes over it)
+function erVol(b, step) {
+  if (step === 60) { const ok = typeof b.v === "number" && b.v >= 0; return { v: ok ? b.v : 0, n: 1, nv: ok ? 0 : 1, need: false }; }
+  const t = b.t, k = dKey(t), p = dayC[k], C = p && p.C ? p.C : null, li = fpLiveIn(t, step), dep = (C ? fpId(C) : 0) + ":" + (li ? fpM1v : 0), key = step + ":" + t;
+  let e = erVC.get(key); if (e && e.dep === dep) return e;
+  const M = [];
+  if (C) for (let i = bIdx(C, t - 1) + 1; i < C.length && C[i].t < t + step; i++) M.push(C[i]);
+  if (li) { for (const v of m1L) { if (v.t < t || v.t >= t + step) continue; const j = M.findIndex((x) => x.t === v.t); if (j >= 0) M[j] = v; else M.push(v); } }
+  const whole = !!C || (li && m1L[0].t <= t); let v = 0, nv = 0;
+  for (const m of M) { if (typeof m.v === "number" && m.v >= 0) v += m.v; else nv++; }
+  e = { dep: dep, v: v, n: M.length, nv: nv, need: !whole };
+  erVC.set(key, e); if (erVC.size > 60000) { let q = 0; for (const x of erVC.keys()) { erVC.delete(x); if (++q >= 20000) break; } }
+  return e;
+}
+const erPaneH = () => { try { return erS && lw.chart.panes().length > 1 ? lw.chart.panes()[1].getHeight() + 1 : 0; } catch (e) { return 0; } };
+function erPaneSize() { try { const P = lw.chart.panes(); if (P.length > 1) { P[0].setStretchFactor(1); P[1].setStretchFactor(erO.ph === 1 ? 0.3 : erO.ph === 3 ? 0.7 : 0.45); } } catch (e) {} }
+function erSeries(on) {                                                // the pane: made when ER is on, taken away when it is off
+  if (!lw || !LWC) return;
+  if (on && !erS) {
+    const o = { priceFormat: { type: "price", precision: 2, minMove: 0.01 }, priceLineVisible: false, lastValueVisible: false, base: 0 };
+    const p = lw.chart.addSeries(LWC.HistogramSeries, Object.assign({ color: ER_C.up }, o), 1);
+    const v = lw.chart.addSeries(LWC.HistogramSeries, Object.assign({ color: ER_C.vol }, o), 1);
+    const d = lw.chart.addSeries(LWC.HistogramSeries, Object.assign({ color: ER_C.sW }, o), 1);
+    d.createPriceLine({ price: 0, color: ER_C.zero, lineWidth: 2, lineStyle: 0, axisLabelVisible: false, title: "" });
+    d.attachPrimitive(erPrim);
+    erS = { p: p, v: v, d: d };
+    try { lw.chart.applyOptions({ layout: { panes: { separatorColor: lw.col.line, separatorHoverColor: lw.col.line, enableResize: false } } }); } catch (e) {}
+    try { p.priceScale().applyOptions({ scaleMargins: { top: 0.1, bottom: 0.06 } }); } catch (e) {}
+    erPaneSize(); erR = null; erKey = ""; erLastT = 0;
+  } else if (!on && erS) {
+    const S = erS; erS = null; erR = null; erKey = ""; erLastT = 0;
+    try { lw.chart.removeSeries(S.p); lw.chart.removeSeries(S.v); lw.chart.removeSeries(S.d); } catch (e) {}
+    try { if (lw.chart.panes().length > 1) lw.chart.removePane(1); } catch (e) {}
+  }
+  lwPs();
+}
+function erClear() { if (erS) { erS.p.setData([]); erS.v.setData([]); erS.d.setData([]); } erR = null; erKey = ""; erLastT = 0; }
+// the row of candles changed (older days added, far days taken away): the pane keeps only candles of the new row, then it is worked out again
+let erKeepT = 0;
+function erKeep() { if (!erS) return; erClear(); clearTimeout(erKeepT); erKeepT = setTimeout(() => erSync(true), 0); }
+function erPts(i, k, lk) {                                             // the three points of candle i (k = its place in the worked-out part)
+  const t = run.B[i].t, sP = erR.sP[k], sV = erR.sV[k], sD = erR.sD[k];
+  return [sP === sP ? { time: t, value: sP, color: lk.pc } : { time: t }, sV === sV ? { time: t, value: -sV, color: ER_C.vol } : { time: t }, sD === sD ? { time: t, value: -Math.abs(sD), color: lk.d } : { time: t }];
+}
+function erSync(force) {
+  if (!lw) return;
+  const want = erOn && cShow && !!run && run.acc === cur && run.B.length >= 3 && run.step === cStep();
+  if (erOn && cShow && !erS) erSeries(true); else if ((!erOn || !cShow) && erS) erSeries(false);
+  if (!erS) return;
+  if (!want) { if (erR || erKey) erClear(); erMsg = "Waiting for the candles."; return; }
+  const now = performance.now(); if (!force && now - erT < 250) return; erT = now;
+  const B = run.B, n = B.length, step = run.step, V = new Array(n);
+  let last = -1, first = 0;
+  for (let i = 0; i < n; i++) { const q = erVol(B[i], step); V[i] = q; if (q.need) fpNeed(B[i].t); if (!q.need && q.n > 0) last = i; }
+  for (let i = last; i >= 0; i--) if (V[i].need || V[i].n === 0) { first = i + 1; break; }
+  if (last < 0 || last - first + 1 < Math.min(erO.ma + 20, 150)) { if (erR || erKey) erClear(); erMsg = "Loading the volume of the candles..."; return; }
+  let allV = true; for (let i = first; i <= last; i++) if (V[i].nv > 0) { allV = false; break; }
+  const m = last - first + 1, IN = { o: new Float64Array(m), h: new Float64Array(m), l: new Float64Array(m), c: new Float64Array(m), v: new Float64Array(m) };
+  for (let k = 0; k < m; k++) { const b = B[first + k]; IN.o[k] = b.o; IN.h[k] = b.h; IN.l[k] = b.l; IN.c[k] = b.c; IN.v[k] = allV ? V[first + k].v : V[first + k].n; }
+  const lastOpen = !!run.live && last === n - 1, key = run.acc + "|" + step + "|" + B[first].t + "|" + JSON.stringify(erO) + "|" + allV;
+  let from = 0;
+  if (erR && erKey === key && erIN && erIN.o.length <= m) {
+    from = erIN.o.length - 1;                                           // the candle that was the newest one: again (it may have closed)
+    for (let k = 0; k < erIN.o.length; k++) if (erIN.o[k] !== IN.o[k] || erIN.h[k] !== IN.h[k] || erIN.l[k] !== IN.l[k] || erIN.c[k] !== IN.c[k] || erIN.v[k] !== IN.v[k]) { from = Math.min(from, k); break; }
+  } else { from = 0; }
+  const full = !(erR && erKey === key && erIN && erIN.o.length <= m);
+  const R = erRun(IN, erO, full ? 0 : from, full ? null : (erR.n === m ? erR : erGrow(erR, m)), lastOpen);
+  IN.lo = lastOpen; erR = R; erIN = IN; erI0 = first; erKey = key; erAllV = allV; erMsg = "";
+  if (full) {
+    const P = [[], [], []];
+    for (let k = 0; k < m; k++) { const q = erPts(first + k, k, erLook(R, IN, k, erO)); P[0].push(q[0]); P[1].push(q[1]); P[2].push(q[2]); }
+    erS.p.setData(P[0]); erS.v.setData(P[1]); erS.d.setData(P[2]); erLastT = B[last].t;
+  } else {
+    for (let k = from; k < m; k++) {
+      const q = erPts(first + k, k, erLook(R, IN, k, erO)), t = B[first + k].t, h = t <= erLastT;
+      erS.p.update(q[0], h); erS.v.update(q[1], h); erS.d.update(q[2], h); if (t > erLastT) erLastT = t;
+    }
+  }
+  if (erReq) { try { erReq(); } catch (e) {} }
+}
+function erGrow(R, m) {                                                // the worked-out numbers in arrays one size bigger (a new candle)
+  const Q = { n: m };
+  for (const k in R) { if (k === "n") continue; const A = new Float64Array(m).fill(NaN); A.set(R[k].subarray(0, Math.min(R[k].length, m))); Q[k] = A; }
+  return Q;
+}
+// the band under the delta, the signs (TRAP x, DANGER triangle, ANOMALY), the small table in full screen
+function erShape(g, kind, x, y, cl, sz) {
+  g.fillStyle = cl; g.strokeStyle = cl;
+  if (kind === "x") { g.lineWidth = 2; g.beginPath(); g.moveTo(x - sz, y - sz); g.lineTo(x + sz, y + sz); g.moveTo(x + sz, y - sz); g.lineTo(x - sz, y + sz); g.stroke(); return; }
+  if (kind === "tri") { g.beginPath(); g.moveTo(x, y - sz); g.lineTo(x + sz, y + sz * 0.8); g.lineTo(x - sz, y + sz * 0.8); g.closePath(); g.fill(); return; }
+  if (kind === "diamond") { g.beginPath(); g.moveTo(x, y - sz); g.lineTo(x + sz * 0.75, y); g.lineTo(x, y + sz); g.lineTo(x - sz * 0.75, y); g.closePath(); g.fill(); return; }
+  if (kind === "arrow") { g.beginPath(); g.moveTo(x, y - sz); g.lineTo(x + sz * 0.8, y - sz * 0.1); g.lineTo(x + sz * 0.3, y - sz * 0.1); g.lineTo(x + sz * 0.3, y + sz); g.lineTo(x - sz * 0.3, y + sz); g.lineTo(x - sz * 0.3, y - sz * 0.1); g.lineTo(x - sz * 0.8, y - sz * 0.1); g.closePath(); g.fill(); return; }
+  if (kind === "badge") { const w = 22, h = 11; g.beginPath(); g.moveTo(x, y - 3); g.lineTo(x + 3, y); g.lineTo(x - 3, y); g.closePath(); g.fill(); g.fillRect(x - w / 2, y, w, h);
+    g.fillStyle = "#363A45"; g.font = "700 8px " + LWF; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("VSA", x, y + h / 2 + 0.5); }
+}
+function erDraw(sc) {
+  if (!erOn || !erS || !erR || !run || !lw) return;
+  const v = lwVis(); if (!v) return;
+  const g = sc.context, W = sc.mediaSize.width, H = sc.mediaSize.height, ts = lw.chart.timeScale(), s = erS.d, X = (i) => ts.logicalToCoordinate(i), Y = (p) => s.priceToCoordinate(p), R = erR, IN = erIN;
+  const a = Math.max(erI0, v[0] - 1), b = Math.min(erI0 + R.n - 1, v[1] + 1), bs = ts.options().barSpacing;
+  g.save();
+  for (let i = Math.max(a, erI0 + 1); i <= b; i++) {                  // the band between -|delta| and -1.5 x |delta|, from the candle before, in this candle's colour
+    const k = i - erI0, d0 = Math.abs(R.sD[k - 1]), d1 = Math.abs(R.sD[k]); if (!(d0 === d0 && d1 === d1)) continue;
+    const x0 = X(i - 1), x1 = X(i), y0a = Y(-d0), y1a = Y(-d1), y0b = Y(-1.5 * d0), y1b = Y(-1.5 * d1); if (x0 == null || x1 == null || y0a == null || y1a == null || y0b == null || y1b == null) continue;
+    g.fillStyle = erLook(R, IN, k, erO).fill; g.beginPath(); g.moveTo(x0, y0a); g.lineTo(x1, y1a); g.lineTo(x1, y1b); g.lineTo(x0, y0b); g.closePath(); g.fill();
+  }
+  const sz = Math.max(4, Math.min(7, bs * 0.6));
+  for (let i = a; i <= b; i++) {
+    const k = i - erI0, x = X(i); if (x == null) continue; const lk = erLook(R, IN, k, erO);
+    if (R.ab[k] === 1 && R.sP[k] === R.sP[k]) { const y = Y(R.sP[k] + 0.5); if (y != null) erShape(g, "x", x, y, ER_C.trap, sz); }
+    if (R.fr[k] === 1 && R.sV[k] === R.sV[k]) { const y = Y(-R.sV[k] - 0.5); if (y != null) erShape(g, "tri", x, y, ER_C.danger, sz + 1); }
+    if (R.an[k] === 1 && R.sV[k] === R.sV[k]) { const y = Y(-R.sV[k] - 0.2); if (y != null) erShape(g, erO.anom, x, y + (erO.anom === "badge" ? 2 : sz), erO.match ? lk.pc0 : ER_C.anom, Math.max(4, sz * 0.85)); }
+  }
+  if (cFull) {                                                         // full screen: the script's table, as many rows as fit (the action first)
+    const D = erDash(R, IN, R.n - 1), ord = [9, 8, 0, 1, 6, 7, 2, 3, 4, 5], rh = 13, nr = Math.max(0, Math.min(10, Math.floor((H - 8) / rh)));
+    if (nr > 0) {
+      g.font = "600 9.5px " + LWF; g.textBaseline = "middle"; const w1 = 84, w2 = 112;
+      g.fillStyle = "rgba(10,14,24,.78)"; g.fillRect(4, 4, w1 + w2, nr * rh + 4);
+      for (let r = 0; r < nr; r++) { const q = D[ord[r]], y = 4 + 2 + r * rh + rh / 2;
+        if (ord[r] === 9) { g.fillStyle = q[2] === "#00E676" ? "rgba(0,230,118,.35)" : q[2] === "#FF5252" ? "rgba(255,82,82,.35)" : "rgba(255,235,59,.25)"; g.fillRect(4, 4 + 2 + r * rh, w1 + w2, rh); }
+        g.textAlign = "left"; g.fillStyle = "#B2B5BE"; g.fillText(q[0], 8, y); g.textAlign = "center"; g.fillStyle = q[2]; g.fillText(q[1], 4 + w1 + w2 / 2, y); }
+    }
+  }
+  g.restore();
+}
+const erRen = { draw(target) { try { target.useMediaCoordinateSpace(erDraw); } catch (e) {} } };
+const erPV = [{ zOrder() { return "normal"; }, renderer() { return erRen; } }];
+const erPrim = {
+  attached(q) { erReq = q.requestUpdate; }, detached() { erReq = null; }, updateAllViews() {}, paneViews() { return erPV; },
+  autoscaleInfo(a, b) {                                                // the signs stay on the screen (as on TradingView)
+    if (!erR || !run) return null;
+    const R = erR, ka = Math.max(0, Math.ceil(a) - erI0), kb = Math.min(R.n - 1, Math.floor(b) - erI0); if (kb < ka) return null;
+    let lo = 0, hi = 0;
+    for (let k = ka; k <= kb; k++) {
+      const sP = R.sP[k], sV = R.sV[k];
+      if (sP === sP) hi = Math.max(hi, sP + (R.ab[k] === 1 ? 0.5 : 0) + 0.08);
+      if (sV === sV) lo = Math.min(lo, -sV - (R.fr[k] === 1 ? 0.5 : R.an[k] === 1 ? 0.2 : 0) - 0.08);
+    }
+    return { priceRange: { minValue: lo, maxValue: hi } };
+  },
+};
+function erNav(a) {
+  if (a === "set") erSettings();
+}
+function erSettings() {
+  const sel = (id, cur, L) => '<select id="' + id + '">' + L.map((x) => '<option value="' + x[0] + '"' + (String(x[0]) === String(cur) ? " selected" : "") + ">" + x[1] + "</option>").join("") + "</select>";
+  const f = (lbl, ctl) => "<label>" + lbl + ctl + "</label>";
+  dialog('<h3>EFFORT &amp; RESULT</h3><p>Your TradingView script on this page, with <b>one feed</b>: the Exness candles of the chart and the MT5 tick volume (on TradingView it averages the chart and 6 brokers, so the figures differ). Colours as in the script.</p><div class="sng">' +
+    f("Delta method", sel("er_method", erO.method, [["pa", "Price Action &amp; OHLC"], ["ob", "Order Book Simulation &amp; Polarity"]])) +
+    f("Moving avg window", '<input type="number" id="er_ma" inputmode="numeric" step="1" min="5" max="500" value="' + erO.ma + '">') +
+    f("Anomaly marker style", sel("er_anom", erO.anom, [["arrow", "Sleek Arrow"], ["badge", "VSA Badge"], ["diamond", "Diamond"], ["tri", "Triangle"]])) +
+    f("Match anomaly colour to candle", sel("er_match", erO.match, [[1, "on"], [0, "off (aqua)"]])) +
+    f("Solid colours for delta", sel("er_solid", erO.solid, [[0, "off (heatmap)"], [1, "on"]])) +
+    f("Height of the pane", sel("er_ph", erO.ph, [[1, "small"], [2, "medium"], [3, "large"]])) +
+    '</div><div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">' + T("save") + "</button></div>",
+    () => ({ method: $("er_method").value, ma: +$("er_ma").value, anom: $("er_anom").value, match: +$("er_match").value, solid: +$("er_solid").value, ph: +$("er_ph").value })).then((v) => {
+      if (!v) return;
+      erO = erFix(Object.assign({}, erO, v)); LS.set("zt.ero", erO); erPaneSize(); erKey = ""; erSync(true); render();
+    });
+}
+// THE CARD under the chart (normal view): the script's table for the newest candle
+function erCard() { if ($("ver")) put("ver", erOn && cShow && !cFull ? erCardH() : ""); }
+function erCardH() {
+  const head = '<div class="erh"><b>EFFORT &amp; RESULT</b><em>1 feed</em><span class="erw">M' + cTf + "</span>" + '<button class="zr erg" data-ern="set" aria-label="settings">&#9881;</button></div>';
+  if (!erR || !erIN || !run || erMsg) return '<div class="erc">' + head + '<p class="erx">' + (erMsg || "Waiting for the candles.") + "</p></div>";
+  const k = erR.n - 1, i = erI0 + k, b = run.B[i], D = erDash(erR, erIN, k), forming = !!run.live && i === run.B.length - 1;
+  const cell = (q) => '<div class="erv"><span>' + q[0] + '</span><b style="color:' + q[2] + '">' + q[1] + "</b></div>";
+  let h = '<div class="erc">' + head + '<div class="erw2">' + dayTx(b.t) + " " + hm(b.t) + (forming ? ' &middot; <b class="up">forming</b> (values move)' : "") + "</div>";
+  h += '<div class="era ' + (D[9][3] === "BUY" ? "erb" : D[9][3] === "SELL" ? "ers" : "erq") + '"><span>' + D[9][0] + "</span><b>" + D[9][1] + "</b><i>" + D[8][0] + ' <b style="color:' + D[8][2] + '">' + D[8][1] + "</b></i></div>";
+  h += '<div class="erg2">' + [0, 1, 2, 3, 4, 5, 6, 7].map((j) => cell(D[j])).join("") + "</div>";
+  h += '<p class="erx">Pane: green / red bars up = RESULT (body size; <b style="color:#E040FB">fuchsia</b> = trap), grey bars down = EFFORT (volume), coloured bars down = DELTA with its band; <b style="color:#E040FB">x</b> trap, <b style="color:#FF9800">&#9650;</b> danger, arrow = anomaly. ' +
+    "One feed: Exness candles + MT5 tick volume (TradingView: chart + 6 brokers), so the figures differ from TradingView." + (erAllV ? "" : ' <b class="am">No tick volume in these candles (EA before v1.25): each minute counts 1.</b>') +
+    " BUY / SELL / WAIT are the script&rsquo;s words, not tested here.</p></div>";
+  return h;
+}
 //--- the engine itself ----------------------------------------------------------------------------------------------------------------
 function lwCols() {
   const cs = getComputedStyle(document.documentElement), col = (n, d) => (cs.getPropertyValue(n) || "").trim() || d;
@@ -2706,7 +2996,7 @@ function lwMsg() {
 // (In the full screen, and with a mouse, the engine's own price strip does this.)
 function lwPs() {
   if (!lw) return; const e = $("zps"), f = document.querySelector("#zcw .zfs");
-  const w = Math.max(44, lw.chart.priceScale("right").width() || 60), b = Math.max(20, lw.chart.timeScale().height() || 26);
+  const w = Math.max(44, lw.chart.priceScale("right").width() || 60), b = Math.max(20, lw.chart.timeScale().height() || 26) + erPaneH();
   if (e) { if (e.style.width !== w + "px") e.style.width = w + "px"; if (e.style.bottom !== b + "px") e.style.bottom = b + "px"; }
   if (f && f.style.right !== w + 6 + "px") f.style.right = w + 6 + "px";
 }
@@ -2737,7 +3027,7 @@ function vLine() {
   const B = (attr, val, tx, on, dis) => '<button class="zr' + (on ? " on" : "") + '" ' + attr + '="' + val + '"' + (dis ? " disabled" : "") + ">" + tx + "</button>";
   return '<div class="zline">' +
     (cShow ? [["1", "M1"], ["5", "M5"], ["15", "M15"]].map((x) => B("data-ct", x[0], x[1], cTf === x[0], false)).join("") +
-      B("data-cg", "pz", "&#9664;Z", false, false) + B("data-cg", "back", "&#9664;", false, false) + B("data-cg", "now", "NOW", !cEnd, false) + B("data-cg", "fwd", "&#9654;", false, !cEnd) + B("data-cg", "nz", "Z&#9654;", false, false) + '<button class="zr zfp' + (fpOn ? " on" : "") + '" data-fp="1">FP</button>' : "") +
+      B("data-cg", "pz", "&#9664;Z", false, false) + B("data-cg", "back", "&#9664;", false, false) + B("data-cg", "now", "NOW", !cEnd, false) + B("data-cg", "fwd", "&#9654;", false, !cEnd) + B("data-cg", "nz", "Z&#9654;", false, false) + '<button class="zr zfp' + (fpOn ? " on" : "") + '" data-fp="1">FP</button>' + '<button class="zr zer' + (erOn ? " on" : "") + '" data-er="1">ER</button>' : "") +
     '<button class="zr zcb' + (cShow ? " on" : "") + '" data-cs="1">' + (cShow ? "<i></i>CHART" : "CHART OFF &middot; press to show the chart") + "</button>" +
     '<button class="zr zgb" data-set="1" aria-label="settings">&#9881;</button></div>';
 }
@@ -2755,8 +3045,8 @@ function chartCard() {
   const vc = $("vc"); if (!vc) return;
   if (!$("zcard")) {
     vc.innerHTML = '<div class="card zc ztop" id="zcard"><div class="zcw" id="zcw"><div id="zlw" class="zlw"></div><div id="zhd" class="zhd"></div><div id="zmsg" class="zmsg" style="display:none"></div><div id="zps" class="zps"></div>' +
-      '<button class="zfs" data-cf="1" aria-label="full screen"></button></div><div id="vcl"></div><div id="vfp"></div><div id="vcr"></div></div>';
-    delete last.vcl; delete last.vfp; delete last.vcr; lwHd = ""; lwMs = "";
+      '<button class="zfs" data-cf="1" aria-label="full screen"></button></div><div id="vcl"></div><div id="ver"></div><div id="vfp"></div><div id="vcr"></div></div>';
+    delete last.vcl; delete last.ver; delete last.vfp; delete last.vcr; lwHd = ""; lwMs = "";
     if (lwEl) { const ph = $("zlw"); ph.parentNode.replaceChild(lwEl, ph); } else lwEl = $("zlw");                    // the engine's own element lives on
     psBind($("zps"));
   }
@@ -2765,7 +3055,7 @@ function chartCard() {
   if ((w.style.display === "none") !== !cShow) w.style.display = cShow ? "" : "none";
   const hpx = full ? "" : chartH() + "px"; if (w.style.height !== hpx) w.style.height = hpx;
   const ic = full ? "x" : "s"; if (fs.getAttribute("data-ic") !== ic) { fs.setAttribute("data-ic", ic); fs.innerHTML = full ? ICO_FX : ICO_FS; }
-  put("vcl", vLine()); fpCard(); put("vcr", cShow && !full ? vUnder() : "");
+  put("vcl", vLine()); erCard(); fpCard(); put("vcr", cShow && !full ? vUnder() : "");
 }
 // the height of the chart: 70% of the phone's screen, like the chart of a trading app. Worked out from the size of the screen (not of the window,
 // which changes while the page is scrolled); it always fits into the window together with the line of buttons. Full screen: all the room there is.
@@ -2776,7 +3066,7 @@ function chartH() {
 function drawChart() {
   if (!$("zcw") || !cShow) return;
   lwInit(); if (!lw) { lwMsg(); return; }
-  lwTheme(); lwNeed(); lwLive(); lwFresh(); lwHead(); lwMsg(); lwPs(); lwView(); lwPaint(); fpSer(); fpFresh(); fpCard();
+  lwTheme(); lwNeed(); lwLive(); lwFresh(); lwHead(); lwMsg(); lwPs(); lwView(); lwPaint(); fpSer(); fpFresh(); fpCard(); erSync(); erCard();
 }
 // the chart goes to a zone as soon as the step before it has finished (M5 -> M15 -> M1 pressed quickly must not lose the zone)
 function jumpSoon(t) { if (cBusy || runBusy) { setTimeout(() => { if (zFocus === t) jumpSoon(t); }, 120); return; } chartGo("jump", t); }
@@ -2785,7 +3075,7 @@ function lwTf(v) {
   const vis = lwVis(), zIn = zFocus > 0 && !!vis && zFocus >= run.B[vis[0]].t && zFocus < run.B[vis[1]].t + run.step, keepT = cEnd ? cEnd - 1 : 0;
   cTf = v; LS.set("zt.ctf", v); lvC = [];
   lwKeep = zIn ? { t: zFocus, f: 0.35 } : keepT ? { t: keepT, f: 0.97 } : null;
-  run = null; runJob++; if (lw) lw.ser.setData([]);
+  run = null; runJob++; if (lw) { erClear(); lw.ser.setData([]); }
   render();
 }
 async function lwShow(t, f, after) {                                 // the time t on the screen: in the row that is there, or in a new row
@@ -3202,9 +3492,11 @@ async function loop() {
 function start() { tLive = tMark = tAcc = tHist = 0; if (ready() && cur) loadChart(); loop(); }
 let tOv = 0;
 document.addEventListener("click", (ev) => {
-  const b = ev.target.closest ? ev.target.closest("[data-cs],[data-ct],[data-cg],[data-ce],[data-cf],[data-set],[data-zp],[data-zm],[data-zs],[data-zr],[data-zj],[data-per],[data-lk],[data-rop],[data-lot],[data-lt],[data-op],[data-cal],[data-cm],[data-rs],[data-za],[data-zv],[data-zy],[data-sg],[data-node],[data-sec],[data-rbo],[data-sto],[data-lto],[data-act],[data-fp],[data-fpn]") : null; if (!b || b.disabled) return;
+  const b = ev.target.closest ? ev.target.closest("[data-cs],[data-ct],[data-cg],[data-ce],[data-cf],[data-set],[data-zp],[data-zm],[data-zs],[data-zr],[data-zj],[data-per],[data-lk],[data-rop],[data-lot],[data-lt],[data-op],[data-cal],[data-cm],[data-rs],[data-za],[data-zv],[data-zy],[data-sg],[data-node],[data-sec],[data-rbo],[data-sto],[data-lto],[data-act],[data-fp],[data-fpn],[data-er],[data-ern]") : null; if (!b || b.disabled) return;
   if (b.hasAttribute("data-fp")) { fpOn = !fpOn; LS.set("zt.fp", fpOn ? "1" : "0"); if (fpOn) { fpFol = true; fpSel = 0; } fpSer(); render(); fpPaint(); return; }   // v56: FOOTPRINT on / off
   if (b.hasAttribute("data-fpn")) { fpNav(b.getAttribute("data-fpn")); return; }
+  if (b.hasAttribute("data-er")) { erOn = !erOn; LS.set("zt.er", erOn ? "1" : "0"); erSync(true); render(); return; }   // v57: EFFORT & RESULT on / off
+  if (b.hasAttribute("data-ern")) { erNav(b.getAttribute("data-ern")); return; }
   if (b.hasAttribute("data-act")) { const a = b.getAttribute("data-act"); if (a === "mg") mgAsk(); else if (a === "lo") loAsk(); return; }   // v55: the two cards and the LOT box
   if (b.hasAttribute("data-rbo")) { rbOpen = !rbOpen; LS.set("zt.rbo", rbOpen ? "1" : "0"); render(); return; }       // v41: SYSTEMS open / closed
   if (b.hasAttribute("data-sto")) { stOpen = !stOpen; LS.set("zt.sto", stOpen ? "1" : "0"); render(); return; }       // v41: SYSTEM TABLE / RULE TABLE
