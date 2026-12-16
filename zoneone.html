@@ -182,6 +182,50 @@ header{position:static;padding:0 2px 6px;justify-content:flex-end;gap:6px;z-inde
 .zline .zcb i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4F8CFF;margin-right:4px;vertical-align:1px}
 .zline .zgb{flex:.95 1 0;font-size:15px}
 .zin{padding:3px 12px 10px}
+.zline .zfp{flex:.9 1 0}
+.zline .zfp.on{border-color:#F0B90B;color:#F0B90B;background:rgba(240,185,11,.12)}
+.fpc{padding:8px 12px 11px;border-top:1px solid var(--line)}
+.fph{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--sec);white-space:nowrap}
+.fph b{font-size:12.5px;letter-spacing:.06em;color:var(--txt)}
+.fph em{font-style:normal;font-size:10px;font-weight:800;color:#F0B90B;border:1px solid rgba(240,185,11,.55);border-radius:6px;padding:0 5px;line-height:15px}
+.fph .fpw{margin-left:auto;color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.03em}
+.fpw2{font-size:12px;color:var(--sec);margin:0 0 6px}
+.fpn{display:flex;gap:4px;margin:7px 0 7px}
+.fpn .zr{flex:1 1 0;min-width:0;min-height:34px;padding:0 2px;font-size:clamp(9.5px,2.7vw,11.5px);white-space:nowrap;overflow:hidden}
+.fpn .zr:nth-child(1),.fpn .zr:nth-child(2){flex:.7 1 0}
+.fpn .zr:nth-child(4),.fpn .zr:nth-child(5){flex:1.25 1 0}
+.fpn .zr.fpg{flex:.7 1 0;font-size:14px}
+.fpk{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:5px;margin:0 0 7px}
+.fpk>div{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:4px 6px;min-width:0}
+.fpk>div>span{display:block;font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--mut);white-space:nowrap;overflow:hidden}
+.fpk .fpva{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.fpk .fpva>span{overflow:hidden;text-overflow:ellipsis}
+.fpk b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fpk small{font-size:10px;font-weight:600}
+.fpt{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px}
+.fpr{display:grid;grid-template-columns:1fr 76px 1fr 46px;align-items:stretch;min-height:21px;border-top:1px solid var(--line)}
+.fpr.fpH{border-top:0;min-height:19px;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--mut)}
+.fpr.fpH .fpp{color:var(--mut)}
+.fpr>span{position:relative;display:flex;align-items:center;min-width:0;font-variant-numeric:tabular-nums}
+.fpr .fs{justify-content:flex-end;padding-right:7px}
+.fpr .fb{justify-content:flex-start;padding-left:7px}
+.fpr .fs i,.fpr .fb i{position:absolute;top:3px;bottom:3px;border-radius:3px}
+.fpr .fs i{right:0;background:rgba(239,83,80,.30)}
+.fpr .fb i{left:0;background:rgba(38,166,154,.30)}
+.fpr.fpH .fs,.fpr.fpH .fb{color:var(--mut)}
+.fpr b{position:relative;font-weight:600}
+.fpr .fpp{justify-content:center;color:var(--txt);background:var(--card2);border-left:1px solid var(--line);border-right:1px solid var(--line);font-size:11.5px}
+.fpr .fd{justify-content:flex-end;padding-right:6px;font-size:11px}
+.fpr.fpo .fpp{background:transparent;color:var(--mut)}
+.fpr.fpP .fpp{background:#F0B90B;color:#1A1400;font-weight:800}
+.fpr .fs.fpI{background:rgba(255,92,92,.16)}
+.fpr .fs.fpI b{color:#FF5C5C;font-weight:800}
+.fpr .fb.fpI{background:rgba(46,204,143,.16)}
+.fpr .fb.fpI b{color:#2ECC8F;font-weight:800}
+.fpr.fpNow .fpp{box-shadow:inset 3px 0 0 #4F8CFF,inset -3px 0 0 #4F8CFF}
+.fpx{font-size:11px;color:var(--mut);margin:7px 0 0;line-height:1.45}
+.fpx b{font-weight:700}
+@media (max-width:350px){.fpr{grid-template-columns:1fr 68px 1fr 40px}.fpn{gap:3px}.fpk b{font-size:11px}.zline .zcb i{display:none}.zline .zfp{flex:.75 1 0}}
 .zcw{position:relative;touch-action:none}
 .zlw{position:absolute;left:0;top:0;right:0;bottom:0;z-index:0}
 .zhd{position:absolute;left:8px;top:7px;z-index:2;pointer-events:none;display:flex;gap:8px;align-items:baseline;white-space:nowrap;font:600 10.5px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--mut)}
@@ -398,7 +442,7 @@ html[data-bml="o"] .bm{display:none}
 .sbar.on{border-color:var(--sbk);border-color:color-mix(in srgb,var(--sbk) 70%,transparent);background:var(--card);background:radial-gradient(130% 170% at 0% 0%,color-mix(in srgb,var(--sbk) 28%,transparent),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 55%),var(--card);box-shadow:0 10px 30px rgba(0,0,0,.4);box-shadow:0 10px 30px color-mix(in srgb,var(--sbk) 20%,rgba(0,0,0,.4)),inset 0 1px 0 rgba(255,255,255,.08)}
 .sbar.on>em{transform:rotate(180deg);color:#fff;background:var(--sbk);border-color:var(--sbk)}
 .sbar.kr{--sbk:#22C55E}.sbar.kz{--sbk:#A78BFA}.sbar.kt{--sbk:#F59E0B}.sbar.km{--sbk:#4F8CFF}.sbar.ks{--sbk:#14B8A6}.sbar.ku{--sbk:#94A3B8}.sbar.ko{--sbk:#F97316}.sbar.kc{--sbk:#64748B}
-.sbar.kg{--sbk:#EAB308}.sbar.kl{--sbk:#38BDF8}.sbar.kx{--sbk:#818CF8}.sbar.kp{--sbk:#F472B6}
+.sbar.kg{--sbk:#EAB308}.sbar.kl{--sbk:#38BDF8}.sbar.kx{--sbk:#818CF8}.sbar.kp{--sbk:#F472B6}.sbar.ke{--sbk:#FB7185}.sbar.kq{--sbk:#22D3EE}#vX{order:8}.rcard .grid4.g5{grid-template-columns:repeat(4,minmax(0,1fr)) 46px;gap:4px}.rcard .g5 .kpi{padding:6px 4px 5px}.kpi.klot{font:inherit;color:inherit;text-align:left;cursor:pointer;border-color:color-mix(in srgb,#22D3EE 45%,var(--line));-webkit-appearance:none;appearance:none}.kpi.klot .k:first-child{color:#22D3EE;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.rcard .g5 .klot .k{font-size:9px}@media (max-width:360px){.rcard .grid4.g5{grid-template-columns:1fr 1fr;gap:5px}.rcard .grid4.g5 .klot{grid-column:1/-1}}
 .sbar.sub{min-height:56px;margin:10px 0 0;padding:7px 10px 7px 9px;border-radius:15px;gap:10px;background:var(--card2);background:radial-gradient(120% 150% at 0% 0%,color-mix(in srgb,var(--sbk) 13%,transparent),transparent 58%),var(--card2);box-shadow:0 6px 16px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.05)}
 .sbar.sub.on{background:var(--card2);background:radial-gradient(130% 170% at 0% 0%,color-mix(in srgb,var(--sbk) 24%,transparent),transparent 62%),var(--card2)}
 .sbar.sub>.bi{width:34px;height:34px;border-radius:11px}.sbar.sub>.bi svg{width:18px;height:18px}
@@ -448,8 +492,6 @@ html[data-skin="light"] .cbm input{color-scheme:light}
   <button class="ib" id="bset" type="button" aria-label="settings">&#9881;</button>
 </header>
 <main id="view"></main>
-<button id="mgbar" class="mgbar" type="button" hidden><span>HOW A TRADE ENDS</span><b id="mgtx"></b><i>CHANGE &#9656;</i></button>
-<button id="lobar" class="mgbar lobar" type="button" hidden><span>LOT FOR ALL SYSTEMS</span><b id="lotx"></b><i>CHANGE &#9656;</i></button>
 <div class="attr">Chart engine: TradingView Lightweight Charts&trade; &middot; Copyright (c) 2026 TradingView, Inc. &middot; <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">https://www.tradingview.com/</a></div>
 <div id="dlg" hidden><div class="box" id="dlgbox"></div></div>
 <div id="toast" hidden></div>
@@ -563,7 +605,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v53.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v56.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -667,7 +709,7 @@ async function loadVt() {                                            // v22: the
 }
 const mark = () => { if (!ready()) return; req("PUT", "/in/w.json?print=silent", Date.now()); if (cShow && node !== "zt1") fetch(baseN("zt1") + "/in/w.json?print=silent", { method: "PUT", body: JSON.stringify(Date.now()), cache: "no-store" }).catch(() => {}); };       // "I am looking": the EA then sends every few seconds
 //--- drawing ------------------------------------------------------------------------------------------------------------------
-const SRC = {"zt1":{"pk":["U-AD","AE-AN","AO-AX","A-J","K-T"],"ntr":3,"tot":"3,000","small":30,"name":"ZONE 3K","mg":0,"off":0},"zt8":{"pk":["U-AD","AE-AN","AO-AX","CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ"],"ntr":8,"tot":"8,000","small":75,"name":"ZONE 8K","mg":10,"off":0},"zc5":{"pk":["CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ"],"ntr":5,"tot":"5,000","small":50,"name":"ZONE C5","mg":20,"off":1},"zuad":{"pk":["U-AD"],"ntr":1,"tot":"1,000","small":10,"name":"ZONE UAD","mg":30,"off":1},"zaean":{"pk":["AE-AN"],"ntr":1,"tot":"1,000","small":9,"name":"ZONE AEAN","mg":40,"off":1},"zaoax":{"pk":["AO-AX"],"ntr":1,"tot":"1,000","small":11,"name":"ZONE AOAX","mg":50,"off":1},"zcacj":{"pk":["CA-CJ"],"ntr":1,"tot":"1,000","small":8,"name":"ZONE CACJ","mg":60,"off":1},"zckcu":{"pk":["CK-CU"],"ntr":1,"tot":"1,000","small":9,"name":"ZONE CKCU","mg":70,"off":1},"zdadj":{"pk":["DA-DJ"],"ntr":1,"tot":"1,000","small":9,"name":"ZONE DADJ","mg":80,"off":1},"zdkdu":{"pk":["DK-DU"],"ntr":1,"tot":"1,000","small":12,"name":"ZONE DKDU","mg":90,"off":1},"zeaej":{"pk":["EA-EJ"],"ntr":1,"tot":"1,000","small":11,"name":"ZONE EAEJ","mg":100,"off":1},"zu12":{"pk":["U-AD","AE-AN","AO-AX","CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ","FA-FJ","FK-FU","GK-GU","HA-HJ"],"ntr":12,"tot":"11,755","small":224,"name":"ZONE U12","mg":110,"off":1},"zs13":{"pk":["Zeko ZK1"],"ntr":1,"tot":"1,000","small":13,"name":"ZONE S13","mg":120,"off":1},"zw14":{"pk":["Veko VK1","Zeko ZK1","Zeko ZK2"],"ntr":3,"tot":"1,479","small":25,"name":"ZONE W14","mg":130,"off":1},"zw15":{"pk":["CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ"],"ntr":5,"tot":"5,000","small":70,"name":"ZONE W15","mg":140,"off":1},"zw16":{"pk":["GK-GU","U-AD"],"ntr":2,"tot":"2,000","small":13,"name":"ZONE W16","mg":150,"off":1},"zw17":{"pk":["HA-HJ","CA-CJ"],"ntr":2,"tot":"1,755","small":52,"name":"ZONE W17","mg":160,"off":1},"zw18":{"pk":["HA-HJ","AO-AX"],"ntr":2,"tot":"1,755","small":43,"name":"ZONE W18","mg":170,"off":1},"zw19":{"pk":["GK-GU","DK-DU"],"ntr":2,"tot":"2,000","small":45,"name":"ZONE W19","mg":180,"off":1},"zw20":{"pk":["FK-FU","DK-DU"],"ntr":2,"tot":"2,000","small":32,"name":"ZONE W20","mg":190,"off":1},"zw21":{"pk":["U-AD","AE-AN","AO-AX","CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ"],"ntr":8,"tot":"8,000","small":159,"name":"ZONE W21","mg":200,"off":1},"zw22":{"pk":["DK-DU"],"ntr":1,"tot":"1,000","small":29,"name":"ZONE W22","mg":210,"off":1},"zw23":{"pk":["CA-CJ"],"ntr":1,"tot":"1,000","small":28,"name":"ZONE W23","mg":220,"off":1},"zw24":{"pk":["AE-AN","DK-DU"],"ntr":2,"tot":"2,000","small":36,"name":"ZONE W24","mg":230,"off":1},"zw25":{"pk":["DK-DU","EA-EJ"],"ntr":2,"tot":"2,000","small":32,"name":"ZONE W25","mg":240,"off":1},"zw26":{"pk":["CK-CU","DK-DU"],"ntr":2,"tot":"2,000","small":52,"name":"ZONE W26","mg":250,"off":1},"zw27":{"pk":["Deko DK2","AE-AN"],"ntr":2,"tot":"1,996","small":28,"name":"ZONE W27","mg":260,"off":1},"zw28":{"pk":["Deko CK2","AE-AN"],"ntr":2,"tot":"1,963","small":20,"name":"ZONE W28","mg":270,"off":1},"zw29":{"pk":["Deko DK2"],"ntr":1,"tot":"996","small":13,"name":"ZONE W29","mg":280,"off":1},"zw30":{"pk":["RK-RU","EA-EJ"],"ntr":2,"tot":"1,941","small":25,"name":"ZONE W30","mg":290,"off":1},"zw31":{"pk":["EA-EJ","Zeko ZK1","Zeko ZK2"],"ntr":3,"tot":"2,275","small":22,"name":"ZONE W31","mg":300,"off":1},"zw32":{"pk":["U-AD","AO-AX","Veko VK1"],"ntr":3,"tot":"2,204","small":23,"name":"ZONE W32","mg":310,"off":1},"zw33":{"pk":["EA-EJ","Zeko ZK1","Deko CK2"],"ntr":3,"tot":"2,963","small":28,"name":"ZONE W33","mg":320,"off":1},"zw34":{"pk":["AO-AX","GK-GU","Deko CK2"],"ntr":3,"tot":"2,963","small":35,"name":"ZONE W34","mg":330,"off":1},"zw35":{"pk":["CA-CJ","HA-HJ","Deko CK2"],"ntr":3,"tot":"2,718","small":30,"name":"ZONE W35","mg":340,"off":1},"zw36":{"pk":["U-AD","Veko VK1","RK-RU"],"ntr":3,"tot":"2,145","small":24,"name":"ZONE W36","mg":350,"off":1},"zw37":{"pk":["CA-CJ","DA-DJ","DK-DU"],"ntr":3,"tot":"3,000","small":31,"name":"ZONE W37","mg":360,"off":1},"zw38":{"pk":["DK-DU","Zeko ZK1","Zeko ZK2","RK-RU"],"ntr":4,"tot":"3,216","small":36,"name":"ZONE W38","mg":370,"off":1},"zw39":{"pk":["DA-DJ","DK-DU","HA-HJ","RK-RU"],"ntr":4,"tot":"3,696","small":44,"name":"ZONE W39","mg":380,"off":1},"zw40":{"pk":["U-AD","Veko VK1","Deko DK2","Deko CK2"],"ntr":4,"tot":"3,163","small":34,"name":"ZONE W40","mg":390,"off":1},"zw41":{"pk":["DK-DU","EA-EJ","Zeko ZK1","Zeko ZK2"],"ntr":4,"tot":"3,275","small":33,"name":"ZONE W41","mg":400,"off":1},"zw42":{"pk":["AO-AX","EA-EJ","Zeko ZK1","RK-RU"],"ntr":4,"tot":"3,941","small":44,"name":"ZONE W42","mg":410,"off":1},"zw43":{"pk":["EA-EJ","Zeko ZK2","Veko VK1","RK-RU"],"ntr":4,"tot":"2,420","small":29,"name":"ZONE W43","mg":420,"off":1},"zw44":{"pk":["Neko NA-NJ","AE-AN","AO-AX"],"ntr":3,"tot":"2,120","small":23,"name":"ZONE W44","mg":430,"off":1},"zw45":{"pk":["AE-AN","AO-AX","Zeko ZK1","RK-RU"],"ntr":4,"tot":"3,941","small":42,"name":"ZONE W45","mg":440,"off":1},"zw46":{"pk":["AE-AN","CK-CU","EA-EJ","Veko VK1"],"ntr":4,"tot":"3,204","small":29,"name":"ZONE W46","mg":450,"off":1},"zw47":{"pk":["AO-AX","CK-CU","GK-GU","HA-HJ"],"ntr":4,"tot":"3,755","small":44,"name":"ZONE W47","mg":460,"off":1},"zw48":{"pk":["Neko NK-NU","DK-DU","EA-EJ","Zeko ZK1"],"ntr":4,"tot":"3,390","small":34,"name":"ZONE W48","mg":470,"off":1},"zw49":{"pk":["U-AD","AE-AN","CK-CU","GK-GU"],"ntr":4,"tot":"4,000","small":38,"name":"ZONE W49","mg":480,"off":1},"zw50":{"pk":["AE-AN","AO-AX","DK-DU","GK-GU"],"ntr":4,"tot":"4,000","small":43,"name":"ZONE W50","mg":490,"off":1},"pk01":{"pk":["UAD","ZK1"],"ntr":2,"tot":"2,000","small":18,"name":"ZONE UAD+ZK1","mg":500,"off":0},"pk02":{"pk":["GKGU","DK2"],"ntr":2,"tot":"1,996","small":24,"name":"ZONE GKGU+DK2","mg":510,"off":0},"pk03":{"pk":["GKGU","ZK1"],"ntr":2,"tot":"2,000","small":18,"name":"ZONE GKGU+ZK1","mg":520,"off":0},"pk04":{"pk":["UAD","DKDU"],"ntr":2,"tot":"2,000","small":21,"name":"ZONE UAD+DKDU","mg":530,"off":0},"pk05":{"pk":["UAD","GKGU"],"ntr":2,"tot":"2,000","small":21,"name":"ZONE UAD+GKGU","mg":540,"off":0},"pk06":{"pk":["CKCU","DKDU"],"ntr":2,"tot":"2,000","small":22,"name":"ZONE CKCU+DKDU","mg":550,"off":0},"pk07":{"pk":["UAD","ZK2"],"ntr":2,"tot":"1,275","small":13,"name":"ZONE UAD+ZK2","mg":560,"off":0},"pk08":{"pk":["DK2","P08"],"ntr":2,"tot":"1,996","small":24,"name":"ZONE DK2+P08","mg":570,"off":0},"pk09":{"pk":["AOAX","DKDU"],"ntr":2,"tot":"2,000","small":24,"name":"ZONE AOAX+DKDU","mg":580,"off":0},"pk10":{"pk":["DKDU","FAFJ"],"ntr":2,"tot":"2,000","small":25,"name":"ZONE DKDU+FAFJ","mg":590,"off":0},"pk11":{"pk":["GKGU","CK2"],"ntr":2,"tot":"1,963","small":24,"name":"ZONE GKGU+CK2","mg":600,"off":0},"pk12":{"pk":["DKDU","P04"],"ntr":2,"tot":"2,000","small":19,"name":"ZONE DKDU+P04","mg":610,"off":0},"pk13":{"pk":["FKFU","GKGU"],"ntr":2,"tot":"2,000","small":22,"name":"ZONE FKFU+GKGU","mg":620,"off":0},"pk14":{"pk":["AEAN","P16"],"ntr":2,"tot":"2,000","small":19,"name":"ZONE AEAN+P16","mg":630,"off":0},"pk15":{"pk":["GKGU","P13"],"ntr":2,"tot":"2,000","small":20,"name":"ZONE GKGU+P13","mg":640,"off":0},"pk16":{"pk":["AEAN","GKGU"],"ntr":2,"tot":"2,000","small":21,"name":"ZONE AEAN+GKGU","mg":650,"off":0},"pk17":{"pk":["DADJ","DK2"],"ntr":2,"tot":"1,996","small":22,"name":"ZONE DADJ+DK2","mg":660,"off":0},"pk18":{"pk":["DKDU","FKFU"],"ntr":2,"tot":"2,000","small":20,"name":"ZONE DKDU+FKFU","mg":670,"off":0},"pk19":{"pk":["DKDU","ZK1"],"ntr":2,"tot":"2,000","small":20,"name":"ZONE DKDU+ZK1","mg":680,"off":0},"pk20":{"pk":["AEAN","DK2"],"ntr":2,"tot":"1,996","small":21,"name":"ZONE AEAN+DK2","mg":690,"off":0},"pk21":{"pk":["DKDU","P13"],"ntr":2,"tot":"2,000","small":21,"name":"ZONE DKDU+P13","mg":700,"off":0},"pk22":{"pk":["GKGU","RKRU"],"ntr":2,"tot":"1,941","small":26,"name":"ZONE GKGU+RKRU","mg":710,"off":0},"pk23":{"pk":["AEAN","RKRU"],"ntr":2,"tot":"1,941","small":22,"name":"ZONE AEAN+RKRU","mg":720,"off":0},"pk24":{"pk":["EAEJ","FAFJ"],"ntr":2,"tot":"2,000","small":24,"name":"ZONE EAEJ+FAFJ","mg":730,"off":0},"pk25":{"pk":["FAFJ","FKFU"],"ntr":2,"tot":"2,000","small":27,"name":"ZONE FAFJ+FKFU","mg":740,"off":0},"pk26":{"pk":["DADJ","FAFJ"],"ntr":2,"tot":"2,000","small":24,"name":"ZONE DADJ+FAFJ","mg":750,"off":0},"pk27":{"pk":["FKFU","HAHJ"],"ntr":2,"tot":"1,755","small":6,"name":"ZONE FKFU+HAHJ","mg":760,"off":0},"pk28":{"pk":["GKGU","P04"],"ntr":2,"tot":"2,000","small":20,"name":"ZONE GKGU+P04","mg":770,"off":0},"pk29":{"pk":["GKGU","P16"],"ntr":2,"tot":"2,000","small":21,"name":"ZONE GKGU+P16","mg":780,"off":0},"pk30":{"pk":["AOAX","GKGU"],"ntr":2,"tot":"2,000","small":24,"name":"ZONE AOAX+GKGU","mg":790,"off":0},"pk31":{"pk":["VK1","ZK1"],"ntr":2,"tot":"1,204","small":11,"name":"ZONE VK1+ZK1","mg":800,"off":0},"pk32":{"pk":["ZK1","CK2"],"ntr":2,"tot":"1,963","small":19,"name":"ZONE ZK1+CK2","mg":810,"off":0},"pk33":{"pk":["AOAX","EAEJ"],"ntr":2,"tot":"2,000","small":23,"name":"ZONE AOAX+EAEJ","mg":820,"off":0},"pk34":{"pk":["DKDU","P20"],"ntr":2,"tot":"2,000","small":30,"name":"ZONE DKDU+P20","mg":830,"off":0},"pk35":{"pk":["FKFU","ZK2"],"ntr":2,"tot":"1,275","small":8,"name":"ZONE FKFU+ZK2","mg":840,"off":0},"pk36":{"pk":["DK2","P12"],"ntr":2,"tot":"1,996","small":24,"name":"ZONE DK2+P12","mg":850,"off":0},"pk37":{"pk":["EAEJ","P16"],"ntr":2,"tot":"2,000","small":20,"name":"ZONE EAEJ+P16","mg":860,"off":0},"pk38":{"pk":["FKFU","P18"],"ntr":2,"tot":"2,000","small":16,"name":"ZONE FKFU+P18","mg":870,"off":0},"pk39":{"pk":["DK2","P03"],"ntr":2,"tot":"1,996","small":33,"name":"ZONE DK2+P03","mg":880,"off":0},"pk40":{"pk":["AEAN","ZK1"],"ntr":2,"tot":"2,000","small":18,"name":"ZONE AEAN+ZK1","mg":890,"off":0},"pk41":{"pk":["CACJ","GKGU"],"ntr":2,"tot":"2,000","small":21,"name":"ZONE CACJ+GKGU","mg":900,"off":0},"pk42":{"pk":["GKGU","HAHJ"],"ntr":2,"tot":"1,755","small":20,"name":"ZONE GKGU+HAHJ","mg":910,"off":0},"pk43":{"pk":["DKDU","RKRU"],"ntr":2,"tot":"1,941","small":26,"name":"ZONE DKDU+RKRU","mg":920,"off":0},"pk44":{"pk":["ZK1","P13"],"ntr":2,"tot":"2,000","small":18,"name":"ZONE ZK1+P13","mg":930,"off":0},"pk45":{"pk":["DK2","P16"],"ntr":2,"tot":"1,996","small":21,"name":"ZONE DK2+P16","mg":940,"off":0},"pk46":{"pk":["DKDU","P07"],"ntr":2,"tot":"2,000","small":34,"name":"ZONE DKDU+P07","mg":950,"off":0},"pk47":{"pk":["AEAN","P02"],"ntr":2,"tot":"2,000","small":86,"name":"ZONE AEAN+P02","mg":960,"off":0},"pk48":{"pk":["UAD","P18"],"ntr":2,"tot":"2,000","small":15,"name":"ZONE UAD+P18","mg":970,"off":0},"pk49":{"pk":["RKRU","ZK1"],"ntr":2,"tot":"1,941","small":21,"name":"ZONE RKRU+ZK1","mg":980,"off":0},"pk50":{"pk":["AEAN","CKCU"],"ntr":2,"tot":"2,000","small":19,"name":"ZONE AEAN+CKCU","mg":990,"off":0}};
+const SRC = {"zt1":{"pk":["U-AD","AE-AN","AO-AX","A-J","K-T"],"ntr":3,"tot":"3,000","small":30,"name":"ZONE 3K","mg":0,"off":0},"zt8":{"pk":["U-AD","AE-AN","AO-AX","CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ"],"ntr":8,"tot":"8,000","small":75,"name":"ZONE 8K","mg":10,"off":0},"zc5":{"pk":["CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ"],"ntr":5,"tot":"5,000","small":50,"name":"ZONE C5","mg":20,"off":1},"zuad":{"pk":["U-AD"],"ntr":1,"tot":"1,000","small":10,"name":"ZONE UAD","mg":30,"off":1},"zaean":{"pk":["AE-AN"],"ntr":1,"tot":"1,000","small":9,"name":"ZONE AEAN","mg":40,"off":1},"zaoax":{"pk":["AO-AX"],"ntr":1,"tot":"1,000","small":11,"name":"ZONE AOAX","mg":50,"off":1},"zcacj":{"pk":["CA-CJ"],"ntr":1,"tot":"1,000","small":8,"name":"ZONE CACJ","mg":60,"off":1},"zckcu":{"pk":["CK-CU"],"ntr":1,"tot":"1,000","small":9,"name":"ZONE CKCU","mg":70,"off":1},"zdadj":{"pk":["DA-DJ"],"ntr":1,"tot":"1,000","small":9,"name":"ZONE DADJ","mg":80,"off":1},"zdkdu":{"pk":["DK-DU"],"ntr":1,"tot":"1,000","small":12,"name":"ZONE DKDU","mg":90,"off":1},"zeaej":{"pk":["EA-EJ"],"ntr":1,"tot":"1,000","small":11,"name":"ZONE EAEJ","mg":100,"off":1},"zu12":{"pk":["U-AD","AE-AN","AO-AX","CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ","FA-FJ","FK-FU","GK-GU","HA-HJ"],"ntr":12,"tot":"11,755","small":224,"name":"ZONE U12","mg":110,"off":1},"zs13":{"pk":["Zeko ZK1"],"ntr":1,"tot":"1,000","small":13,"name":"ZONE S13","mg":120,"off":1},"zw14":{"pk":["Veko VK1","Zeko ZK1","Zeko ZK2"],"ntr":3,"tot":"1,479","small":25,"name":"ZONE W14","mg":130,"off":1},"zw15":{"pk":["CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ"],"ntr":5,"tot":"5,000","small":70,"name":"ZONE W15","mg":140,"off":1},"zw16":{"pk":["GK-GU","U-AD"],"ntr":2,"tot":"2,000","small":13,"name":"ZONE W16","mg":150,"off":1},"zw17":{"pk":["HA-HJ","CA-CJ"],"ntr":2,"tot":"1,755","small":52,"name":"ZONE W17","mg":160,"off":1},"zw18":{"pk":["HA-HJ","AO-AX"],"ntr":2,"tot":"1,755","small":43,"name":"ZONE W18","mg":170,"off":1},"zw19":{"pk":["GK-GU","DK-DU"],"ntr":2,"tot":"2,000","small":45,"name":"ZONE W19","mg":180,"off":1},"zw20":{"pk":["FK-FU","DK-DU"],"ntr":2,"tot":"2,000","small":32,"name":"ZONE W20","mg":190,"off":1},"zw21":{"pk":["U-AD","AE-AN","AO-AX","CA-CJ","CK-CU","DA-DJ","DK-DU","EA-EJ"],"ntr":8,"tot":"8,000","small":159,"name":"ZONE W21","mg":200,"off":1},"zw22":{"pk":["DK-DU"],"ntr":1,"tot":"1,000","small":29,"name":"ZONE W22","mg":210,"off":1},"zw23":{"pk":["CA-CJ"],"ntr":1,"tot":"1,000","small":28,"name":"ZONE W23","mg":220,"off":1},"zw24":{"pk":["AE-AN","DK-DU"],"ntr":2,"tot":"2,000","small":36,"name":"ZONE W24","mg":230,"off":1},"zw25":{"pk":["DK-DU","EA-EJ"],"ntr":2,"tot":"2,000","small":32,"name":"ZONE W25","mg":240,"off":1},"zw26":{"pk":["CK-CU","DK-DU"],"ntr":2,"tot":"2,000","small":52,"name":"ZONE W26","mg":250,"off":1},"zw27":{"pk":["Deko DK2","AE-AN"],"ntr":2,"tot":"1,996","small":28,"name":"ZONE W27","mg":260,"off":1},"zw28":{"pk":["Deko CK2","AE-AN"],"ntr":2,"tot":"1,963","small":20,"name":"ZONE W28","mg":270,"off":1},"zw29":{"pk":["Deko DK2"],"ntr":1,"tot":"996","small":13,"name":"ZONE W29","mg":280,"off":1},"zw30":{"pk":["RK-RU","EA-EJ"],"ntr":2,"tot":"1,941","small":25,"name":"ZONE W30","mg":290,"off":1},"zw31":{"pk":["EA-EJ","Zeko ZK1","Zeko ZK2"],"ntr":3,"tot":"2,275","small":22,"name":"ZONE W31","mg":300,"off":1},"zw32":{"pk":["U-AD","AO-AX","Veko VK1"],"ntr":3,"tot":"2,204","small":23,"name":"ZONE W32","mg":310,"off":1},"zw33":{"pk":["EA-EJ","Zeko ZK1","Deko CK2"],"ntr":3,"tot":"2,963","small":28,"name":"ZONE W33","mg":320,"off":1},"zw34":{"pk":["AO-AX","GK-GU","Deko CK2"],"ntr":3,"tot":"2,963","small":35,"name":"ZONE W34","mg":330,"off":1},"zw35":{"pk":["CA-CJ","HA-HJ","Deko CK2"],"ntr":3,"tot":"2,718","small":30,"name":"ZONE W35","mg":340,"off":1},"zw36":{"pk":["U-AD","Veko VK1","RK-RU"],"ntr":3,"tot":"2,145","small":24,"name":"ZONE W36","mg":350,"off":1},"zw37":{"pk":["CA-CJ","DA-DJ","DK-DU"],"ntr":3,"tot":"3,000","small":31,"name":"ZONE W37","mg":360,"off":1},"zw38":{"pk":["DK-DU","Zeko ZK1","Zeko ZK2","RK-RU"],"ntr":4,"tot":"3,216","small":36,"name":"ZONE W38","mg":370,"off":1},"zw39":{"pk":["DA-DJ","DK-DU","HA-HJ","RK-RU"],"ntr":4,"tot":"3,696","small":44,"name":"ZONE W39","mg":380,"off":1},"zw40":{"pk":["U-AD","Veko VK1","Deko DK2","Deko CK2"],"ntr":4,"tot":"3,163","small":34,"name":"ZONE W40","mg":390,"off":1},"zw41":{"pk":["DK-DU","EA-EJ","Zeko ZK1","Zeko ZK2"],"ntr":4,"tot":"3,275","small":33,"name":"ZONE W41","mg":400,"off":1},"zw42":{"pk":["AO-AX","EA-EJ","Zeko ZK1","RK-RU"],"ntr":4,"tot":"3,941","small":44,"name":"ZONE W42","mg":410,"off":1},"zw43":{"pk":["EA-EJ","Zeko ZK2","Veko VK1","RK-RU"],"ntr":4,"tot":"2,420","small":29,"name":"ZONE W43","mg":420,"off":1},"zw44":{"pk":["Neko NA-NJ","AE-AN","AO-AX"],"ntr":3,"tot":"2,120","small":23,"name":"ZONE W44","mg":430,"off":1},"zw45":{"pk":["AE-AN","AO-AX","Zeko ZK1","RK-RU"],"ntr":4,"tot":"3,941","small":42,"name":"ZONE W45","mg":440,"off":1},"zw46":{"pk":["AE-AN","CK-CU","EA-EJ","Veko VK1"],"ntr":4,"tot":"3,204","small":29,"name":"ZONE W46","mg":450,"off":1},"zw47":{"pk":["AO-AX","CK-CU","GK-GU","HA-HJ"],"ntr":4,"tot":"3,755","small":44,"name":"ZONE W47","mg":460,"off":1},"zw48":{"pk":["Neko NK-NU","DK-DU","EA-EJ","Zeko ZK1"],"ntr":4,"tot":"3,390","small":34,"name":"ZONE W48","mg":470,"off":1},"zw49":{"pk":["U-AD","AE-AN","CK-CU","GK-GU"],"ntr":4,"tot":"4,000","small":38,"name":"ZONE W49","mg":480,"off":1},"zw50":{"pk":["AE-AN","AO-AX","DK-DU","GK-GU"],"ntr":4,"tot":"4,000","small":43,"name":"ZONE W50","mg":490,"off":1},"pk01":{"pk":["U-AD","Zeko ZK1"],"ntr":2,"tot":"2,000","small":18,"name":"ZONE UAD+ZK1","mg":500,"off":0},"pk02":{"pk":["GK-GU","Deko DK2"],"ntr":2,"tot":"1,996","small":24,"name":"ZONE GKGU+DK2","mg":510,"off":0},"pk03":{"pk":["GK-GU","Zeko ZK1"],"ntr":2,"tot":"2,000","small":18,"name":"ZONE GKGU+ZK1","mg":520,"off":0},"pk04":{"pk":["U-AD","DK-DU"],"ntr":2,"tot":"2,000","small":21,"name":"ZONE UAD+DKDU","mg":530,"off":0},"pk05":{"pk":["U-AD","GK-GU"],"ntr":2,"tot":"2,000","small":21,"name":"ZONE UAD+GKGU","mg":540,"off":0},"pk06":{"pk":["CK-CU","DK-DU"],"ntr":2,"tot":"2,000","small":22,"name":"ZONE CKCU+DKDU","mg":550,"off":0},"pk07":{"pk":["U-AD","Zeko ZK2"],"ntr":2,"tot":"1,275","small":13,"name":"ZONE UAD+ZK2","mg":560,"off":0},"pk08":{"pk":["Deko DK2","P08"],"ntr":2,"tot":"1,996","small":24,"name":"ZONE DK2+P08","mg":570,"off":0},"pk09":{"pk":["AO-AX","DK-DU"],"ntr":2,"tot":"2,000","small":24,"name":"ZONE AOAX+DKDU","mg":580,"off":0},"pk10":{"pk":["DK-DU","FA-FJ"],"ntr":2,"tot":"2,000","small":25,"name":"ZONE DKDU+FAFJ","mg":590,"off":0},"pk11":{"pk":["GK-GU","Deko CK2"],"ntr":2,"tot":"1,963","small":24,"name":"ZONE GKGU+CK2","mg":600,"off":0},"pk12":{"pk":["DK-DU","P04"],"ntr":2,"tot":"2,000","small":19,"name":"ZONE DKDU+P04","mg":610,"off":0},"pk13":{"pk":["FK-FU","GK-GU"],"ntr":2,"tot":"2,000","small":22,"name":"ZONE FKFU+GKGU","mg":620,"off":0},"pk14":{"pk":["AE-AN","P16"],"ntr":2,"tot":"2,000","small":19,"name":"ZONE AEAN+P16","mg":630,"off":0},"pk15":{"pk":["GK-GU","P13"],"ntr":2,"tot":"2,000","small":20,"name":"ZONE GKGU+P13","mg":640,"off":0},"pk16":{"pk":["AE-AN","GK-GU"],"ntr":2,"tot":"2,000","small":21,"name":"ZONE AEAN+GKGU","mg":650,"off":0},"pk17":{"pk":["DA-DJ","Deko DK2"],"ntr":2,"tot":"1,996","small":22,"name":"ZONE DADJ+DK2","mg":660,"off":0},"pk18":{"pk":["DK-DU","FK-FU"],"ntr":2,"tot":"2,000","small":20,"name":"ZONE DKDU+FKFU","mg":670,"off":0},"pk19":{"pk":["DK-DU","Zeko ZK1"],"ntr":2,"tot":"2,000","small":20,"name":"ZONE DKDU+ZK1","mg":680,"off":0},"pk20":{"pk":["AE-AN","Deko DK2"],"ntr":2,"tot":"1,996","small":21,"name":"ZONE AEAN+DK2","mg":690,"off":0},"pk21":{"pk":["DK-DU","P13"],"ntr":2,"tot":"2,000","small":21,"name":"ZONE DKDU+P13","mg":700,"off":0},"pk22":{"pk":["GK-GU","RK-RU"],"ntr":2,"tot":"1,941","small":26,"name":"ZONE GKGU+RKRU","mg":710,"off":0},"pk23":{"pk":["AE-AN","RK-RU"],"ntr":2,"tot":"1,941","small":22,"name":"ZONE AEAN+RKRU","mg":720,"off":0},"pk24":{"pk":["EA-EJ","FA-FJ"],"ntr":2,"tot":"2,000","small":24,"name":"ZONE EAEJ+FAFJ","mg":730,"off":0},"pk25":{"pk":["FA-FJ","FK-FU"],"ntr":2,"tot":"2,000","small":27,"name":"ZONE FAFJ+FKFU","mg":740,"off":0},"pk26":{"pk":["DA-DJ","FA-FJ"],"ntr":2,"tot":"2,000","small":24,"name":"ZONE DADJ+FAFJ","mg":750,"off":0},"pk27":{"pk":["FK-FU","HA-HJ"],"ntr":2,"tot":"1,755","small":6,"name":"ZONE FKFU+HAHJ","mg":760,"off":0},"pk28":{"pk":["GK-GU","P04"],"ntr":2,"tot":"2,000","small":20,"name":"ZONE GKGU+P04","mg":770,"off":0},"pk29":{"pk":["GK-GU","P16"],"ntr":2,"tot":"2,000","small":21,"name":"ZONE GKGU+P16","mg":780,"off":0},"pk30":{"pk":["AO-AX","GK-GU"],"ntr":2,"tot":"2,000","small":24,"name":"ZONE AOAX+GKGU","mg":790,"off":0},"pk31":{"pk":["Veko VK1","Zeko ZK1"],"ntr":2,"tot":"1,204","small":11,"name":"ZONE VK1+ZK1","mg":800,"off":0},"pk32":{"pk":["Zeko ZK1","Deko CK2"],"ntr":2,"tot":"1,963","small":19,"name":"ZONE ZK1+CK2","mg":810,"off":0},"pk33":{"pk":["AO-AX","EA-EJ"],"ntr":2,"tot":"2,000","small":23,"name":"ZONE AOAX+EAEJ","mg":820,"off":0},"pk34":{"pk":["DK-DU","P20"],"ntr":2,"tot":"2,000","small":30,"name":"ZONE DKDU+P20","mg":830,"off":0},"pk35":{"pk":["FK-FU","Zeko ZK2"],"ntr":2,"tot":"1,275","small":8,"name":"ZONE FKFU+ZK2","mg":840,"off":0},"pk36":{"pk":["Deko DK2","P12"],"ntr":2,"tot":"1,996","small":24,"name":"ZONE DK2+P12","mg":850,"off":0},"pk37":{"pk":["EA-EJ","P16"],"ntr":2,"tot":"2,000","small":20,"name":"ZONE EAEJ+P16","mg":860,"off":0},"pk38":{"pk":["FK-FU","P18"],"ntr":2,"tot":"2,000","small":16,"name":"ZONE FKFU+P18","mg":870,"off":0},"pk39":{"pk":["Deko DK2","P03"],"ntr":2,"tot":"1,996","small":33,"name":"ZONE DK2+P03","mg":880,"off":0},"pk40":{"pk":["AE-AN","Zeko ZK1"],"ntr":2,"tot":"2,000","small":18,"name":"ZONE AEAN+ZK1","mg":890,"off":0},"pk41":{"pk":["CA-CJ","GK-GU"],"ntr":2,"tot":"2,000","small":21,"name":"ZONE CACJ+GKGU","mg":900,"off":0},"pk42":{"pk":["GK-GU","HA-HJ"],"ntr":2,"tot":"1,755","small":20,"name":"ZONE GKGU+HAHJ","mg":910,"off":0},"pk43":{"pk":["DK-DU","RK-RU"],"ntr":2,"tot":"1,941","small":26,"name":"ZONE DKDU+RKRU","mg":920,"off":0},"pk44":{"pk":["Zeko ZK1","P13"],"ntr":2,"tot":"2,000","small":18,"name":"ZONE ZK1+P13","mg":930,"off":0},"pk45":{"pk":["Deko DK2","P16"],"ntr":2,"tot":"1,996","small":21,"name":"ZONE DK2+P16","mg":940,"off":0},"pk46":{"pk":["DK-DU","P07"],"ntr":2,"tot":"2,000","small":34,"name":"ZONE DKDU+P07","mg":950,"off":0},"pk47":{"pk":["AE-AN","P02"],"ntr":2,"tot":"2,000","small":86,"name":"ZONE AEAN+P02","mg":960,"off":0},"pk48":{"pk":["U-AD","P18"],"ntr":2,"tot":"2,000","small":15,"name":"ZONE UAD+P18","mg":970,"off":0},"pk49":{"pk":["RK-RU","Zeko ZK1"],"ntr":2,"tot":"1,941","small":21,"name":"ZONE RKRU+ZK1","mg":980,"off":0},"pk50":{"pk":["AE-AN","CK-CU"],"ntr":2,"tot":"2,000","small":19,"name":"ZONE AEAN+CKCU","mg":990,"off":0}};
 let node = SRC[LS.get("zt.node", "zt1")] ? LS.get("zt.node", "zt1") : "zt1", PK = SRC[node].pk, NTR = SRC[node].ntr;
 const SN = ["P60", "P40", "P30", "X60", "P60b", "P20", "P60c"];
 RS = RSA[node];
@@ -766,12 +808,12 @@ function vResult() {
   const s = st(); if (!s) { const s0 = (ov[node] || {}).st; return s0 ? '<div class="card rcard"><div class="lbl"><span>' + T("r_t") + " &middot; " + META[node][0] + "</span></div>" + rBtns() + '<div class="small">Loading ' + META[node][0] + "...</div></div>" : ""; }
   const n = num(s.n), cur2 = esc(s.cur || "");
   const vir = isNewEA(s) && !isAct(s), vp = s.vp || [], va = s.va || [];
-  let h = '<div class="card rcard"><div class="lbl"><span>' + T("r_t") + " &middot; " + META[node][0] + (isNewEA(s) ? " &middot; " + (vir ? '<span class="vtag">VIRTUAL</span>' : '<span class="atag">ACTUAL</span>') : "") + "</span><span>" + N(cur2) + "</span></div>" + rBtns() + '<div class="grid4">';
+  let h = '<div class="card rcard"><div class="lbl"><span>' + T("r_t") + " &middot; " + META[node][0] + (isNewEA(s) ? " &middot; " + (vir ? '<span class="vtag">VIRTUAL</span>' : '<span class="atag">ACTUAL</span>') : "") + "</span><span>" + N(cur2) + "</span></div>" + rBtns() + '<div class="grid4 g5">';
   const kpi = (k, v, sub) => '<div class="kpi"><div class="k">' + k + '</div><div class="v">' + money(v) + "</div>" + (sub ? '<div class="k">' + sub + "</div>" : "") + "</div>";
   if (vir) h += kpi("today (virtual)", vp[0], T("r_tr", { n: N(fmt(vp[1], 0)) })) + kpi("7 days", vp[2], T("r_tr", { n: N(fmt(vp[3], 0)) })) + kpi("30 days", vp[4], T("r_tr", { n: N(fmt(vp[5], 0)) })) +
-    kpi("all virtual", va[0], T("r_tr", { n: N(fmt(va[1], 0)) })) + "</div>";
+    kpi("all virtual", va[0], T("r_tr", { n: N(fmt(va[1], 0)) })) + lotBox([s], 1) + "</div>";
   else h += kpi(T("r_day"), s.day, T("r_tr", { n: N(fmt(s.nd, 0)) })) + kpi(T("r_wk"), s.wk, "") + kpi(T("r_mon"), s.mon, "") +
-    kpi(T("r_all"), s.all, T("r_tr", { n: N(fmt(n, 0)) }) + (n > 0 ? " &middot; " + T("r_won", { p: N(fmt(100 * num(s.won) / n, 0)) }) : "")) + "</div>";
+    kpi(T("r_all"), s.all, T("r_tr", { n: N(fmt(n, 0)) }) + (n > 0 ? " &middot; " + T("r_won", { p: N(fmt(100 * num(s.won) / n, 0)) }) : "")) + lotBox([s], 1) + "</div>";
   // the calendar: LIVE (this account's closed trades) / BROKER 90 DAYS (the EA's test on this broker) / TEST 12 MONTHS (research)
   const md = calMode, now = new Date(num(s.srvT) * 1000), thisM = now.getUTCFullYear() + p2(now.getUTCMonth() + 1);
   const mk = (sec) => { const d = new Date(num(sec) * 1000); return d.getUTCFullYear() + p2(d.getUTCMonth() + 1); };
@@ -881,6 +923,25 @@ function calHtml(days, md, firstM, lastM) {
     '<div class="cal k' + (md === 3 ? 2 : md === 4 ? 1 : md) + '">' + T("wd").map((w) => '<div class="wd">' + w + "</div>").join("") + cells + "</div>";
 }
 // RESULT of a group: the same five views as a system, its systems added up (each at its lot of now)
+// v55: the fifth box beside today / 7 days / 30 days / total: the lot of now (the test tables on this page are counted with it). A tap opens LOT FOR ALL SYSTEMS.
+function lotBox(S, n) {
+  const L = (S || []).filter((x) => x && x.lot != null && isFinite(num(x.lot))).map((x) => Math.round(num(x.lot) * 100) / 100);
+  let v = "...", sub = "";
+  if (L.length) { const mn = Math.min(...L), mx = Math.max(...L); v = fmt(mn, 2); sub = mx - mn < 0.005 ? (n > 1 ? "all " + L.length : "") : "to " + fmt(mx, 2); }
+  return '<button type="button" class="kpi klot" data-act="lo"><div class="k">lot</div><div class="v">' + N(v) + '</div><div class="k">' + N(sub) + "</div></button>";
+}
+// the figures of the five boxes: one size for the four, made smaller until the longest is shown whole (after every drawing)
+function fitKpi() {
+  try {
+    document.querySelectorAll(".rcard .grid4.g5").forEach((g) => {
+      const vs = [...g.querySelectorAll(".kpi:not(.klot) .v")]; if (!vs.length) return;
+      vs.forEach((v) => { v.style.fontSize = ""; });
+      let f = parseFloat(getComputedStyle(vs[0]).fontSize) || 13.5;
+      while (f > 8.5 && vs.some((v) => v.scrollWidth > v.clientWidth + 0.5)) { f -= 0.5; vs.forEach((v) => { v.style.fontSize = f + "px"; }); }
+    });
+  } catch (e) {}
+}
+window.addEventListener("resize", fitKpi);
 function vResultG(kind) {
   const K = grpKeys(kind), S = K.map(stAny), any = S[0] || ORDER.map(stAny).find((x) => x), cur2 = any ? esc(any.cur || "") : "";
   const nA = K.filter((k) => isAct(stAny(k))).length;
@@ -889,7 +950,7 @@ function vResultG(kind) {
   h += '<div class="gnm">' + (kind === "x" ? '<span class="atag">' + N(nA) + ' ACTUAL</span> (real trades) + <span class="vtag">' + N(K.length - nA) + " VIRTUAL</span> (written down only) together" : K.map((k) => META[k][0]).join(" + ")) + "</div>";
   const sum = (f) => S.reduce((a, x) => a + num(f(x)), 0);
   const kpi = (k, v, sub) => '<div class="kpi"><div class="k">' + k + '</div><div class="v">' + money(v) + "</div>" + (sub ? '<div class="k">' + sub + "</div>" : "") + "</div>";
-  h += '<div class="grid4">';
+  h += '<div class="grid4 g5">';
   if (kind === "x") {                                              // each system its own record: ACTUAL = real trades (since its switch), VIRTUAL = virtual trades
     const pr = (x, i) => (isAct(x) ? (isNewEA(x) ? num((x.rp || [])[i]) : num([x.day, x.nd, x.wk, 0, x.mon, 0][i])) : num((x.vp || [])[i]));
     const tot = (x) => (isAct(x) ? num(x.all) : num((x.va || [])[0])), totn = (x) => (isAct(x) ? num(x.n) : num((x.va || [])[1]));
@@ -902,7 +963,7 @@ function vResultG(kind) {
     h += kpi(T("r_day"), sum((x) => x.day), T("r_tr", { n: N(fmt(sum((x) => x.nd), 0)) })) + kpi(T("r_wk"), sum((x) => x.wk), "") + kpi(T("r_mon"), sum((x) => x.mon), "") +
       kpi(T("r_all"), sum((x) => x.all), T("r_tr", { n: N(fmt(n, 0)) }) + (n > 0 ? " &middot; " + T("r_won", { p: N(fmt(100 * won / n, 0)) }) : ""));
   }
-  h += "</div>";
+  h += lotBox(S, K.length) + "</div>";
   const md = calMode, now = new Date(num(any.srvT) * 1000), thisM = now.getUTCFullYear() + p2(now.getUTCMonth() + 1);
   const mk = (sec) => { const d = new Date(num(sec) * 1000); return d.getUTCFullYear() + p2(d.getUTCMonth() + 1); };
   const dmy = (sec) => { const d = new Date(num(sec) * 1000); return d.getUTCDate() + " " + T("mon")[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
@@ -988,7 +1049,7 @@ function vFoot() {
   const s = st(); if (!s) return "";
   const g = s.sig || [];
   return '<div class="note" style="text-align:center">' + T("f_bal") + " " + N(fmt(s.bal, 2)) + " &middot; " + T("f_eq") + " " + N(fmt(s.eq, 2)) + " " + N(esc(s.cur || "")) + "<br>" +
-    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v53") + "</div>";
+    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v56") + "</div>";
 }
 //--- all the zone sources: state, lot and the last 90 days on this broker (two small requests a source, once a minute) -------
 let ov = {}, ovDone = false;
@@ -1067,6 +1128,12 @@ function xbar(cls, attr, ic, name, sub, on) {
     '</span></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"></path></svg></em></button>';
 }
 function sbar(c, name, sub) { return xbar("k" + c, 'data-sec="' + c + '"', c, name, sub, isOpen(c)); }
+// v55: a card that opens a window (not a section): the same look, the arrow points to the right
+const AIC = { mg: "M9 4H5v16h4M13 8l4 4-4 4M17 12H9", lo: "M4 14v6h6M20 10V4h-6M4 20l7-7M20 4l-7 7" };
+function abar(cls, act, name, subId, sub) {
+  return '<button class="sbar ' + cls + ' act" data-act="' + act + '">' + BMS + '<i class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + AIC[act] + '"></path></svg></i><span class="bt"><b>' + name +
+    '</b><span id="' + subId + '">' + sub + '</span></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"></path></svg></em></button>';
+}
 // v45: ONE light on the page at a time. It goes once round one bar (clockwise), then the next bar below starts - down to the last bar,
 // then the first again; the small bars of an open section are in the chain too. The order is the place on the screen (top to bottom).
 // Its place comes from the page clock (every animation starts at 0 and lasts one round of the chain), so a bar that is drawn again goes
@@ -1150,6 +1217,9 @@ function barsOf() {
       (isOpen("c") ? uIn(vClosed()) : "") + "</div>";
     B.u = sbar("u", "STATUS", nmB + " &middot; " + (isAct(s) ? "ACTUAL" : "VIRTUAL") + " &middot; " + stx) + (isOpen("u") ? vStatus() + uT : "");
   }
+  // v55: HOW A TRADE ENDS and LOT FOR ALL SYSTEMS = two cards like the others, right after STATUS (a tap opens their window)
+  const tx = (f) => { try { return f(); } catch (e) { return "..."; } };
+  B.x = abar("ke", "mg", "HOW A TRADE ENDS", "mgtx", tx(mgTxt)) + abar("kq", "lo", "LOT FOR ALL SYSTEMS", "lotx", tx(loTxt));
   return B;
 }
 function vSecBtns() {
@@ -1191,35 +1261,42 @@ const TYN = { b: "BASE", s: "SEALED", p: "PICKED", x: "6 YEARS + SEALED", l: "LU
 // v38: the MATCH CHECK of EA v1.20. The status of a system has "mc": [match %, matched, compared, missed while off, missed, extra, not compared,
 // made, compared from]; its test.json has the full check with the differences.
 const mcOf = (s1) => (s1 && Array.isArray(s1.mc) && s1.mc.length >= 7 ? s1.mc.map(num) : null);
+const mcRun = (m) => { const run = m[1] + m[4] + m[5]; return run > 0 ? Math.floor(100 * m[1] / run) : -1; };          // v55: the match while the EA was running, %
 function mcLine(s1) {
   const m = mcOf(s1); if (!m) return "";
   const pc = m[0], mm = m[1], tot = m[2], mo = m[3], mr = m[4], x = m[5];
   if (pc < 0 || tot <= 0) return '<div class="mcl na">MATCH: no trades to compare yet' + (m[8] > 0 ? " (compared from " + N(dm(m[8])) + ")" : "") + "</div>";
-  const parts = [];
+  // v55: two figures - WHILE THE EA WAS RUNNING (matched of matched + missed + extra) and the trades MISSED WHILE OFF (not the EA's fault)
+  const run = mm + mr + x, pr = mcRun(m), parts = [];
   if (mr > 0) parts.push(N(fmt(mr, 0)) + " missed");
-  if (mo > 0) parts.push(N(fmt(mo, 0)) + " missed while the EA was off");
   if (x > 0) parts.push(N(fmt(x, 0)) + " extra");
-  return '<div class="mcl ' + (pc >= 100 ? "ok" : "bad") + '">MATCH ' + N(pc + "%") + " &middot; " + N(fmt(mm, 0)) + " of " + N(fmt(tot, 0)) + " trades as in the test" + (parts.length ? " &middot; " + parts.join(", ") : "") + "</div>";
+  return '<div class="mcl ' + ((run > 0 ? pr : pc) >= 100 && mo <= 0 ? "ok" : "bad") + '">MATCH WHILE RUNNING ' + (run > 0 ? N(pr + "%") + " &middot; " + N(fmt(mm, 0)) + " of " + N(fmt(run, 0)) + " trades as in the test" + (parts.length ? " (" + parts.join(", ") + ")" : "") : "no trade yet") +
+    (mo > 0 ? " &middot; MISSED WHILE OFF " + N(fmt(mo, 0)) : "") + "</div>";
 }
 function mcSum(stOf) {
-  let ns = 0, nt = 0; const bad = [];
+  let ns = 0, nt = 0, sm = 0, sr = 0, so = 0; const bad = [];
   for (const k of ORDER) {
     const m = mcOf(stOf(k)); if (!m || m[0] < 0 || m[2] <= 0) continue;
-    ns++; nt += m[2]; if (m[0] < 100) bad.push(META[k][0] + " " + m[0] + "%");
+    const run = m[1] + m[4] + m[5]; ns++; nt += m[2]; sm += m[1]; sr += run; so += m[3];
+    if (run > 0 && m[1] < run) bad.push(META[k][0] + " " + mcRun(m) + "%");
   }
   if (!ns) return "";
-  return '<div class="mcs ' + (bad.length ? "bad" : "ok") + '">MATCH CHECK: ' + (bad.length ? N(fmt(bad.length, 0)) + " of " + N(fmt(ns, 0)) + " systems differ from their test on this broker: " + bad.join(", ") + " (tap one, then BROKER 90 DAYS)"
-    : "all " + N(fmt(ns, 0)) + " checked systems 100% &middot; " + N(fmt(nt, 0)) + " trades as in their test on this broker") + "</div>";
+  // v55: two figures for all systems together
+  const all = bad.length === 0 && so === 0;
+  return '<div class="mcs ' + (all ? "ok" : "bad") + '">MATCH CHECK &middot; <b>WHILE THE EA WAS RUNNING: ' + (sr > 0 ? N(Math.floor(100 * sm / sr) + "%") + "</b> &middot; " + N(fmt(sm, 0)) + " of " + N(fmt(sr, 0)) + " trades as in the test on this broker" : "no trade yet</b>") +
+    '<br><b>MISSED WHILE THE EA WAS OFF: ' + N(fmt(so, 0)) + "</b> trade" + (so === 1 ? "" : "s") + (so > 0 ? " (not counted above) &middot; all together " + N(Math.floor(100 * sm / Math.max(1, nt)) + "%") : "") +
+    (bad.length ? "<br>" + N(fmt(bad.length, 0)) + " of " + N(fmt(ns, 0)) + " systems under 100% while running: " + bad.join(", ") + " (tap one, then BROKER 90 DAYS)" : "<br>all " + N(fmt(ns, 0)) + " checked systems 100% while running") + "</div>";
 }
 function mcBlock(mc) {
   if (!mc || typeof mc !== "object") return "";
   const pc = num(mc.pc), mm = num(mc.m), tot = mm + num(mc.mo) + num(mc.mr) + num(mc.x), d = Array.isArray(mc.d) ? mc.d : [];
   const KN = { 1: "MISSED", 2: "missed while the EA was off", 3: "EXTRA - not in the test", 4: "not compared (the EA had an earlier trade open)", 5: "not compared (the test had an earlier trade open)" };
-  let h = '<div class="mcb"><div class="mch ' + (tot > 0 ? (pc >= 100 ? "ok" : "bad") : "na") + '">MATCH CHECK: ' + (tot > 0 ? N(pc + "%") + " &middot; " + N(fmt(mm, 0)) + " of " + N(fmt(tot, 0)) + " trades as in the test" : "no trades to compare yet") + "</div>" +
+  let h = '<div class="mcb"><div class="mch ' + (tot > 0 ? (pc >= 100 ? "ok" : "bad") : "na") + '">MATCH CHECK: ' + (tot > 0 ? (mm + num(mc.mr) + num(mc.x) > 0 ? "WHILE RUNNING " + N(Math.floor(100 * mm / (mm + num(mc.mr) + num(mc.x))) + "%") + " &middot; " + N(fmt(mm, 0)) + " of " + N(fmt(mm + num(mc.mr) + num(mc.x), 0)) + " trades as in the test" : "WHILE RUNNING: no trade yet") +
+      (num(mc.mo) > 0 ? " &middot; MISSED WHILE OFF " + N(fmt(num(mc.mo), 0)) + " &middot; all together " + N(pc + "%") : "") : "no trades to compare yet") + "</div>" +
     '<div class="msum">Compared ' + N(dm(mc.w0)) + " - " + N(dm(mc.w1)) + (num(mc.nc) > 0 ? " &middot; " + N(fmt(num(mc.nc), 0)) + " not compared" : "") +
     (mm > 0 ? " &middot; entry price difference " + N(fmt(num(mc.px), 2)) + " on average" : "") + "</div>";
   if (d.length) h += '<div class="mcd">' + d.map((r) => '<div class="' + (num(r[0]) <= 3 ? "x" : "c") + '">' + N(dm(r[3])) + " <b>" + esc(String(r[1])) + "</b> " + (num(r[2]) > 0 ? "BUY" : "SELL") + " &middot; " + (KN[num(r[0])] || "?") + "</div>").join("") + "</div>";
-  return h + '<div class="msum">The trades of this test against what the EA really did in the same time (real and VIRTUAL trades). MISSED = the test has the trade, the EA did not make it. A missed trade is never opened later.</div></div>';
+  return h + '<div class="msum">The trades of this test against what the EA really did in the same time (real and VIRTUAL trades). MISSED = the test has the trade, the EA did not make it. A missed trade is never opened later. WHILE RUNNING leaves out the trades of the time the EA was off. Under 100% while running: a sensor takes its price some seconds after the candle opens, so a zone can lie a fraction of a point beside the test zone and a trade can come some minutes earlier or later (sensors v1.02 take the open of the candle).</div></div>';
 }
 const ttag = (k, inl) => TY[k] ? '<span class="ktag ' + TY[k] + (inl ? " inl" : "") + '" data-tg="' + k + '">' + TYN[TY[k]] + "</span>" : "";
 function selNode(k) {
@@ -1287,6 +1364,7 @@ function pxTake(q, acc) {                                            // a price 
     if (j >= 0 && m1L[j].t === v.t) { if (v.fin || !m1L[j].fin) m1L[j] = v; } else m1L.splice(j + 1, 0, v);
   });
   if (m1L.length > 600) m1L = m1L.slice(-600);
+  fpM1v++;                                                                                             // v56: the footprint of the newest candles again
   if (m5 && num(q.s) > 0 && Math.floor(num(q.s) / 300) > Math.floor(num(m5.t) / 300) && Date.now() - m5Try > 15000) { m5Try = Date.now(); loadChart(); }   // a new 5-minute candle: the light packet again
   drawChart(); return true;
 }
@@ -1497,7 +1575,7 @@ try { if (window.matchMedia && matchMedia("(hover: none)").matches) document.doc
 const LWF = '-apple-system,"Segoe UI",Roboto,Arial,sans-serif', UPC = "#26A69A", DNC = "#EF5350", ZBC = "#2ECC8F", ZSC = "#FF5C5C", AMBC = "#F0B90B";
 const LWOFF = 4, LWBS0 = 5;                                            // candles of room at the right of the newest one; the normal width of a candle
 let lwTgt = null, lwTgtT = 0, lwLMT = 0, lwPend = null, lwBsLock = false, lw = null, lwEl = null, lwReq = null, lwM = null, lwHd = "", lwMs = "", lwKeep = null, lwOldT = 0, lwBsT = 0, lwRT = 0, lwDown = false, lwUpT = 0, lwMoveT = 0, lwWantR = false;
-let lwBs = Math.min(40, Math.max(0.6, num(LS.get("zt.bs", "")) || LWBS0));         // the width of a candle (two fingers change it; the phone remembers it)
+let lwBs = Math.min(120, Math.max(0.6, num(LS.get("zt.bs", "")) || LWBS0));         // the width of a candle (two fingers change it; the phone remembers it)
 // THE ROW OF CANDLES the engine holds: one unbroken row of one candle size. live = it reaches the newest candle and follows the price.
 // kL / kR = the oldest / newest day (place in dList) that is in the row; more days are put in front when the finger goes back.
 let run = null, runBusy = false, runJob = 0, lwBusyL = false, lwBusyR = false;
@@ -1651,7 +1729,7 @@ function lwRange() {
   const flip = (endNew === 0) !== (cEnd === 0) || (endNew && cEnd && dKey(endNew - 1) !== dKey(cEnd - 1)); cEnd = endNew;
   if (flip) { clearTimeout(lw.rt); lw.rt = setTimeout(() => { chartCard(); lwHead(); }, 60); }                                           // the right arrow, NOW, the day in the head
   const bs = ts.options().barSpacing; if (!lwBsLock && Math.abs(bs - lwBs) > 0.01) { lwBs = bs; clearTimeout(lwBsT); lwBsT = setTimeout(() => LS.set("zt.bs", String(Math.round(lwBs * 100) / 100)), 500); }
-  lwMore();
+  lwMore(); fpSer();
 }
 function lwMore() {                                                   // older or newer candles needed at the edges of the window?
   if (!lw || !run || !run.B.length) return;
@@ -2159,6 +2237,391 @@ function lwView() {
   cView = { C: C, all: all, step: cStep(), live: !cEnd, wait: runBusy, fresh: fresh, bid: pOk ? num(px.b) : sL ? num(sL.bid) : 0, srv: pOk ? num(px.s) : sL ? num(sL.srvT) : 0, sL: sL, src: run ? run.src : "", cw: lw ? lw.chart.timeScale().options().barSpacing : 0,
     px: pOk, lines: M.lines || [], nLive: (M.lines || []).length, pz: M.pz || 0, aL: M.aL || [], nPast: M.nPast || 0, nNamed: M.nNamed || 0, nPct: M.nPct || 0, pctL: M.pctL || [], vs: 1, nc: C.length, i0: v ? v[0] : -1 };
 }
+//--- v56: THE VOLUME FOOTPRINT - an ESTIMATE ---------------------------------------------------------------------------------------
+// XAUUSDm (a CFD) has no real traded volume and no real buyer / seller split: MT5 gives only the TICK VOLUME of every 1-minute candle
+// (EA v1.25+). So the footprint is worked out from the 1-minute candles: every minute is walked the way MT5's tester walks it (an up candle
+// open -> low -> high -> close, a down candle open -> high -> low -> close), its tick volume is spread evenly along the walk on a grid of
+// 0.05 of price, and the parts of the walk going UP count as BUY, going DOWN as SELL (the tick rule). An M5 / M15 candle adds up its
+// minutes. A minute without a tick volume (EA before v1.25) counts 1. Prices are worked in whole thousandths (XAUUSDm has 3 digits).
+const FPG = 50;                                                          // the grid: 0.050 of price, in thousandths
+const FPSTEPS = [0.05, 0.1, 0.25, 0.5, 1, 2, 2.5, 5, 10, 25, 50, 100];   // the row sizes (each a whole number of grid steps)
+const fpI = (p) => Math.round(p * 1000);
+const fpVol = (m) => (typeof m.v === "number" && m.v >= 0 ? m.v : 1);
+function fpWay(m) {                                                    // the walk of one minute in thousandths: [open, low or high, high or low, close]
+  let o = fpI(m.o), h = fpI(m.h), l = fpI(m.l), c = fpI(m.c);
+  if (l > h) { const x = l; l = h; h = x; }
+  if (o > h) h = o; if (c > h) h = c; if (o < l) l = o; if (c < l) l = c;   // a bad candle cannot leave its own range
+  return c >= o ? [o, l, h, c] : [o, h, l, c];
+}
+// the minutes M of one candle -> { i0: first grid cell, B: BUY per cell, S: SELL per cell, n: minutes, v: tick volume, vb: minutes with a tick volume }
+function fpMake(M) {
+  let lo = Infinity, hi = -Infinity; const W = [];
+  for (const m of M) { const w = fpWay(m); W.push(w); const a = Math.min(w[0], w[1], w[2], w[3]), b = Math.max(w[0], w[1], w[2], w[3]); if (a < lo) lo = a; if (b > hi) hi = b; }
+  if (!W.length) return null;
+  const i0 = Math.floor(lo / FPG), i1 = Math.floor(hi / FPG), n = i1 - i0 + 1, B = new Float64Array(n), S = new Float64Array(n);
+  let vt = 0, vb = 0;
+  for (let k = 0; k < W.length; k++) {
+    const w = W[k], m = M[k], v = fpVol(m); vt += v; if (typeof m.v === "number" && m.v >= 0) vb++;
+    if (!(v > 0)) continue;
+    const L = Math.abs(w[1] - w[0]) + Math.abs(w[2] - w[1]) + Math.abs(w[3] - w[2]);
+    if (L === 0) { const j = Math.floor(w[0] / FPG) - i0; B[j] += v / 2; S[j] += v / 2; continue; }          // the price did not move: half and half
+    for (let s = 0; s < 3; s++) {
+      const a = w[s], b = w[s + 1]; if (a === b) continue;
+      const x = Math.min(a, b), y = Math.max(a, b), q = v / L, T = b > a ? B : S;                             // q = volume per thousandth of the walk
+      for (let i = Math.floor(x / FPG), e = Math.floor((y - 1) / FPG); i <= e; i++) {
+        const ov = Math.min(y, (i + 1) * FPG) - Math.max(x, i * FPG); if (ov > 0) T[i - i0] += q * ov;
+      }
+    }
+  }
+  return { i0: i0, B: B, S: S, n: W.length, v: vt, vb: vb };
+}
+// the grid cells -> rows of the size sd (thousandths, a whole number of grid cells), lowest row first; empty rows at the two ends are left out
+function fpRows(F, sd) {
+  if (!F) return null;
+  const k = Math.max(1, Math.round(sd / FPG)), r0 = Math.floor(F.i0 / k), r1 = Math.floor((F.i0 + F.B.length - 1) / k), n = r1 - r0 + 1;
+  const B = new Array(n).fill(0), S = new Array(n).fill(0);
+  for (let i = 0; i < F.B.length; i++) { const r = Math.floor((F.i0 + i) / k) - r0; B[r] += F.B[i]; S[r] += F.S[i]; }
+  let a = 0, b = n - 1; while (a < b && B[a] + S[a] <= 1e-9) a++; while (b > a && B[b] + S[b] <= 1e-9) b--;
+  return { sd: k * FPG, r0: r0 + a, B: B.slice(a, b + 1), S: S.slice(a, b + 1) };
+}
+// the figures of a footprint: totals, delta, POC, value area (70%), imbalances (diagonal, ratio x; the other side counts at least 1 tick;
+// the side must have at least 5% of the biggest row), stacked imbalances (3 rows or more in a row on one side)
+function fpStat(R, ratio) {
+  const n = R.B.length, V = R.B.map((b, i) => b + R.S[i]);
+  let tot = 0, buy = 0, mx = 0, poc = 0;
+  for (let i = 0; i < n; i++) { tot += V[i]; buy += R.B[i]; if (V[i] > mx) mx = V[i]; }
+  const mid = (n - 1) / 2;                                               // the POC: the biggest row; of equal rows the one nearest the middle
+  for (let i = 1; i < n; i++) if (V[i] > V[poc] + 1e-9 || (Math.abs(V[i] - V[poc]) <= 1e-9 && Math.abs(i - mid) < Math.abs(poc - mid))) poc = i;
+  let lo = poc, hi = poc, acc = V[poc] || 0;
+  while (acc < 0.7 * tot - 1e-9) {
+    const up = hi + 1 < n ? V[hi + 1] : -1, dn = lo - 1 >= 0 ? V[lo - 1] : -1;
+    if (up < 0 && dn < 0) break;
+    if (up >= dn) { hi++; acc += up; } else { lo--; acc += dn; }
+  }
+  const mn = Math.max(1e-9, 0.05 * mx), ib = new Array(n).fill(false), is = new Array(n).fill(false), st = [];
+  for (let i = 0; i < n; i++) {
+    if (i >= 1 && R.B[i] >= mn && R.B[i] >= ratio * Math.max(R.S[i - 1], 1)) ib[i] = true;
+    if (i <= n - 2 && R.S[i] >= mn && R.S[i] >= ratio * Math.max(R.B[i + 1], 1)) is[i] = true;
+  }
+  for (const side of [1, -1]) {
+    const f = side > 0 ? ib : is; let i = 0;
+    while (i < n) { if (!f[i]) { i++; continue; } let j = i; while (j + 1 < n && f[j + 1]) j++; if (j - i + 1 >= 3) st.push([i, j, side]); i = j + 1; }
+  }
+  return { tot: tot, buy: buy, sell: tot - buy, dl: 2 * buy - tot, mx: mx, poc: poc, vaL: lo, vaH: hi, ib: ib, is: is, st: st };
+}
+// a row size that gives cells of at least px screen dots (ppx = screen dots per 1.00 of price); never below the grid
+function fpNice(minStep) { for (const s of FPSTEPS) if (s >= minStep - 1e-9) return s; return FPSTEPS[FPSTEPS.length - 1]; }
+//--- v56: the footprint on the chart and its card. Display only - it changes nothing in trading ------------------------------------
+// FP button (chart line): on / off. Zoomed in: every candle = a thin candle + a column of price rows (colour = BUY / SELL side, stronger =
+// more volume), numbers when they fit; medium zoom: the rows only; far out: normal candles + a POC dash. The card under the chart: the
+// price ladder SELL | PRICE | BUY | delta of one candle (tap a candle) or of the whole screen. M1: one minute's walk only - no imbalances.
+const FPO0 = { row: 0, view: "sb", ratio: 3, prof: 1, zones: 1, npoc: 0, dlt: 1, mode: "c" };
+function fpFix(o) {
+  const q = Object.assign({}, FPO0, o && typeof o === "object" ? o : {});
+  q.row = +q.row; if (!(q.row === 0 || [0.1, 0.25, 0.5, 1, 2, 5].indexOf(q.row) >= 0)) q.row = 0;
+  if (["sb", "d", "v"].indexOf(q.view) < 0) q.view = "sb";
+  q.ratio = +q.ratio; if ([2, 2.5, 3, 4].indexOf(q.ratio) < 0) q.ratio = 3;
+  for (const k of ["prof", "zones", "npoc", "dlt"]) q[k] = +q[k] === 1 ? 1 : 0;
+  if (["c", "s"].indexOf(q.mode) < 0) q.mode = "c";
+  return q;
+}
+let fpOn = LS.get("zt.fp", "0") === "1", fpO = fpFix(LS.get("zt.fpo", null)), fpSel = 0, fpFol = true, fpM1v = 0, fpAcc = "", fpGen = 0, fpReq = null, fpMC = null, fpPC = null;
+const fpC = new Map(), fpIds = new WeakMap(), fpLoadT = {}; let fpIdN = 0;
+const fpId = (C) => { let x = fpIds.get(C); if (!x) { x = ++fpIdN; fpIds.set(C, x); } return x; };
+const fpS0 = () => Math.round((fpO.row > 0 ? fpO.row : cTf === "15" ? 1 : cTf === "5" ? 0.5 : 0.25) * 1000);   // the row size of the card and the zones (thousandths)
+const fpMode = (bs) => (bs >= 34 ? 2 : bs >= 9 ? 1 : 0);              // 2 = rows with numbers, 1 = rows, 0 = normal candles
+const fpLiveIn = (t, step) => m1L.length > 0 && m1L[m1L.length - 1].t >= t && m1L[0].t < t + step;
+// the footprint of the candle t: from the day's 1-minute packet, the live 1-minute candles (m1L) over it. Kept until its minutes change.
+function fpBar(t, step) {
+  if (fpAcc !== cur) { fpC.clear(); fpAcc = cur; fpGen++; fpMC = null; fpPC = null; }
+  const k = dKey(t), p = dayC[k], C = p && p.C ? p.C : null, li = fpLiveIn(t, step), dep = (C ? fpId(C) : 0) + ":" + (li ? fpM1v : 0), key = step + ":" + t;
+  if (p) p.used = Date.now();
+  let e = fpC.get(key); if (e && e.dep === dep) return e;
+  const M = [];
+  if (C) for (let i = bIdx(C, t - 1) + 1; i < C.length && C[i].t < t + step; i++) M.push(C[i]);
+  if (li) { for (const v of m1L) { if (v.t < t || v.t >= t + step) continue; const j = M.findIndex((x) => x.t === v.t); if (j >= 0) M[j] = v; else M.push(v); } M.sort((x, y) => x.t - y.t); }
+  const whole = !!C || (li && m1L[0].t <= t);                           // without the day's packet: only when the live candles cover the whole candle
+  e = { dep: dep, F: whole && M.length ? fpMake(M) : null, need: !C && !whole, R: {}, S: {} };
+  fpC.set(key, e); fpGen++;
+  if (fpC.size > 3000) { let n = 0; for (const q of fpC.keys()) { fpC.delete(q); if (++n >= 1000) break; } }
+  return e;
+}
+const fpRw = (e, sd) => e.R[sd] || (e.R[sd] = fpRows(e.F, sd));
+const fpSt = (e, sd, ra) => { const k = sd + "|" + ra; return e.S[k] || (e.S[k] = fpStat(fpRw(e, sd), ra)); };
+function fpNeed(t) {                                                   // the day's 1-minute packet is not on the phone: fetch it (not too often)
+  const k = dKey(t); if (dayP[k] || (fpLoadT[k] && Date.now() - fpLoadT[k] < 8000) || dList.indexOf(k) < 0) return;
+  fpLoadT[k] = Date.now(); loadDay(k).then(() => { fpGen++; fpCard(); fpPaint(); });
+}
+function fpFresh() {                                                   // M5 / M15 of now from the light packet: today's 1-minute packet again every minute
+  if (!fpOn || !run || !run.live || run.src !== "m5" || !dList.length) return;
+  const k = dList[dList.length - 1], p = dayC[k]; if (!p || dayP[k]) return;
+  const lastT = p.C && p.C.length ? p.C[p.C.length - 1].t : 0; if (p.C && m1L.length && m1L[0].t <= lastT + 60) return;   // the live candles carry on from the packet: nothing to fetch
+  if ((p.C && Date.now() - p.got > 60000) || (p.bad && Date.now() - p.got > 15000)) loadDay(k).then(() => { fpGen++; fpCard(); fpPaint(); });
+}
+const fpPaint = () => { if (fpReq) { try { fpReq(); } catch (e) {} } };
+const fpN = (x) => { const v = Math.round(x), a = Math.abs(v); return a >= 10000 ? (v / 1000).toFixed(a >= 100000 ? 0 : 1) + "k" : String(v); };
+const fpSN = (x) => { const v = Math.round(x); return (v > 0 ? "+" : "") + fpN(v); };
+const fpP = (p) => fmt(p, 2);
+// the row size on the screen: the card's row size, made 2, 4, 5, 10 ... times bigger until a row is px screen dots high
+function fpMul(s0, ppx, px) { for (const m of [1, 2, 4, 5, 10, 20, 40, 50, 100, 200, 500]) if (ppx * s0 * m / 1000 >= px) return s0 * m; return s0 * 1000; }
+// the candles hide while the footprint draws its own (thin candles beside the rows); the price line stays
+function fpSer() {
+  if (!lw) return;
+  const hide = !!(fpOn && run && run.B.length >= 3 && run.acc === cur && fpMode(lw.chart.timeScale().options().barSpacing) >= 1);
+  if (!!lw.fpHide === hide) return;
+  lw.fpHide = hide; const T0 = "rgba(0,0,0,0)";
+  lw.ser.applyOptions(hide ? { upColor: T0, downColor: T0, wickUpColor: T0, wickDownColor: T0, priceLineColor: lw.col.sec } : { upColor: UPC, downColor: DNC, wickUpColor: UPC, wickDownColor: DNC, priceLineColor: "" });
+}
+// the stacked imbalance zones (3+ imbalance rows in a row: a band until price trades through it) and the naked POC lines (until price
+// comes back to the POC), from the candles on the screen and 300 before them
+function fpMarks(v, step, s0, ra) {
+  const B = run.B, i0 = Math.max(0, Math.floor((v[0] - 300) / 50) * 50), i1 = v[1];
+  const key = i0 + ":" + i1 + ":" + B.length + ":" + step + ":" + s0 + ":" + ra + ":" + fpGen + ":" + fpO.zones + fpO.npoc + ":" + B[B.length - 1].h + ":" + B[B.length - 1].l;
+  if (fpMC && fpMC.key === key) return fpMC;
+  const Z = [], P = [];
+  for (let i = i0; i <= i1; i++) {
+    const e = fpBar(B[i].t, step); if (!e.F) continue;
+    const R = fpRw(e, s0), S = fpSt(e, s0, ra);
+    if (fpO.zones) for (const q of S.st) {
+      const lo = (R.r0 + q[0]) * s0 / 1000, hi = (R.r0 + q[1] + 1) * s0 / 1000; let end = -1;
+      for (let j = i + 1; j < B.length && j <= i + 3000; j++) if (q[2] > 0 ? B[j].l < lo : B[j].h > hi) { end = j; break; }
+      Z.push({ i: i, end: end, lo: lo, hi: hi, side: q[2] });
+    }
+    if (fpO.npoc) {
+      const p = (R.r0 + S.poc + 0.5) * s0 / 1000; let end = -1;
+      for (let j = i + 1; j < B.length && j <= i + 3000; j++) if (B[j].l <= p && B[j].h >= p) { end = j; break; }
+      P.push({ i: i, end: end, p: p });
+    }
+  }
+  fpMC = { key: key, Z: Z, P: P }; return fpMC;
+}
+// the volume of all candles on the screen together (the profile at the right edge, the SCREEN ladder)
+function fpScreen(v, step) {
+  const key = v[0] + ":" + v[1] + ":" + run.B.length + ":" + step + ":" + fpGen;
+  if (fpPC && fpPC.key === key) return fpPC;
+  const L = []; let lo = Infinity, hi = -Infinity, n = 0, vb = 0, nm = 0;
+  for (let i = v[0]; i <= v[1]; i++) { const e = fpBar(run.B[i].t, step); if (!e.F) { if (e.need) fpNeed(run.B[i].t); continue; } L.push(e.F); n++; vb += e.F.vb; nm += e.F.n; if (e.F.i0 < lo) lo = e.F.i0; if (e.F.i0 + e.F.B.length - 1 > hi) hi = e.F.i0 + e.F.B.length - 1; }
+  if (!L.length) { fpPC = { key: key, F: null }; return fpPC; }
+  const B = new Float64Array(hi - lo + 1), S = new Float64Array(hi - lo + 1);
+  for (const F of L) for (let j = 0; j < F.B.length; j++) { B[F.i0 - lo + j] += F.B[j]; S[F.i0 - lo + j] += F.S[j]; }
+  fpPC = { key: key, F: { i0: lo, B: B, S: S, n: nm, vb: vb }, nc: n, a: v[0], b: v[1] }; return fpPC;
+}
+function fpDrawBack(sc) {                                              // under the candles: zones, naked POC lines, the profile of the screen
+  if (!fpOn || !lw || !run || run.B.length < 3 || run.acc !== cur) return;
+  const v = lwVis(); if (!v) return;
+  const g = sc.context, W = sc.mediaSize.width, H = sc.mediaSize.height, ts = lw.chart.timeScale(), ser = lw.ser, B = run.B, step = run.step, bs = ts.options().barSpacing;
+  const X = (i) => ts.logicalToCoordinate(i), Y = (p) => ser.priceToCoordinate(p), s0 = fpS0();
+  const pr = B[v[1]].c, ya = Y(pr), yb = Y(pr + 1); if (ya == null || yb == null) return;
+  const ppx = Math.abs(ya - yb);
+  g.save();
+  if (step !== 60 && (fpO.zones || fpO.npoc)) {
+    const M = fpMarks(v, step, s0, fpO.ratio);
+    for (const z of M.Z) {
+      const xa = X(z.i), xe = z.end >= 0 ? X(z.end) : null; if (xa == null) continue;
+      const x1 = xa - bs / 2, x2 = z.end >= 0 ? (xe == null ? W : xe + bs / 2) : W; if (x2 < 0 || x1 > W) continue;
+      const yT = Y(z.hi), yB = Y(z.lo); if (yT == null || yB == null || yB < 0 || yT > H) continue;
+      const cl = z.side > 0 ? "46,204,143" : "255,92,92";
+      g.fillStyle = "rgba(" + cl + "," + (z.end < 0 ? 0.1 : 0.055) + ")"; g.fillRect(x1, yT, x2 - x1, Math.max(1, yB - yT));
+      g.fillStyle = "rgba(" + cl + "," + (z.end < 0 ? 0.9 : 0.55) + ")"; g.fillRect(x1, z.side > 0 ? Math.round(yB) - 1 : Math.round(yT), x2 - x1, 1);      // the edge price has to break
+      g.strokeStyle = "rgba(" + cl + ",.45)"; g.lineWidth = 1; g.setLineDash([2, 3]); const ye = Math.round(z.side > 0 ? yT : yB) + 0.5;
+      g.beginPath(); g.moveTo(x1, ye); g.lineTo(x2, ye); g.stroke(); g.setLineDash([]);
+    }
+    g.setLineDash([3, 3]); g.lineWidth = 1; g.strokeStyle = "rgba(240,185,11,.7)";
+    for (const q of M.P) {
+      const xa = X(q.i), y = Y(q.p); if (xa == null || y == null || y < 0 || y > H) continue;
+      const x2 = q.end >= 0 ? X(q.end) : W; if (x2 == null || x2 < 0) continue;
+      g.beginPath(); g.moveTo(xa, Math.round(y) + 0.5); g.lineTo(x2, Math.round(y) + 0.5); g.stroke();
+    }
+    g.setLineDash([]);
+  }
+  if (fpO.prof) {
+    const Q = fpScreen(v, step);
+    if (Q.F) {
+      const rng = (Q.F.B.length * FPG) / 1000; let sp = fpMul(s0, ppx, 2); while (rng / (sp / 1000) > 70) sp *= 2;
+      const R = fpRows(Q.F, sp), S = fpStat(R, 3), maxW = Math.min(110, W * 0.22), mx = S.mx || 1;
+      let yP = null, wP = 0;
+      for (let j = 0; j < R.B.length; j++) {
+        const yT = Y((R.r0 + j + 1) * sp / 1000), yB = Y((R.r0 + j) * sp / 1000); if (yT == null || yB == null || yB < 0 || yT > H) continue;
+        const h = Math.max(1, yB - yT - (yB - yT > 4 ? 1 : 0)), wb = R.B[j] / mx * maxW, ws = R.S[j] / mx * maxW, inV = j >= S.vaL && j <= S.vaH;
+        if (j === S.poc) { g.fillStyle = "rgba(240,185,11,.55)"; g.fillRect(W - wb - ws, yT, wb + ws, h); yP = (yT + yB) / 2; wP = wb + ws; continue; }
+        g.fillStyle = inV ? "rgba(239,83,80,.32)" : "rgba(239,83,80,.14)"; g.fillRect(W - wb - ws, yT, ws, h);
+        g.fillStyle = inV ? "rgba(38,166,154,.36)" : "rgba(38,166,154,.16)"; g.fillRect(W - wb, yT, wb, h);
+      }
+      if (yP != null) {
+        const y = Math.round(yP) + 0.5; g.setLineDash([4, 4]); g.strokeStyle = "rgba(240,185,11,.55)"; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(0, y); g.lineTo(W - wP - 3, y); g.stroke(); g.setLineDash([]);
+        g.font = "700 9px " + LWF; g.textAlign = "right"; g.textBaseline = "bottom"; g.fillStyle = "rgba(240,185,11,.95)";
+        g.fillText("POC " + fpP((R.r0 + S.poc + 0.5) * sp / 1000), W - wP - 5, y - 2);
+      }
+    }
+  }
+  g.restore();
+}
+function fpDrawFront(sc) {                                             // the candles with their rows (zoomed in) or the POC dash (far out), the chosen candle
+  if (!fpOn || !lw || !run || run.B.length < 3 || run.acc !== cur) return;
+  const v = lwVis(); if (!v) return;
+  const g = sc.context, W = sc.mediaSize.width, H = sc.mediaSize.height, ts = lw.chart.timeScale(), ser = lw.ser, B = run.B, step = run.step, bs = ts.options().barSpacing, c = lw.col;
+  const X = (i) => ts.logicalToCoordinate(i), Y = (p) => ser.priceToCoordinate(p), s0 = fpS0(), md = fpMode(bs), m1 = step === 60, ra = fpO.ratio;
+  const pr = B[v[1]].c, ya = Y(pr), yb = Y(pr + 1); if (ya == null || yb == null) return;
+  const ppx = Math.abs(ya - yb), a0 = Math.max(0, v[0] - 1), b0 = Math.min(B.length - 1, v[1] + 1);
+  g.save(); g.textBaseline = "middle";
+  if (md === 0) {                                                      // far out: a short yellow dash at the POC of every candle
+    if (bs >= 3) { g.fillStyle = AMBC;
+      for (let i = a0; i <= b0; i++) { const e = fpBar(B[i].t, step); if (!e.F) { if (e.need) fpNeed(B[i].t); continue; }
+        const R = fpRw(e, s0), S = fpSt(e, s0, ra), x = X(i), y = Y((R.r0 + S.poc + 0.5) * s0 / 1000); if (x == null || y == null) continue;
+        const w = Math.max(2, bs * 0.8); g.fillRect(x - w / 2, Math.round(y) - 1, w, 2); } }
+  } else {
+    const sd = fpMul(s0, ppx, md === 2 ? 13 : 3), L = []; let vmx = 0;
+    for (let i = a0; i <= b0; i++) {
+      const e = fpBar(B[i].t, step); if (!e.F) { if (e.need) fpNeed(B[i].t); L.push(null); continue; }
+      const R = fpRw(e, sd), S = fpSt(e, sd, ra); if (S.mx > vmx) vmx = S.mx; L.push([R, S]);
+    }
+    vmx = vmx || 1;
+    // the numbers: one size for the whole picture, as big as the longest one allows (rows 9+ dots high, up to 11 px); 0 = no numbers
+    let fs = 0, sep = " x ", wD = 0, wS = 0;
+    if (md === 2) {
+      let mc = 0; for (const q of L) if (q) for (let j = 0; j < q[0].B.length; j++) { const bv = q[0].B[j], sv = q[0].S[j];
+        const k = fpO.view === "sb" ? fpN(sv).length + fpN(bv).length : (fpO.view === "d" ? fpSN(Math.round(bv) - Math.round(sv)) : fpN(bv + sv)).length; if (k > mc) mc = k; }
+      const cw0 = bs * 0.92 - Math.max(2, Math.min(6, bs * 0.14)) - 4, hmax = Math.min(11, ppx * sd / 1000 - 2);
+      for (const sp of fpO.view === "sb" ? [" x ", "x"] : [""]) { const f = Math.floor(Math.min(hmax, cw0 / ((mc + sp.length) * 0.62))); if (f >= 7) { fs = f; sep = sp; break; } }
+      if (fs) { g.font = "800 " + fs + "px " + LWF; wD = g.measureText("0").width; g.font = "600 " + fs + "px " + LWF; wS = g.measureText(sep).width; }
+    }
+    const F1 = "600 " + fs + "px " + LWF, F2 = "800 " + fs + "px " + LWF;
+    for (let i = a0; i <= b0; i++) {
+      const x = X(i), b = B[i]; if (x == null) continue;
+      const xl = x - bs * 0.46, xr = x + bs * 0.46, cw = Math.max(2, Math.min(6, bs * 0.14)), up = b.c >= b.o, col = up ? UPC : DNC;
+      const yH = Y(b.h), yL = Y(b.l), yO = Y(b.o), yC = Y(b.c); if (yH == null || yL == null || yO == null || yC == null) continue;
+      g.fillStyle = col; g.fillRect(Math.round(xl + cw / 2 - 0.5), yH, 1, Math.max(1, yL - yH));                     // the thin candle at the left
+      g.fillRect(xl, Math.min(yO, yC), cw, Math.max(1, Math.abs(yC - yO)));
+      const q = L[i - a0]; if (!q) continue;
+      const R = q[0], S = q[1], x1 = xl + cw + 1.5, x2 = xr, cwid = x2 - x1; if (cwid < 2) continue;
+      for (let j = 0; j < R.B.length; j++) {
+        const yT = Y((R.r0 + j + 1) * sd / 1000), yB = Y((R.r0 + j) * sd / 1000); if (yT == null || yB == null || yB < -2 || yT > H + 2) continue;
+        const bv = R.B[j], sv = R.S[j], tv = bv + sv, h = Math.max(1, yB - yT - (yB - yT >= 6 ? 1 : 0)), a = 0.1 + 0.6 * Math.pow(tv / vmx, 0.75), qd = tv > 0 ? (bv - sv) / tv : 0;
+        g.fillStyle = fpO.view === "v" ? "rgba(79,140,255," + a + ")" : qd > 0.12 ? "rgba(38,166,154," + a + ")" : qd < -0.12 ? "rgba(239,83,80," + a + ")" : "rgba(128,144,168," + a + ")";
+        g.fillRect(x1, yT, cwid, h);
+        if (!m1 && md === 1) {                                         // the rows only: a bright edge marks an imbalance (BUY right, SELL left)
+          if (S.ib[j]) { g.fillStyle = "#2ECC8F"; g.fillRect(x2 - 2, yT, 2, h); }
+          if (S.is[j]) { g.fillStyle = "#FF5C5C"; g.fillRect(x1, yT, 2, h); }
+        }
+        if (fs && h >= 9) {                                             // the numbers (tabular digits: every digit as wide as a 0)
+          const ym = yT + h / 2 + 0.5, ib = !m1 && S.ib[j], is = !m1 && S.is[j]; g.textAlign = "left";
+          if (fpO.view === "sb") {
+            const ts1 = fpN(sv), ts2 = fpN(bv), w1 = ts1.length * wD, w2 = ts2.length * wD; let xx = x1 + (cwid - (w1 + wS + w2)) / 2;
+            g.font = is ? F2 : F1; g.fillStyle = is ? "#FF5C5C" : c.txt; g.fillText(ts1, xx, ym); xx += w1;
+            g.font = F1; g.fillStyle = c.mut; g.fillText(sep, xx, ym); xx += wS;
+            g.font = ib ? F2 : F1; g.fillStyle = ib ? "#2ECC8F" : c.txt; g.fillText(ts2, xx, ym);
+          } else {
+            const dd = Math.round(bv) - Math.round(sv), t = fpO.view === "d" ? fpSN(dd) : fpN(tv); g.font = ib || is ? F2 : F1; g.textAlign = "center";
+            g.fillStyle = fpO.view === "d" ? (dd > 0 ? "#2ECC8F" : dd < 0 ? "#FF5C5C" : c.txt) : ib ? "#2ECC8F" : is ? "#FF5C5C" : c.txt; g.fillText(t, x1 + cwid / 2, ym);
+          }
+        }
+      }
+      { const yT = Y((R.r0 + S.poc + 1) * sd / 1000), yB = Y((R.r0 + S.poc) * sd / 1000);   // the POC: a yellow frame
+        if (yT != null && yB != null) { g.strokeStyle = AMBC; g.lineWidth = 1.2; g.strokeRect(x1 + 0.6, yT + 0.6, cwid - 1.2, Math.max(1, yB - yT - 1.2)); } }
+      if (fpO.dlt && bs >= 20) {                                       // the delta of the candle under it
+        const t = fpSN(S.dl); g.font = "700 9px " + LWF;
+        const yR = Y(R.r0 * sd / 1000), yD = Math.max(yL, yR == null ? yL : yR) + 8;
+        if (g.measureText(t).width <= bs - 2) { g.textAlign = "center"; g.fillStyle = S.dl >= 0.5 ? "#2ECC8F" : S.dl <= -0.5 ? "#FF5C5C" : c.mut; g.fillText(t, x, yD); }
+      }
+    }
+  }
+  if (fpO.mode === "c") {                                              // the candle of the card: a dashed frame
+    const i = fpPick();
+    if (i >= a0 && i <= b0) { const x = X(i), yH = Y(B[i].h), yL = Y(B[i].l);
+      if (x != null && yH != null && yL != null) { g.setLineDash([3, 3]); g.strokeStyle = c.acc; g.lineWidth = 1; g.strokeRect(Math.round(x - bs / 2) + 0.5, Math.round(yH) - 3.5, Math.max(3, Math.round(bs) - 1), Math.round(yL - yH) + 7); g.setLineDash([]); } }
+  }
+  g.restore();
+}
+const fpRenB = { draw(target) { try { target.useMediaCoordinateSpace(fpDrawBack); } catch (e) {} } }, fpRenF = { draw(target) { try { target.useMediaCoordinateSpace(fpDrawFront); } catch (e) {} } };
+const fpPV = [{ zOrder() { return "bottom"; }, renderer() { return fpRenB; } }, { zOrder() { return "normal"; }, renderer() { return fpRenF; } }], fpPV0 = [];
+const fpPrim = { attached(q) { fpReq = q.requestUpdate; }, detached() { fpReq = null; }, updateAllViews() {}, paneViews() { return fpOn ? fpPV : fpPV0; } };
+// the candle of the card: the one he tapped, or the newest (LIVE) / the last one on the screen
+function fpPick() {
+  if (!run || run.B.length < 3) return -1;
+  const B = run.B, v = lwVis();
+  if (fpFol || !fpSel) return run.live && !cEnd ? B.length - 1 : v ? v[1] : B.length - 1;
+  const i = bIdx(B, Math.floor(fpSel / run.step) * run.step); return i < 0 ? 0 : i;
+}
+function fpTap(p) {                                                    // a tap on a candle chooses it for the card
+  if (!fpOn || !lw || !run || run.B.length < 3) return;
+  let l = p ? p.logical : null; if (l == null && p && p.point) l = lw.chart.timeScale().coordinateToLogical(p.point.x); if (l == null) return;
+  const i = Math.round(l); if (i < 0 || i >= run.B.length) return;
+  fpSel = run.B[i].t; fpFol = run.live && !cEnd && i === run.B.length - 1;
+  if (fpO.mode !== "c") { fpO.mode = "c"; LS.set("zt.fpo", fpO); }
+  fpCard(); fpPaint();
+}
+function fpNav(a) {
+  if (a === "set") { fpSettings(); return; }
+  if (a === "c" || a === "s") { fpO.mode = a; LS.set("zt.fpo", fpO); fpCard(); fpPaint(); return; }
+  if (a === "live") { fpFol = true; fpSel = 0; if (fpO.mode !== "c") { fpO.mode = "c"; LS.set("zt.fpo", fpO); } if (cEnd) chartGo("now", 0); fpCard(); fpPaint(); return; }
+  if (!run || run.B.length < 3) return;
+  const B = run.B, i = fpPick(), j = Math.max(0, Math.min(B.length - 1, i + (a === "next" ? 1 : -1)));
+  fpSel = B[j].t; fpFol = run.live && !cEnd && j === B.length - 1;
+  if (fpO.mode !== "c") { fpO.mode = "c"; LS.set("zt.fpo", fpO); }
+  const v = lwVis(); if (v && (j < v[0] || j > v[1])) lwShow(B[j].t, 0.6, false);
+  fpCard(); fpPaint();
+}
+function fpSettings() {
+  const sel = (id, cur, L) => '<select id="' + id + '">' + L.map((x) => '<option value="' + x[0] + '"' + (String(x[0]) === String(cur) ? " selected" : "") + ">" + x[1] + "</option>").join("") + "</select>";
+  const f = (lbl, ctl) => "<label>" + lbl + ctl + "</label>";
+  dialog('<h3>FOOTPRINT</h3><p>An <b>estimate</b>: XAUUSDm has no real buy / sell volume. Every 1-minute candle is walked open &ndash; low &ndash; high &ndash; close (up candle) or open &ndash; high &ndash; low &ndash; close (down candle); its MT5 tick volume is spread along the walk; up = BUY, down = SELL.</p><div class="sng">' +
+    f("Row size", sel("fp_row", fpO.row, [[0, "Auto: M1 0.25 &middot; M5 0.50 &middot; M15 1.00"]].concat([0.1, 0.25, 0.5, 1, 2, 5].map((x) => [x, x.toFixed(2)])))) +
+    f("Numbers in the rows", sel("fp_view", fpO.view, [["sb", "SELL x BUY"], ["d", "DELTA (BUY - SELL)"], ["v", "VOLUME"]])) +
+    f("Imbalance (M5 / M15)", sel("fp_ratio", fpO.ratio, [[2, "2 x"], [2.5, "2.5 x"], [3, "3 x"], [4, "4 x"]])) +
+    f("Profile of the screen", sel("fp_prof", fpO.prof, [[1, "on"], [0, "off"]])) +
+    f("Stacked imbalance zones", sel("fp_zones", fpO.zones, [[1, "on"], [0, "off"]])) +
+    f("Naked POC lines", sel("fp_npoc", fpO.npoc, [[0, "off"], [1, "on"]])) +
+    f("Delta under the candles", sel("fp_dlt", fpO.dlt, [[1, "on"], [0, "off"]])) +
+    '</div><div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">' + T("save") + "</button></div>",
+    () => ({ row: +$("fp_row").value, view: $("fp_view").value, ratio: +$("fp_ratio").value, prof: +$("fp_prof").value, zones: +$("fp_zones").value, npoc: +$("fp_npoc").value, dlt: +$("fp_dlt").value })).then((v) => {
+      if (!v) return;
+      fpO = fpFix(Object.assign({}, fpO, v)); LS.set("zt.fpo", fpO); fpMC = null; fpPC = null; render(); fpPaint();
+    });
+}
+// THE FOOTPRINT CARD under the chart (only in the normal view): the ladder of one candle or of the screen
+function fpCard() { if ($("vfp")) put("vfp", fpOn && cShow && !cFull ? fpCardH() : ""); }
+function fpCardH() {
+  const nav = (a, tx, on, cls) => '<button class="zr' + (on ? " on" : "") + (cls ? " " + cls : "") + '" data-fpn="' + a + '">' + tx + "</button>";
+  const scr = fpO.mode === "s", top = '<div class="fph"><b>FOOTPRINT</b><em>est.</em><span class="fpw">' + (scr ? "SCREEN" : "CANDLE") + " &middot; M" + cTf + "</span></div>" +
+    '<div class="fpn">' + nav("prev", "&#9664;", false) + nav("next", "&#9654;", false) + nav("live", "LIVE", !scr && fpFol && !cEnd) + nav("c", "CANDLE", !scr) + nav("s", "SCREEN", scr) + nav("set", "&#9881;", false, "fpg") + "</div>";
+  const note = (x) => '<div class="fpc">' + top + '<p class="fpx">' + x + "</p></div>";
+  if (!run || run.B.length < 3 || run.acc !== cur || run.step !== cStep()) return note("Waiting for the candles.");
+  const step = run.step, s0 = fpS0(), m1 = step === 60; let F = null, title = "", liveC = false, nbar = 1;
+  if (scr) {
+    const v = lwVis(); if (!v) return note("Waiting for the candles.");
+    const Q = fpScreen(v, step); F = Q.F; nbar = Q.nc || 0;
+    title = dayTx(run.B[v[0]].t) + " " + hm(run.B[v[0]].t) + " &ndash; " + (dKey(run.B[v[0]].t) !== dKey(run.B[v[1]].t) ? dayTx(run.B[v[1]].t) + " " : "") + hm(run.B[v[1]].t + step) + " &middot; " + N(nbar) + " candles";
+    if (!F) return note("Loading the 1-minute candles of the screen...");
+  } else {
+    const i = fpPick(); if (i < 0) return note("Waiting for the candles.");
+    const b = run.B[i], e = fpBar(b.t, step); F = e.F; liveC = run.live && !cEnd && i === run.B.length - 1;
+    title = dayTx(b.t) + " " + hm(b.t) + (liveC ? ' &middot; <b class="up">forming</b>' : "");
+    if (!F) { if (e.need) fpNeed(b.t); return note(title + "<br>" + (e.need ? "Loading the 1-minute candles of this day..." : "No 1-minute candles for this candle.")); }
+  }
+  let sd = s0; while (true) { const R0 = fpRows(F, sd); if (R0.B.length <= 32 || sd >= 100000) break; sd *= 2; }
+  const R = fpRows(F, sd), S = fpStat(R, fpO.ratio), n = R.B.length, mxS = Math.max(...R.S, 1e-9), mxB = Math.max(...R.B, 1e-9), useImb = !m1 && !scr;
+  const bid = liveC && pxOk() ? num(px.b) : liveC ? run.B[run.B.length - 1].c : 0, nowR = bid > 0 ? Math.floor(Math.round(bid * 1000) / sd) - R.r0 : -1;
+  const pct = S.tot > 0 ? Math.round(100 * S.dl / S.tot) : 0;
+  let h = '<div class="fpc">' + top + '<div class="fpw2">' + title + "</div>" +
+    '<div class="fpk"><div><span>VOLUME</span><b>' + N(fmt(Math.round(S.tot), 0)) + '</b></div><div><span>DELTA</span><b class="' + (S.dl >= 0.5 ? "up" : S.dl <= -0.5 ? "dn" : "") + '">' + N((S.dl >= 0.5 ? "+" : "") + fmt(Math.round(S.dl), 0)) + " <small>" + (pct > 0 ? "+" : "") + pct + "%</small></b></div>" +
+    "<div><span>POC</span><b>" + N(fpP((R.r0 + S.poc) * sd / 1000)) + '</b></div><div class="fpva"><span>VALUE AREA &middot; 70% of the volume</span><b>' + N(fpP((R.r0 + S.vaL) * sd / 1000)) + " &ndash; " + N(fpP((R.r0 + S.vaH + 1) * sd / 1000)) + "</b></div></div>" +
+    '<div class="fpt"><div class="fpr fpH"><span class="fs">SELL</span><span class="fpp">PRICE</span><span class="fb">BUY</span><span class="fd">&Delta;</span></div>';
+  for (let j = n - 1; j >= 0; j--) {
+    const bv = R.B[j], sv = R.S[j], d = Math.round(bv) - Math.round(sv), cls = (j === S.poc ? " fpP" : "") + (j < S.vaL || j > S.vaH ? " fpo" : "") + (j === nowR ? " fpNow" : "");
+    h += '<div class="fpr' + cls + '"><span class="fs' + (useImb && S.is[j] ? " fpI" : "") + '"><i style="width:' + Math.round(100 * sv / mxS) + '%"></i><b>' + fpN(sv) + "</b></span>" +
+      '<span class="fpp">' + fpP((R.r0 + j) * sd / 1000) + "</span>" +
+      '<span class="fb' + (useImb && S.ib[j] ? " fpI" : "") + '"><i style="width:' + Math.round(100 * bv / mxB) + '%"></i><b>' + fpN(bv) + "</b></span>" +
+      '<span class="fd ' + (d >= 0.5 ? "up" : d <= -0.5 ? "dn" : "mut") + '">' + fpSN(d) + "</span></div>";
+  }
+  h += "</div>";
+  const st = useImb && S.st.length ? S.st.map((q) => (q[2] > 0 ? "BUY " : "SELL ") + fpP((R.r0 + q[0]) * sd / 1000) + "&ndash;" + fpP((R.r0 + q[1] + 1) * sd / 1000)).join(", ") : "";
+  h += '<p class="fpx">Rows of ' + fpP(sd / 1000) + (sd !== s0 ? " (joined so the ladder fits)" : "") + " &middot; yellow = POC &middot; shaded prices = value area (70%)" +
+    (useImb ? " &middot; bold = imbalance " + fpO.ratio + "x (diagonal)" + (st ? " &middot; stacked: " + st : "") : m1 ? " &middot; M1: one minute&rsquo;s walk only - imbalances need M5 / M15" : "") +
+    (F.vb < F.n ? '<br><b class="am">' + N(F.n - F.vb) + " of " + N(F.n) + " minutes have no tick volume (EA before v1.25): each counts 1.</b>" : "") +
+    "<br>Estimate from the 1-minute candles and the MT5 tick volume &ndash; not real buy / sell volume." + (scr ? "" : " Tap a candle on the chart to see its footprint.") + "</p></div>";
+  return h;
+}
 //--- the engine itself ----------------------------------------------------------------------------------------------------------------
 function lwCols() {
   const cs = getComputedStyle(document.documentElement), col = (n, d) => (cs.getPropertyValue(n) || "").trim() || d;
@@ -2197,7 +2660,8 @@ function lwInit() {
     priceLineWidth: 1, priceLineStyle: 1, priceFormat: { type: "price", precision: 2, minMove: 0.01 } });
   lw = { chart: chart, ser: ser, el: el, colKey: JSON.stringify(c), col: c, rt: 0 };
   lwLogo(); try { new MutationObserver(lwLogo).observe(el, { childList: true, subtree: true }); } catch (e) {}
-  ser.attachPrimitive(lwPrim);
+  ser.attachPrimitive(fpPrim); ser.attachPrimitive(lwPrim);                // v56: the footprint first (under the arrows, the names and the snake)
+  chart.subscribeClick((p) => { try { fpTap(p); } catch (e) {} });          // v56: a tap on a candle = its footprint in the card
   chart.timeScale().subscribeVisibleLogicalRangeChange(lwRange);
   chart.timeScale().subscribeSizeChange(() => { const q = lwPend; lwPend = null; if (q && run && run.B.length) lwGoto(q.t, q.f, q.after, q.bs); lwPs(); });
   // a double tap on the candles: back to normal (the height of the candles by itself again, the normal width)
@@ -2221,6 +2685,7 @@ function lwHead() {
   h += liveV ? '<span class="' + (fresh ? "hu" : "hs") + '">LIVE</span>' : '<span class="ha">' + dayTx(cEnd - 1) + "</span>";
   if (liveV && !fresh) h += '<span class="hs">EA offline</span>';
   if (runBusy) h += '<span class="hs">loading...</span>';
+  if (fpOn) h += '<span class="ha">FP est.</span>';                    // v56: the footprint is an estimate
   const ab = allBar(), abT = ab.cb + ab.cs;
   if (abT > 0) { const pb = Math.round(100 * ab.cb / abT); h += '<b class="' + (pb >= 50 ? "hb" : "hr") + '">' + (pb >= 50 ? "BUY " + pb + "%" : "SELL " + (100 - pb) + "%") + "</b>"; }
   if (lwHd !== h) { lwHd = h; e.innerHTML = h; }
@@ -2272,7 +2737,7 @@ function vLine() {
   const B = (attr, val, tx, on, dis) => '<button class="zr' + (on ? " on" : "") + '" ' + attr + '="' + val + '"' + (dis ? " disabled" : "") + ">" + tx + "</button>";
   return '<div class="zline">' +
     (cShow ? [["1", "M1"], ["5", "M5"], ["15", "M15"]].map((x) => B("data-ct", x[0], x[1], cTf === x[0], false)).join("") +
-      B("data-cg", "pz", "&#9664;Z", false, false) + B("data-cg", "back", "&#9664;", false, false) + B("data-cg", "now", "NOW", !cEnd, false) + B("data-cg", "fwd", "&#9654;", false, !cEnd) + B("data-cg", "nz", "Z&#9654;", false, false) : "") +
+      B("data-cg", "pz", "&#9664;Z", false, false) + B("data-cg", "back", "&#9664;", false, false) + B("data-cg", "now", "NOW", !cEnd, false) + B("data-cg", "fwd", "&#9654;", false, !cEnd) + B("data-cg", "nz", "Z&#9654;", false, false) + '<button class="zr zfp' + (fpOn ? " on" : "") + '" data-fp="1">FP</button>' : "") +
     '<button class="zr zcb' + (cShow ? " on" : "") + '" data-cs="1">' + (cShow ? "<i></i>CHART" : "CHART OFF &middot; press to show the chart") + "</button>" +
     '<button class="zr zgb" data-set="1" aria-label="settings">&#9881;</button></div>';
 }
@@ -2290,8 +2755,8 @@ function chartCard() {
   const vc = $("vc"); if (!vc) return;
   if (!$("zcard")) {
     vc.innerHTML = '<div class="card zc ztop" id="zcard"><div class="zcw" id="zcw"><div id="zlw" class="zlw"></div><div id="zhd" class="zhd"></div><div id="zmsg" class="zmsg" style="display:none"></div><div id="zps" class="zps"></div>' +
-      '<button class="zfs" data-cf="1" aria-label="full screen"></button></div><div id="vcl"></div><div id="vcr"></div></div>';
-    delete last.vcl; delete last.vcr; lwHd = ""; lwMs = "";
+      '<button class="zfs" data-cf="1" aria-label="full screen"></button></div><div id="vcl"></div><div id="vfp"></div><div id="vcr"></div></div>';
+    delete last.vcl; delete last.vfp; delete last.vcr; lwHd = ""; lwMs = "";
     if (lwEl) { const ph = $("zlw"); ph.parentNode.replaceChild(lwEl, ph); } else lwEl = $("zlw");                    // the engine's own element lives on
     psBind($("zps"));
   }
@@ -2300,7 +2765,7 @@ function chartCard() {
   if ((w.style.display === "none") !== !cShow) w.style.display = cShow ? "" : "none";
   const hpx = full ? "" : chartH() + "px"; if (w.style.height !== hpx) w.style.height = hpx;
   const ic = full ? "x" : "s"; if (fs.getAttribute("data-ic") !== ic) { fs.setAttribute("data-ic", ic); fs.innerHTML = full ? ICO_FX : ICO_FS; }
-  put("vcl", vLine()); put("vcr", cShow && !full ? vUnder() : "");
+  put("vcl", vLine()); fpCard(); put("vcr", cShow && !full ? vUnder() : "");
 }
 // the height of the chart: 70% of the phone's screen, like the chart of a trading app. Worked out from the size of the screen (not of the window,
 // which changes while the page is scrolled); it always fits into the window together with the line of buttons. Full screen: all the room there is.
@@ -2311,7 +2776,7 @@ function chartH() {
 function drawChart() {
   if (!$("zcw") || !cShow) return;
   lwInit(); if (!lw) { lwMsg(); return; }
-  lwTheme(); lwNeed(); lwLive(); lwFresh(); lwHead(); lwMsg(); lwPs(); lwView(); lwPaint();
+  lwTheme(); lwNeed(); lwLive(); lwFresh(); lwHead(); lwMsg(); lwPs(); lwView(); lwPaint(); fpSer(); fpFresh(); fpCard();
 }
 // the chart goes to a zone as soon as the step before it has finished (M5 -> M15 -> M1 pressed quickly must not lose the zone)
 function jumpSoon(t) { if (cBusy || runBusy) { setTimeout(() => { if (zFocus === t) jumpSoon(t); }, 120); return; } chartGo("jump", t); }
@@ -2545,8 +3010,8 @@ function render() {
   $("livetx").innerHTML = !ready() ? "" : s ? (on ? T("ago", { s: N(Math.max(0, Math.round((Date.now() - num(s.t)) / 1000))) }) : T("off")) : (conn.tried ? T("never") : T("conn"));
   let er = "";
   if (!ready()) er = '<div class="err">' + T("e_cfg") + "</div>"; else if (conn.err) er = '<div class="err">' + T(conn.err) + "</div>";
-  if (!$("vSB")) { $("view").innerHTML = '<div id="vc"></div><div id="ve"></div><div id="v0"></div><div id="vIT"></div><div id="vSB"></div><div id="v5"></div><div id="vS"></div><div id="v1"></div><div id="v4"></div><div id="v6"></div><div id="v7"></div>'; last = {}; }
-  chartCard(); put("ve", er); const B = barsOf(); put("v5", B.r); put("v0", B.z); put("vIT", B.t); put("vSB", ""); put("vS", B.m + B.s); put("v1", B.u); put("v4", B.o); put("v6", B.c); put("v7", vFoot()); drawChart(); tick(); beams();   // v42: the bars; v43: their light
+  if (!$("vSB")) { $("view").innerHTML = '<div id="vc"></div><div id="ve"></div><div id="v0"></div><div id="vIT"></div><div id="vSB"></div><div id="v5"></div><div id="vS"></div><div id="v1"></div><div id="vX"></div><div id="v4"></div><div id="v6"></div><div id="v7"></div>'; last = {}; }
+  chartCard(); put("ve", er); const B = barsOf(); put("v5", B.r); put("v0", B.z); put("vIT", B.t); put("vSB", ""); put("vS", B.m + B.s); put("v1", B.u); put("vX", B.x); put("v4", B.o); put("v6", B.c); put("v7", vFoot()); try { mgUpd(); loUpd(); } catch (e) {} fitKpi(); drawChart(); tick(); beams();   // v42: the bars; v43: their light
 }
 window.addEventListener("resize", () => { chartCard(); drawChart(); beams(); });
 //--- dialogs ------------------------------------------------------------------------------------------------------------------
@@ -2665,12 +3130,8 @@ function mgNow() {
   look(st()); for (const k of ORDER) look((ov[k] || {}).st);
   return best;
 }
-function mgUpd() {
-  const b = $("mgbar"); if (!b) return;
-  if (!ready() || !st()) { b.hidden = true; return; }
-  const m = mgNow(); b.hidden = false;
-  $("mgtx").textContent = m == null ? "needs Zone All-In EA v1.26" : (MGN[m] || "?");
-}
+function mgTxt() { const m = mgNow(); return m == null ? "needs Zone All-In EA v1.26" : (MGN[m] || "?"); }
+function mgUpd() { const b = $("mgtx"); if (!b) return; const t = mgTxt(); if (b.textContent !== t) b.textContent = t; }
 async function mgAsk() {
   const s = st(); if (!s || busy) return;
   const m = mgNow();
@@ -2687,7 +3148,6 @@ async function mgAsk() {
   await send("manage", String(v));
   tOv = 0;
 }
-$("mgbar").addEventListener("click", mgAsk);
 setInterval(mgUpd, 1000);
 //--- v53: LOT FOR ALL SYSTEMS (EA v1.27: input InpLotAll and the phone command "lotall"; every system's status has its lot) ---------
 function loNow() {
@@ -2700,12 +3160,8 @@ function loNow() {
   const mn = Math.min(...L), mx = Math.max(...L);
   return { n: L.length, mn: mn, mx: mx, same: mx - mn < 0.005, v127: v127 };
 }
-function loUpd() {
-  const b = $("lobar"); if (!b) return;
-  if (!ready() || !st()) { b.hidden = true; return; }
-  const q = loNow(); b.hidden = false;
-  $("lotx").textContent = !q ? "..." : (q.same ? fmt(q.mn, 2) + " · all " + q.n + " systems" : fmt(q.mn, 2) + " – " + fmt(q.mx, 2) + " · not the same");
-}
+function loTxt() { const q = loNow(); return !q ? "..." : (q.same ? fmt(q.mn, 2) + " · all " + q.n + " systems" : fmt(q.mn, 2) + " – " + fmt(q.mx, 2) + " · not the same"); }
+function loUpd() { const b = $("lotx"); if (!b) return; const t = loTxt(); if (b.textContent !== t) b.textContent = t; }
 async function loAsk() {
   const s = st(); if (!s || busy) return;
   if (eaNum(s) < 1.27) { toast("This button needs Zone All-In EA v1.27 on the PC."); return; }
@@ -2727,7 +3183,6 @@ async function loAsk() {
   await send("lotall", v);
   tOv = 0;
 }
-$("lobar").addEventListener("click", loAsk);
 setInterval(loUpd, 1000);
 //--- the loop -----------------------------------------------------------------------------------------------------------------
 let tLive = 0, tMark = 0, tAcc = 0, tHist = 0, looping = false;
@@ -2747,7 +3202,10 @@ async function loop() {
 function start() { tLive = tMark = tAcc = tHist = 0; if (ready() && cur) loadChart(); loop(); }
 let tOv = 0;
 document.addEventListener("click", (ev) => {
-  const b = ev.target.closest ? ev.target.closest("[data-cs],[data-ct],[data-cg],[data-ce],[data-cf],[data-set],[data-zp],[data-zm],[data-zs],[data-zr],[data-zj],[data-per],[data-lk],[data-rop],[data-lot],[data-lt],[data-op],[data-cal],[data-cm],[data-rs],[data-za],[data-zv],[data-zy],[data-sg],[data-node],[data-sec],[data-rbo],[data-sto],[data-lto]") : null; if (!b || b.disabled) return;
+  const b = ev.target.closest ? ev.target.closest("[data-cs],[data-ct],[data-cg],[data-ce],[data-cf],[data-set],[data-zp],[data-zm],[data-zs],[data-zr],[data-zj],[data-per],[data-lk],[data-rop],[data-lot],[data-lt],[data-op],[data-cal],[data-cm],[data-rs],[data-za],[data-zv],[data-zy],[data-sg],[data-node],[data-sec],[data-rbo],[data-sto],[data-lto],[data-act],[data-fp],[data-fpn]") : null; if (!b || b.disabled) return;
+  if (b.hasAttribute("data-fp")) { fpOn = !fpOn; LS.set("zt.fp", fpOn ? "1" : "0"); if (fpOn) { fpFol = true; fpSel = 0; } fpSer(); render(); fpPaint(); return; }   // v56: FOOTPRINT on / off
+  if (b.hasAttribute("data-fpn")) { fpNav(b.getAttribute("data-fpn")); return; }
+  if (b.hasAttribute("data-act")) { const a = b.getAttribute("data-act"); if (a === "mg") mgAsk(); else if (a === "lo") loAsk(); return; }   // v55: the two cards and the LOT box
   if (b.hasAttribute("data-rbo")) { rbOpen = !rbOpen; LS.set("zt.rbo", rbOpen ? "1" : "0"); render(); return; }       // v41: SYSTEMS open / closed
   if (b.hasAttribute("data-sto")) { stOpen = !stOpen; LS.set("zt.sto", stOpen ? "1" : "0"); render(); return; }       // v41: SYSTEM TABLE / RULE TABLE
   if (b.hasAttribute("data-lto")) { ltOpen = !ltOpen; LS.set("zt.lto", ltOpen ? "1" : "0"); render(); return; }       // v41: LIVE TABLE
