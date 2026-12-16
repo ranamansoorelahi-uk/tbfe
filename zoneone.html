@@ -182,6 +182,30 @@ header{position:static;padding:0 2px 6px;justify-content:flex-end;gap:6px;z-inde
 .zline .zcb i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4F8CFF;margin-right:4px;vertical-align:1px}
 .zline .zgb{flex:.95 1 0;font-size:15px}
 .zin{padding:3px 12px 10px}
+.ztb{position:absolute;top:6px;right:106px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:rgba(18,25,42,.84);color:var(--txt);display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
+.ztb.on{border-color:#4F8CFF;color:#6EA2FF;background:rgba(79,140,255,.2)}
+html[data-skin="light"] .ztb{background:rgba(255,255,255,.9)}
+.ztp{position:absolute;top:48px;left:6px;right:70px;z-index:3;display:flex;gap:5px;align-items:stretch}
+.ztp[hidden]{display:none}
+.ztp .tps,.ztp .tpb{flex:1 1 0;min-width:0;border-radius:12px;border:1.5px solid;background:rgba(14,19,32,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 4px;min-height:46px;font:inherit}
+.ztp .tps{border-color:#EF5350;color:#FF6B6B}
+.ztp .tpb{border-color:#4F8CFF;color:#6EA2FF}
+.ztp .tps small,.ztp .tpb small{font-size:9.5px;font-weight:800;letter-spacing:.08em;opacity:.9}
+.ztp .tps b,.ztp .tpb b{font-size:clamp(13px,4.3vw,18px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.ztp .tpl{flex:0 0 72px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:2px}
+.ztp .tpl input{width:100%;box-sizing:border-box;text-align:center;font-size:16px;font-weight:800;padding:4px 2px;border-radius:10px;border:1px solid var(--line);background:rgba(14,19,32,.92);color:var(--txt);min-height:30px;font-variant-numeric:tabular-nums}
+.ztp .tpl small{color:var(--sec);font-size:9.5px;text-align:center;white-space:nowrap;overflow:hidden;text-shadow:0 0 3px var(--bg)}
+.ztp .tpl small.dn{color:var(--red)}
+.ztp .tpm{flex:0 0 32px;border-radius:10px;border:1px solid var(--line);background:rgba(14,19,32,.88);color:var(--txt);font-size:11px;padding:0;letter-spacing:-.05em}
+.ztp.off .tps,.ztp.off .tpb{opacity:.45}
+html[data-skin="light"] .ztp .tps,html[data-skin="light"] .ztp .tpb,html[data-skin="light"] .ztp .tpm,html[data-skin="light"] .ztp .tpl input{background:rgba(255,255,255,.92)}
+.tpi{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 0}
+.tpi>span{flex:1;font-size:12.5px;line-height:1.35}
+.tpi>span small{color:var(--sec)}
+.tpi>b{font-size:13px;white-space:nowrap}
+.tpi .btn{flex:0 0 auto;min-height:36px;padding:6px 10px;font-size:12px}
+.btn.tpall{width:100%;margin:8px 0 4px}
+@media (max-width:350px){.ztp{gap:3px;left:4px}.ztp .tpl{flex-basis:62px}.ztp .tpm{flex-basis:26px}}
 .zline .zer{flex:.9 1 0}
 .zline .zer.on{border-color:#00BCD4;color:#00BCD4;background:rgba(0,188,212,.12)}
 .erc{padding:8px 12px 10px;border-top:1px solid var(--line)}
@@ -632,7 +656,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v57.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v58.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -1076,7 +1100,7 @@ function vFoot() {
   const s = st(); if (!s) return "";
   const g = s.sig || [];
   return '<div class="note" style="text-align:center">' + T("f_bal") + " " + N(fmt(s.bal, 2)) + " &middot; " + T("f_eq") + " " + N(fmt(s.eq, 2)) + " " + N(esc(s.cur || "")) + "<br>" +
-    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v57") + "</div>";
+    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v58") + "</div>";
 }
 //--- all the zone sources: state, lot and the last 90 days on this broker (two small requests a source, once a minute) -------
 let ov = {}, ovDone = false;
@@ -2912,6 +2936,244 @@ function erCardH() {
     " BUY / SELL / WAIT are the script&rsquo;s words, not tested here.</p></div>";
   return h;
 }
+//--- v58: MANUAL TRADING with the Zone Manual EA v1.00 (one more chart in MT5). The one-click panel on the chart (SELL | lot | BUY), the
+// manual trades as lines: entry (blue), SL (red), TP (green); the finger drags SL / TP by their labels; x closes. Every order is signed
+// with the control code (as the other phone buttons) and goes through the database place "zm1"; the EA answers in /acc/<acc>/man.json
+// (its trades, bid / ask, the answers). Orders go at the market price when the EA reads them (about 1-3 s after the tap).
+const TP_NODE = "zm1";
+let tpWin = false, tpOn = LS.get("zt.tp", "0") === "1", tpMan = null, tpGot = 0, tpNext = 0, tpMarkT = 0, tpLoading = false, tpReq = null, tpDrag = null, tpHit = [], tpQuick = LS.get("zt.tpq", "0") === "1", tpRight = LS.get("zt.tpr", "0") === "1";
+const tpPend = {}, tpOver = {};
+const tpFresh = () => !!tpMan && typeof tpMan === "object" && Date.now() - tpGot < 20000 && Math.abs(Date.now() - num(tpMan.t)) < 90000;
+function tpSyms() {                                                  // [the symbol of the Zone Manual EA's chart, the symbol of this chart (the main EA's)]
+  let sL = null; try { sL = st() || ORDER.map((k) => (ov[k] || {}).st).find((x) => x); } catch (e) {}
+  return [tpMan && tpMan.sym ? String(tpMan.sym) : "", sL && sL.sym ? String(sL.sym) : ""];
+}
+const tpSymBad = () => { if (!tpFresh()) return false; const s = tpSyms(); return !!(s[0] && s[1] && s[0] !== s[1]); };   // on another symbol: nothing shown, nothing sent
+const tpPos = () => (tpFresh() && !tpSymBad() && Array.isArray(tpMan.pos) ? tpMan.pos.filter((q) => Array.isArray(q) && q.length >= 9 && num(q[0]) > 0) : []);
+const tpPaint = () => { if (tpReq) { try { tpReq(); } catch (e) {} } };
+function tpPx() {                                                     // bid / ask of now: the main EA's price stream (3 a second), else the Manual EA's
+  if (pxOk() && num(px.b) > 0 && num(px.a) > 0) return [num(px.b), num(px.a)];
+  if (tpFresh() && num(tpMan.b) > 0 && num(tpMan.a) > 0) return [num(tpMan.b), num(tpMan.a)];
+  return [0, 0];
+}
+async function tpLoop() {                                             // man.json: every second while the panel is on, every 4 s while manual trades are open
+  if (document.hidden || !ready() || !cur || !cShow || tpLoading) return;
+  const have = tpPos().length > 0, want = tpOn || have, gap = tpOn ? 1000 : have ? 4000 : 30000;
+  if (Date.now() < tpNext) return;
+  tpLoading = true; tpNext = Date.now() + gap;
+  try {
+    if (want && Date.now() - tpMarkT > 20000) { tpMarkT = Date.now(); fetch(baseN(TP_NODE) + "/in/w.json?print=silent", { method: "PUT", body: JSON.stringify(Date.now()), cache: "no-store" }).catch(() => {}); }
+    const acc = cur, r = await getR(TP_NODE, "/acc/" + encodeURIComponent(acc) + "/man.json", 4000);
+    if (acc !== cur) return;
+    if (r[0]) { tpMan = r[1] && typeof r[1] === "object" ? r[1] : null; tpGot = Date.now(); tpAcks(); }
+  } finally { tpLoading = false; tpUpd(); tpPaint(); }
+}
+setInterval(tpLoop, 250);
+// the answers of the EA to the orders this phone sent
+function tpAcks() {
+  const A = tpMan && tpMan.acks && typeof tpMan.acks === "object" ? tpMan.acks : {};
+  for (const id of Object.keys(tpPend)) {
+    const p = tpPend[id], a = A[id];
+    if (a) {
+      const ok = num(a.ok) === 1, msg = String(a.msg || "");
+      if (/wrong control code/.test(msg)) { ccode = ""; LS.del("zt1.cc"); } else if (p.fresh && p.rem) LS.set("zt1.cc", ccode);
+      toast('<b class="' + (ok ? "up" : "dn") + '">' + (ok ? "" : "NOT DONE: ") + esc(msg) + "</b>", ok ? 4000 : 8000);
+      if (p.tk && tpOver[p.tk] && tpOver[p.tk].id === id) delete tpOver[p.tk];
+      delete tpPend[id];
+    } else if (Date.now() - p.t0 > 20000) {
+      toast('<b class="dn">No answer from the Zone Manual EA for ' + esc(p.what) + " (20 s). Is it running on a chart in MT5?</b>", 8000);
+      if (p.tk && tpOver[p.tk] && tpOver[p.tk].id === id) delete tpOver[p.tk];
+      delete tpPend[id];
+    }
+  }
+}
+// one order to the EA (signed like the other phone buttons, with the place "zm1")
+async function tpOrder(op, m, v, what, tk) {
+  if (!tpFresh()) { toast("The Zone Manual EA is not running - put it on a chart in MT5 (it answers in a second when it runs)."); return null; }
+  if (num(tpMan.code) !== 1) { toast("The Zone Manual EA has no control code in its inputs: the phone can only look."); return null; }
+  if (num(tpMan.lock) === 1) { toast("Locked after 5 wrong codes: wait 15 minutes or restart the Zone Manual EA."); return null; }
+  if (tpSymBad()) { const y = tpSyms(); toast("The Zone Manual EA is on a " + esc(y[0]) + " chart, this chart is " + esc(y[1]) + ": put the Zone Manual EA on a " + esc(y[1]) + " chart in MT5. Nothing sent.", 9000); return null; }
+  let rem = true, fresh = false;
+  if (!ccode) { const c = await askCode(); if (!c) return null; ccode = c.code; rem = c.rem; fresh = true; }
+  const id = rid(10), t = String(Date.now()), acc = String(cur), c = { id: id, t: t, acc: acc, op: op, m: String(m), v: String(v) };
+  c.sig = hmacHex(ccode, [TP_NODE + "v1", id, t, acc, op, c.m, c.v].join("|"));
+  let r = { ok: false, status: 0 };
+  try { const x = await fetch(baseN(TP_NODE) + "/in/cmd.json", { method: "POST", body: JSON.stringify(c), cache: "no-store" }); r = { ok: x.ok, status: x.status }; } catch (e) {}
+  if (!r.ok) { toast(r.status === 401 || r.status === 403 ? T("e_ref") : T("nosend")); return null; }
+  tpPend[id] = { t0: Date.now(), what: what, fresh: fresh, rem: rem, tk: tk || 0 };
+  if (tk && tpOver[tk] && !tpOver[tk].id) tpOver[tk].id = id;             // the line waits for this answer
+  tpNext = 0; tpMarkT = 0;                                              // read the answer at once (and tell the EA that the phone is looking)
+  toast(esc(what) + " sent &middot; waiting for the EA...", 20000);
+  return id;
+}
+const tpLotOk = (x) => { const lmin = tpMan && num(tpMan.lmin) > 0 ? num(tpMan.lmin) : 0.01, lmax = tpMan && num(tpMan.lotmax) > 0 ? num(tpMan.lotmax) : 1.0, st = tpMan && num(tpMan.lstep) > 0 ? num(tpMan.lstep) : 0.01;
+  return x !== null && x >= lmin - 1e-9 && x <= lmax + 1e-9 && Math.abs(Math.round(x / st) * st - x) < 1e-6; };
+async function tpTrade(buy) {
+  const el = $("tplot"), x = lotNorm(el ? el.value : "0.01");
+  if (!tpLotOk(x)) { toast("Type a lot from " + fmt(tpMan && num(tpMan.lmin) > 0 ? num(tpMan.lmin) : 0.01, 2) + " to " + fmt(tpMan && num(tpMan.lotmax) > 0 ? num(tpMan.lotmax) : 1, 2) + " (the EA's input InpManMaxLot)."); return; }
+  LS.set("zt.tplot", x.toFixed(2)); if (el) el.value = x.toFixed(2);
+  if (!LS.get("zt.tp1", "")) {
+    const ok = await dialog("<h3>ONE-CLICK TRADING</h3><p>A tap on <b>SELL</b> or <b>BUY</b> sends a <b>real order at once</b> - no second question. The Zone Manual EA opens it at the market price when it reads the order, about 1 to 3 seconds after your tap (not exactly the price on the button). It refuses an order older than its InpManAgeSec, a lot above InpManMaxLot, and a price that moved more than InpManMove.</p><p>Try it on the demo account first.</p>" +
+      '<div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">I UNDERSTAND</button></div>');
+    if (!ok) return;
+    LS.set("zt.tp1", "1");
+  }
+  const P = tpPx(), seen = buy ? P[1] : P[0];
+  if (!(seen > 0)) { toast("No price yet."); return; }
+  await tpOrder(buy ? "mbuy" : "msell", seen.toFixed(3), x.toFixed(2) + "|0|0", (buy ? "BUY " : "SELL ") + x.toFixed(2));
+}
+async function tpClose(q, quick) {
+  const what = (num(q[1]) > 0 ? "BUY " : "SELL ") + fmt(num(q[2]), 2) + (num(q[8]) === 0 ? " (MT5)" : "");
+  if (!quick && !tpQuick) {
+    const ok = await dialog("<h3>CLOSE " + esc(what) + "</h3><p>Opened at <b>" + N(fmt(num(q[3]), 2)) + "</b>, now <b class=\"" + (num(q[6]) >= 0 ? "up" : "dn") + "\">" + (num(q[6]) >= 0 ? "+" : "") + N(fmt(num(q[6]), 2)) + " " + esc(tpMan.cur || "") + "</b>. It closes at the market price.</p>" +
+      '<div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn warn" data-d="ok">CLOSE</button></div>');
+    if (!ok) return;
+  }
+  await tpOrder("mclose", "", String(num(q[0])), "CLOSE " + what, num(q[0]));
+}
+async function tpMenu() {                                             // the ... button: the manual trades as a list, CLOSE ALL, settings, the EA's state
+  const P = tpPos(), M = tpMan || {};
+  const rows = P.map((q, i) => '<div class="tpi"><span class="' + (num(q[1]) > 0 ? "cb" : "cs") + '"><b>' + (num(q[1]) > 0 ? "BUY " : "SELL ") + fmt(num(q[2]), 2) + "</b>" + (num(q[8]) === 0 ? " (MT5)" : "") + " at " + N(fmt(num(q[3]), 2)) +
+    "<br><small>SL " + (num(q[4]) > 0 ? N(fmt(num(q[4]), 2)) : "none") + " &middot; TP " + (num(q[5]) > 0 ? N(fmt(num(q[5]), 2)) : "none") + '</small></span><b class="' + (num(q[6]) >= 0 ? "up" : "dn") + '">' + (num(q[6]) >= 0 ? "+" : "") + N(fmt(num(q[6]), 2)) +
+    '</b><button class="btn warn" data-tpc="' + i + '">CLOSE</button></div>').join("");
+  const st = !tpFresh() ? '<b class="dn">Zone Manual EA: not running (no answer)</b>' : tpSymBad() ? '<b class="dn">The Zone Manual EA is on a ' + esc(tpSyms()[0]) + " chart: put it on a " + esc(tpSyms()[1]) + " chart</b>" : (num(M.net) === 1 ? '<b class="dn">NETTING account: no manual trading</b>' : num(M.algo) !== 1 ? '<b class="dn">Algo Trading is OFF in MT5</b>' : num(M.code) !== 1 ? '<b class="am">no control code in the EA: the phone can only look</b>' : num(M.lock) === 1 ? '<b class="dn">locked (5 wrong codes)</b>' : '<b class="up">Zone Manual EA running</b>') +
+    (tpFresh() ? " &middot; lot " + fmt(num(M.lmin) || 0.01, 2) + " to " + fmt(num(M.lotmax) || 1, 2) : "");
+  const p = dialog("<h3>MANUAL TRADES</h3><p>" + st + "</p>" + (rows || '<p class="small">No manual trade open.</p>') +
+    (P.length ? '<button class="btn warn tpall" data-tpa="1">CLOSE ALL ' + P.length + " MANUAL TRADES</button>" : "") +
+    '<div class="chk"><input type="checkbox" id="tpq"' + (tpQuick ? " checked" : "") + "><span>Close with one tap on the chart's x (no question)</span></div>" +
+    '<div class="chk"><input type="checkbox" id="tpr"' + (tpRight ? " checked" : "") + "><span>Trade labels at the right side (at the left as in MT5 when off)</span></div>" +
+    '<p class="small">Trades of the 100 systems are not shown here and are never closed from this panel.' + (num(M.hand) === 1 ? " Trades opened by hand in MT5 are marked (MT5)." : "") + "</p>" +
+    '<div class="btns"><button class="btn" data-d="no">CLOSE THIS WINDOW</button><button class="btn pri" data-d="ok">HIDE THE PANEL</button></div>', () => "hide");
+  let act = null;
+  $("dlgbox").querySelectorAll("[data-tpc]").forEach((b) => b.addEventListener("click", () => { act = ["one", P[+b.getAttribute("data-tpc")]]; $("dlgbox").querySelector('[data-d="no"]').click(); }));
+  const ab = $("dlgbox").querySelector("[data-tpa]");
+  if (ab) ab.addEventListener("click", () => { act = ["all"]; $("dlgbox").querySelector('[data-d="no"]').click(); });
+  const qb = $("tpq"); if (qb) qb.addEventListener("change", () => { tpQuick = qb.checked; LS.set("zt.tpq", tpQuick ? "1" : "0"); });
+  const rb = $("tpr"); if (rb) rb.addEventListener("change", () => { tpRight = rb.checked; LS.set("zt.tpr", tpRight ? "1" : "0"); tpPaint(); });
+  const v = await p;
+  if (v === "hide") { tpOn = false; LS.set("zt.tp", "0"); tpUpd(); return; }
+  if (act && act[0] === "one") { await tpClose(act[1], false); return; }
+  if (act && act[0] === "all") {
+    const ok = await dialog("<h3>CLOSE ALL MANUAL TRADES</h3><p>" + P.length + " manual trade(s) close at the market price. The trades of the 100 systems stay open.</p>" +
+      '<div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn warn" data-d="ok">CLOSE ALL</button></div>');
+    if (ok) await tpOrder("mclall", "", "0", "CLOSE ALL MANUAL");
+  }
+}
+// the panel on the chart: made once (the lot box keeps the keyboard), then only its numbers change
+function tpUpd() {
+  const box = $("ztp"), tb = document.querySelector("#zcw .ztb"); if (!box) return;
+  if (tb) tb.classList.toggle("on", tpOn);
+  const show = tpOn && cShow; if (box.hidden === show) box.hidden = !show;
+  if (!show) return;
+  if (!box.firstChild) {
+    box.innerHTML = '<button class="tps" data-tp="sell"><small>SELL</small><b id="tpbid">-</b></button><div class="tpl"><input id="tplot" type="text" inputmode="decimal" autocomplete="off" maxlength="6" aria-label="lot"><small id="tpsp"></small></div>' +
+      '<button class="tpb" data-tp="buy"><small>BUY</small><b id="tpask">-</b></button><button class="tpm" data-tp="menu" aria-label="manual trades">&bull;&bull;&bull;</button>';
+    const el = $("tplot"); el.value = String(LS.get("zt.tplot", "") || (tpMan && num(tpMan.lot0) > 0 ? num(tpMan.lot0).toFixed(2) : "0.01"));
+    el.addEventListener("change", () => { const x = lotNorm(el.value); if (x !== null) { el.value = x.toFixed(2); LS.set("zt.tplot", el.value); } });
+    el.addEventListener("focus", () => { try { el.select(); } catch (e) {} });
+  }
+  const P = tpPx(), bad = tpSymBad(), ok = P[0] > 0 && tpFresh() && num(tpMan.code) === 1 && num(tpMan.net) !== 1 && !bad, bt = (id, v) => { const e = $(id); const s = v > 0 ? fmt(v, 2) : "-"; if (e && e.textContent !== s) e.textContent = s; };
+  bt("tpbid", P[0]); bt("tpask", P[1]);
+  const sp = $("tpsp"), stx = !tpFresh() ? "EA not running" : bad ? "EA on " + tpSyms()[0] : num(tpMan.net) === 1 ? "netting acc." : num(tpMan.algo) !== 1 ? "Algo Trading OFF" : P[0] > 0 ? "spread " + fmt(P[1] - P[0], 2) : "";
+  if (sp && sp.textContent !== stx) { sp.textContent = stx; sp.classList.toggle("dn", !ok); }
+  box.classList.toggle("off", !ok);
+}
+// the lines: drawn on top of everything (zOrder top); the labels at the right are the handles for the finger
+const TP_ENT = "#4F8CFF", TP_ENS = "#FF9800", TP_SL = "#FF5252", TP_TP = "#00E676";
+function tpMoney(q, lvl) { const tv = tpMan && num(tpMan.tv) > 0 ? num(tpMan.tv) : 100; return (lvl - num(q[3])) * (num(q[1]) > 0 ? 1 : -1) * num(q[2]) * tv; }
+function tpDrawIt(sc) {
+  tpHit = [];
+  const P = tpPos(); if (!lw || !P.length) return;
+  const g = sc.context, W = sc.mediaSize.width, H = sc.mediaSize.height, Y = (p) => lw.ser.priceToCoordinate(p), cu = tpMan && tpMan.cur ? " " + tpMan.cur : "", LH = 20;
+  const tq = $("ztp"), top = tq && !tq.hidden ? tq.offsetTop + tq.offsetHeight + 3 : 1, L = [];   // labels stay under the panel (a label under it could not be touched)
+  const nS = (sd) => P.filter((x) => (num(x[1]) > 0 ? 1 : -1) === sd).length;   // with 2+ trades an SL / TP label says whose it is (BUY / SELL, the lot when the side has 2+)
+  g.save(); g.textBaseline = "middle";
+  const line = (y, col, dash, w) => { if (y < -1 || y > H + 1) return; g.strokeStyle = col; g.lineWidth = w || 1; g.setLineDash(dash); g.beginPath(); g.moveTo(0, Math.round(y) + 0.5); g.lineTo(W, Math.round(y) + 0.5); g.stroke(); g.setLineDash([]); };
+  for (const q of P) {                                                // 1. the lines: entry (BUY blue, SELL orange), SL red, TP green
+    const tk = num(q[0]), side = num(q[1]) > 0 ? 1 : -1, ov = tpOver[tk] || null, dr = tpDrag && tpDrag.tk === tk ? tpDrag : null;
+    let sl = ov ? ov.sl : num(q[4]), tp = ov ? ov.tp : num(q[5]);
+    if (dr && dr.kind === "sl") sl = dr.p; if (dr && dr.kind === "tp") tp = dr.p;
+    const who = P.length > 1 ? (side > 0 ? "BUY " : "SELL ") + (nS(side) > 1 ? fmt(num(q[2]), 2) + " " : "") : "";
+    const yE = Y(num(q[3])), pl = num(q[6]), nm = (side > 0 ? "BUY " : "SELL ") + fmt(num(q[2]), 2) + (num(q[8]) === 0 ? " (MT5)" : ""), cE = side > 0 ? TP_ENT : TP_ENS;
+    if (yE == null) continue;
+    line(yE, cE, [], 1);
+    for (const k of ["sl", "tp"]) {
+      const lv = k === "sl" ? sl : tp; if (!(lv > 0)) continue; const y = Y(lv); if (y == null) continue;
+      const drag = dr && dr.kind === k, bad = drag && !dr.ok, m = tpMoney(q, lv), col = k === "sl" ? TP_SL : TP_TP;
+      line(y, col, drag ? [] : [6, 4], drag ? 1.5 : 1);
+      L.push({ y: y, kind: k, tk: tk, q: q, col: col, parts: [[(bad ? "\u2716 " : ov && !drag && (k === "sl" ? ov.sl : ov.tp) === lv ? "\u23F3 " : "") + who + (k === "sl" ? "SL " : "TP ") + fmt(lv, 2) + "  " + (m >= 0 ? "+" : "") + fmt(m, 2) + cu, bad ? "#6B2C2C" : k === "sl" ? "#E53935" : "#00A651", true]] });
+    }
+    const parts = [[nm + "  " + (pl >= 0 ? "+" : "") + fmt(pl, 2) + cu, side > 0 ? "#2F6FE0" : "#E07B00", true]];   // in reading order: the trade, SL / TP chips (when missing), x
+    if (!(sl > 0)) parts.push(["SL", TP_SL, true, "addsl"]);
+    if (!(tp > 0)) parts.push(["TP", TP_TP, true, "addtp"]);
+    parts.push(["\u2715", "#B2B5BE", true, "close"]);
+    L.push({ y: yE, kind: "entry", tk: tk, q: q, col: cE, parts: parts });
+  }
+  L.sort((a, b) => a.y - b.y);                                        // 2. the labels in the order of their lines, pushed apart, between the panel and the bottom
+  let prev = top - 3;
+  for (const l of L) { l.t = Math.max(top, Math.min(H - LH - 1, l.y - LH / 2)); if (l.t < prev + 3) l.t = prev + 3; prev = l.t + LH; }
+  let nxt = H - 1;
+  for (let i = L.length - 1; i >= 0; i--) { const l = L[i]; if (l.t + LH > nxt) l.t = nxt - LH; nxt = l.t - 3; }
+  const F = "700 10.5px " + LWF, F2 = "600 10px " + LWF;
+  for (const l of L) {                                                // at the left as in MT5 (the newest candles stay free), or at the right (setting)
+    const out = l.y < top ? "\u2191 " : l.y > H ? "\u2193 " : "", mid = l.t + LH / 2, cx = tpRight ? W - 2.5 : 2.5;
+    const tx = l.parts.map((p, i) => (i === 0 ? out : "") + p[0]), ws = l.parts.map((p, i) => { g.font = p[2] ? F : F2; return g.measureText(tx[i]).width + 12; });
+    let x = tpRight ? W - 6 - ws.reduce((a, b) => a + b + 4, -4) : 6;
+    if (!out && Math.abs(mid - l.y) > 3) { g.strokeStyle = l.col; g.lineWidth = 1; g.beginPath(); g.moveTo(cx, mid); g.lineTo(cx, l.y); g.stroke(); }   // moved away: a thin line to its own line
+    for (let i = 0; i < l.parts.length; i++) {
+      const p = l.parts[i], w = ws[i]; g.font = p[2] ? F : F2; g.fillStyle = p[3] ? "rgba(14,19,32,.92)" : p[1]; g.strokeStyle = p[1]; g.lineWidth = 1;
+      g.beginPath(); if (g.roundRect) g.roundRect(x, l.t, w, LH, 5); else g.rect(x, l.t, w, LH); g.fill(); if (p[3]) g.stroke();
+      g.fillStyle = p[3] ? p[1] : "#FFFFFF"; g.textAlign = "center"; g.fillText(tx[i], x + w / 2, mid + 0.5);
+      tpHit.push({ kind: p[3] || l.kind, tk: l.tk, q: l.q, x: x - 2, y: l.t - 2, w: w + 4, h: LH + 4, ly: l.y }); x += w + 4;
+    }
+  }
+  g.restore();
+}
+const tpRen = { draw(target) { try { target.useMediaCoordinateSpace(tpDrawIt); } catch (e) {} } };
+const tpPV = [{ zOrder() { return "top"; }, renderer() { return tpRen; } }];
+const tpPrim = { attached(q) { tpReq = q.requestUpdate; }, detached() { tpReq = null; }, updateAllViews() {}, paneViews() { return tpPV; } };
+// the finger on a label: drag SL / TP (a new one from the SL / TP chip), x = close. The chart does not move while a label is held.
+function tpXY(e) { const t = e.touches && e.touches.length ? e.touches[0] : e.changedTouches && e.changedTouches.length ? e.changedTouches[0] : e, r = lw.el.getBoundingClientRect(); return [t.clientX - r.left, t.clientY - r.top]; }
+function tpCheck(d) {                                                 // the new level is on the right side of the price (with the broker's distance)
+  const P = tpPx(), b = P[0] || num(tpMan && tpMan.b), a = P[1] || num(tpMan && tpMan.a), dist = Math.max(num(tpMan && tpMan.stp), 0.01);
+  if (d.side > 0) return d.kind === "sl" ? d.p <= b - dist : d.p >= b + dist;
+  return d.kind === "sl" ? d.p >= a + dist : d.p <= a - dist;
+}
+function tpDown(e) {
+  if (!lw || !tpHit.length || (e.touches && e.touches.length > 1)) return;
+  if (e.target && e.target.closest && e.target.closest("#ztp, .ztb, .zfs, #zps")) return;          // the panel and the buttons keep their own taps
+  const xy = tpXY(e), h = tpHit.slice().reverse().find((b) => xy[0] >= b.x && xy[0] <= b.x + b.w && xy[1] >= b.y && xy[1] <= b.y + b.h); if (!h) return;
+  e.preventDefault(); e.stopPropagation();
+  const q = h.q, tk = h.tk;
+  if (h.kind === "close") { tpClose(q, false); return; }
+  if (h.kind === "entry") return;
+  const kind = h.kind === "addsl" || h.kind === "sl" ? "sl" : "tp", cur0 = kind === "sl" ? (tpOver[tk] ? tpOver[tk].sl : num(q[4])) : (tpOver[tk] ? tpOver[tk].tp : num(q[5]));
+  const p0 = h.kind === "addsl" || h.kind === "addtp" ? num(q[3]) : cur0;
+  tpDrag = { tk: tk, q: q, side: num(q[1]) > 0 ? 1 : -1, kind: kind, p0: p0, p: p0, y0: xy[1], add: h.kind === "addsl" || h.kind === "addtp", ok: false, moved: false };
+  tpPaint();
+}
+function tpMove(e) {
+  if (!tpDrag) return; e.preventDefault(); e.stopPropagation();
+  const xy = tpXY(e), p = lw.ser.coordinateToPrice(xy[1]); if (p == null) return;
+  tpDrag.p = Math.round(p * 100) / 100; tpDrag.moved = tpDrag.moved || Math.abs(xy[1] - tpDrag.y0) > 4; tpDrag.ok = tpCheck(tpDrag); tpPaint();
+}
+function tpUp(e) {
+  if (!tpDrag) return; e.preventDefault(); e.stopPropagation();
+  const d = tpDrag; tpDrag = null; tpPaint();
+  if (!d.moved || Math.abs(d.p - d.p0) < 0.005) return;
+  if (!tpCheck(d)) { toast('<b class="dn">' + (d.kind === "sl" ? "SL" : "TP") + " of a " + (d.side > 0 ? "BUY" : "SELL") + " must be " + ((d.kind === "sl") === (d.side > 0) ? "below" : "above") + " the price - nothing sent.</b>", 5000); return; }
+  const q = d.q, tk = d.tk, sl = d.kind === "sl" ? d.p : (tpOver[tk] ? tpOver[tk].sl : num(q[4])), tp = d.kind === "tp" ? d.p : (tpOver[tk] ? tpOver[tk].tp : num(q[5]));
+  tpOver[tk] = { sl: sl, tp: tp, id: "" };
+  tpOrder("mmod", "", tk + "|" + (sl > 0 ? sl.toFixed(2) : "0") + "|" + (tp > 0 ? tp.toFixed(2) : "0"), (d.kind === "sl" ? "SL " : "TP ") + fmt(d.p, 2), tk).then((id) => {
+    if (!id && tpOver[tk] && !tpOver[tk].id) { delete tpOver[tk]; tpPaint(); } });
+}
+function tpBind() {
+  const w = $("zcw"); if (!w || w.tpBound) return; w.tpBound = true;
+  w.addEventListener("touchstart", tpDown, { passive: false, capture: true }); w.addEventListener("touchmove", tpMove, { passive: false, capture: true });
+  w.addEventListener("touchend", tpUp, { passive: false, capture: true }); w.addEventListener("touchcancel", () => { tpDrag = null; tpPaint(); }, { capture: true });
+  w.addEventListener("mousedown", tpDown, true);
+  if (!tpWin) { tpWin = true; window.addEventListener("mousemove", (e) => { if (tpDrag) tpMove(e); }, true); window.addEventListener("mouseup", (e) => { if (tpDrag) tpUp(e); }, true); }
+}
 //--- the engine itself ----------------------------------------------------------------------------------------------------------------
 function lwCols() {
   const cs = getComputedStyle(document.documentElement), col = (n, d) => (cs.getPropertyValue(n) || "").trim() || d;
@@ -2950,7 +3212,7 @@ function lwInit() {
     priceLineWidth: 1, priceLineStyle: 1, priceFormat: { type: "price", precision: 2, minMove: 0.01 } });
   lw = { chart: chart, ser: ser, el: el, colKey: JSON.stringify(c), col: c, rt: 0 };
   lwLogo(); try { new MutationObserver(lwLogo).observe(el, { childList: true, subtree: true }); } catch (e) {}
-  ser.attachPrimitive(fpPrim); ser.attachPrimitive(lwPrim);                // v56: the footprint first (under the arrows, the names and the snake)
+  ser.attachPrimitive(fpPrim); ser.attachPrimitive(lwPrim); ser.attachPrimitive(tpPrim);   // v58: the manual trades' lines on top                // v56: the footprint first (under the arrows, the names and the snake)
   chart.subscribeClick((p) => { try { fpTap(p); } catch (e) {} });          // v56: a tap on a candle = its footprint in the card
   chart.timeScale().subscribeVisibleLogicalRangeChange(lwRange);
   chart.timeScale().subscribeSizeChange(() => { const q = lwPend; lwPend = null; if (q && run && run.B.length) lwGoto(q.t, q.f, q.after, q.bs); lwPs(); });
@@ -2999,6 +3261,8 @@ function lwPs() {
   const w = Math.max(44, lw.chart.priceScale("right").width() || 60), b = Math.max(20, lw.chart.timeScale().height() || 26) + erPaneH();
   if (e) { if (e.style.width !== w + "px") e.style.width = w + "px"; if (e.style.bottom !== b + "px") e.style.bottom = b + "px"; }
   if (f && f.style.right !== w + 6 + "px") f.style.right = w + 6 + "px";
+  const tb = document.querySelector("#zcw .ztb"), tq = $("ztp");                 // v58: the trade button beside it, the trade panel up to the prices
+  if (tb && tb.style.right !== w + 50 + "px") tb.style.right = w + 50 + "px"; if (tq && tq.style.right !== w + 6 + "px") tq.style.right = w + 6 + "px";
 }
 function psBind(el) {
   let s = null, tapT = 0;
@@ -3045,7 +3309,7 @@ function chartCard() {
   const vc = $("vc"); if (!vc) return;
   if (!$("zcard")) {
     vc.innerHTML = '<div class="card zc ztop" id="zcard"><div class="zcw" id="zcw"><div id="zlw" class="zlw"></div><div id="zhd" class="zhd"></div><div id="zmsg" class="zmsg" style="display:none"></div><div id="zps" class="zps"></div>' +
-      '<button class="zfs" data-cf="1" aria-label="full screen"></button></div><div id="vcl"></div><div id="ver"></div><div id="vfp"></div><div id="vcr"></div></div>';
+      '<button class="ztb" data-tpo="1" aria-label="trade panel"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></button><div id="ztp" class="ztp" hidden></div><button class="zfs" data-cf="1" aria-label="full screen"></button></div><div id="vcl"></div><div id="ver"></div><div id="vfp"></div><div id="vcr"></div></div>';
     delete last.vcl; delete last.ver; delete last.vfp; delete last.vcr; lwHd = ""; lwMs = "";
     if (lwEl) { const ph = $("zlw"); ph.parentNode.replaceChild(lwEl, ph); } else lwEl = $("zlw");                    // the engine's own element lives on
     psBind($("zps"));
@@ -3066,7 +3330,7 @@ function chartH() {
 function drawChart() {
   if (!$("zcw") || !cShow) return;
   lwInit(); if (!lw) { lwMsg(); return; }
-  lwTheme(); lwNeed(); lwLive(); lwFresh(); lwHead(); lwMsg(); lwPs(); lwView(); lwPaint(); fpSer(); fpFresh(); fpCard(); erSync(); erCard();
+  lwTheme(); lwNeed(); lwLive(); lwFresh(); lwHead(); lwMsg(); lwPs(); lwView(); lwPaint(); fpSer(); fpFresh(); fpCard(); erSync(); erCard(); tpBind(); tpUpd();
 }
 // the chart goes to a zone as soon as the step before it has finished (M5 -> M15 -> M1 pressed quickly must not lose the zone)
 function jumpSoon(t) { if (cBusy || runBusy) { setTimeout(() => { if (zFocus === t) jumpSoon(t); }, 120); return; } chartGo("jump", t); }
@@ -3492,11 +3756,13 @@ async function loop() {
 function start() { tLive = tMark = tAcc = tHist = 0; if (ready() && cur) loadChart(); loop(); }
 let tOv = 0;
 document.addEventListener("click", (ev) => {
-  const b = ev.target.closest ? ev.target.closest("[data-cs],[data-ct],[data-cg],[data-ce],[data-cf],[data-set],[data-zp],[data-zm],[data-zs],[data-zr],[data-zj],[data-per],[data-lk],[data-rop],[data-lot],[data-lt],[data-op],[data-cal],[data-cm],[data-rs],[data-za],[data-zv],[data-zy],[data-sg],[data-node],[data-sec],[data-rbo],[data-sto],[data-lto],[data-act],[data-fp],[data-fpn],[data-er],[data-ern]") : null; if (!b || b.disabled) return;
+  const b = ev.target.closest ? ev.target.closest("[data-cs],[data-ct],[data-cg],[data-ce],[data-cf],[data-set],[data-zp],[data-zm],[data-zs],[data-zr],[data-zj],[data-per],[data-lk],[data-rop],[data-lot],[data-lt],[data-op],[data-cal],[data-cm],[data-rs],[data-za],[data-zv],[data-zy],[data-sg],[data-node],[data-sec],[data-rbo],[data-sto],[data-lto],[data-act],[data-fp],[data-fpn],[data-er],[data-ern],[data-tp],[data-tpo]") : null; if (!b || b.disabled) return;
   if (b.hasAttribute("data-fp")) { fpOn = !fpOn; LS.set("zt.fp", fpOn ? "1" : "0"); if (fpOn) { fpFol = true; fpSel = 0; } fpSer(); render(); fpPaint(); return; }   // v56: FOOTPRINT on / off
   if (b.hasAttribute("data-fpn")) { fpNav(b.getAttribute("data-fpn")); return; }
   if (b.hasAttribute("data-er")) { erOn = !erOn; LS.set("zt.er", erOn ? "1" : "0"); erSync(true); render(); return; }   // v57: EFFORT & RESULT on / off
   if (b.hasAttribute("data-ern")) { erNav(b.getAttribute("data-ern")); return; }
+  if (b.hasAttribute("data-tpo")) { tpOn = !tpOn; LS.set("zt.tp", tpOn ? "1" : "0"); tpNext = 0; tpMarkT = 0; tpUpd(); return; }   // v58: the trade panel on / off
+  if (b.hasAttribute("data-tp")) { const k = b.getAttribute("data-tp"); if (k === "menu") tpMenu(); else tpTrade(k === "buy"); return; }
   if (b.hasAttribute("data-act")) { const a = b.getAttribute("data-act"); if (a === "mg") mgAsk(); else if (a === "lo") loAsk(); return; }   // v55: the two cards and the LOT box
   if (b.hasAttribute("data-rbo")) { rbOpen = !rbOpen; LS.set("zt.rbo", rbOpen ? "1" : "0"); render(); return; }       // v41: SYSTEMS open / closed
   if (b.hasAttribute("data-sto")) { stOpen = !stOpen; LS.set("zt.sto", stOpen ? "1" : "0"); render(); return; }       // v41: SYSTEM TABLE / RULE TABLE
