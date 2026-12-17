@@ -630,6 +630,39 @@ html[data-skin="light"] .cbm input{color-scheme:light}
 .st5 span,.st5 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tbl.t5>div:nth-child(10n+6),.tbl.t5>div:nth-child(10n+7),.tbl.t5>div:nth-child(10n+8),.tbl.t5>div:nth-child(10n+9),.tbl.t5>div:nth-child(10n+10),
 .tbl.t5m>div:nth-child(10n+6),.tbl.t5m>div:nth-child(10n+7),.tbl.t5m>div:nth-child(10n+8),.tbl.t5m>div:nth-child(10n+9),.tbl.t5m>div:nth-child(10n+10){background:rgba(127,127,127,.07)}
+/* v67: LEVEL LAYER RESULT - 6 boxes (the 6th = LOT) and the blue BALANCE box with a second line for the main EA + the layer together */
+.lyb .grid4.g5.lyg5{grid-template-columns:minmax(0,.92fr) minmax(0,.98fr) minmax(0,1.02fr) minmax(0,1.13fr) minmax(0,.95fr) 42px}
+.lyb .g5 .klot .k{font-size:9px}
+@media (max-width:360px){.lyb .grid4.g5.lyg5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lyb .grid4.g5.lyg5.ly33{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.ddbox.lyddb{margin-top:8px}.ddbox .ddp+.ddp{margin-top:3px}.ddbox .ddv.ly2{color:#A78BFA}
+/* v67: RESULT SYSTEMS - the systems chooser as its own bar (pink, as the small bar was) */
+.sbar.ky{--sbk:#F472B6}.card.rsy{padding:10px 10px 1px}.card.rsy .rbt{margin:0 0 10px}
+/* v67: MANUAL RESULT in the RESULT style */
+.mr7 .mrb5{margin:8px 0 6px}.mr7 .msum{margin-top:6px}.mr7 .calh{margin-top:8px}.mr7 .lyh2{margin-top:12px}.mr7 .mrw{color:var(--sec)}
+.mrcal .d b{font-size:9px;letter-spacing:-.02em}
+/* v67: the chart's top in ONE line (with the trade panel): name block | SELL | lot | BUY | MKT/LMT | ... | trade panel | full screen.
+   SELL and BUY smaller. --zw the name block, --zb a button, --zr room for the price scale on the right */
+.zcw{--zw:60px;--zb:32px;--zr:63px;--zg:4px;--zt:5px}
+.ztb,.zfs{top:var(--zt);width:var(--zb);height:40px;border-radius:9px}
+.zfs{right:var(--zr)}.ztb{right:calc(var(--zr) + var(--zb) + var(--zg))}
+.ztb svg{width:17px;height:17px}.zfs svg{max-width:17px;max-height:17px}
+.zcw.tp1 .zhd{top:var(--zt);left:6px;width:var(--zw);height:40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;font-size:9px;line-height:1.12}
+.zcw.tp1 .zhd>*{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zcw.tp1 .zhd .h2{display:flex;gap:4px}
+.zcw.tp1 .ztp{top:var(--zt);left:calc(6px + var(--zw) + var(--zg));right:calc(var(--zr) + 2 * var(--zb) + 2 * var(--zg));gap:var(--zg);flex-wrap:nowrap;height:40px}
+.ztp .tps,.ztp .tpb{min-width:0;min-height:40px;border-radius:9px;padding:1px 2px;border-width:1.5px}
+.ztp .tps small,.ztp .tpb small{font-size:8px;letter-spacing:.05em;line-height:1.1}
+.ztp .tps b,.ztp .tpb b{font-size:clamp(10px,2.9vw,13px);line-height:1.15}
+.ztp .tpl{flex:0 0 40px;gap:1px}.ztp .tpl input{font-size:13px;min-height:26px;padding:2px 1px;border-radius:8px}
+.ztp .tpl small{font-size:8px;line-height:1.1}
+.ztp .tpk{flex:0 0 28px;min-height:40px;padding:2px;gap:1px;border-radius:9px}.ztp .tpk i{font-size:8px;padding:2px 0;border-radius:5px}
+.ztp .tpm{flex:0 0 18px;border-radius:9px;font-size:9px}
+.ztp .tpd{margin-left:2px;gap:1.5px}.ztp .tpd u{width:4px;height:4px}
+@media (max-width:400px){.zcw{--zw:54px;--zb:30px;--zg:3px}.ztp .tpl{flex-basis:38px}.ztp .tpk{flex-basis:25px}.ztp .tpm{flex-basis:16px}}
+/* narrow phones: the name in a thin line on top, the rest in one line under it */
+@media (max-width:380px){.zcw{--zb:28px}.zcw.tp1 .zhd{height:auto;width:auto;right:calc(var(--zr) + 2 * var(--zb) + 8px);flex-direction:row;justify-content:flex-start;align-items:baseline;gap:5px;top:3px;font-size:9.5px}
+  .zcw.tp1 .zhd .h2{gap:5px}.zcw.tp1 .ztp{top:19px;left:6px}.zcw.tp1 .ztb,.zcw.tp1 .zfs{top:19px}}
 </style>
 </head>
 <body>
@@ -752,7 +785,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v66.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v67.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -1018,16 +1051,18 @@ function vResult() {
   return h + "</div>";
 }
 // v23: the 13 buttons of RESULT - the 11 systems (a green line = ACTUAL, a blue line = VIRTUAL) + ALL ACTUAL + ALL VIRTUAL
-function rBtns() {                                                  // v41: one line (what is chosen); a tap opens all the buttons, choosing one closes them
-  const cTx = rGrp === "a" ? '<span class="atag">ALL ACTUAL</span> &middot; ' + N(grpKeys("a").length) : rGrp === "v" ? '<span class="vtag">ALL VIRTUAL</span> &middot; ' + N(grpKeys("v").length) :
+// v67: they are the bar RESULT SYSTEMS (its own place among the bars, after MAIN EA RESULT; v43 - v66: a small bar inside RESULT). Choosing one closes it.
+function rsTxt() {
+  return rGrp === "a" ? '<span class="atag">ALL ACTUAL</span> &middot; ' + N(grpKeys("a").length) : rGrp === "v" ? '<span class="vtag">ALL VIRTUAL</span> &middot; ' + N(grpKeys("v").length) :
     rGrp === "x" ? "A + V ALL &middot; " + N(grpKeys("x").length) : N(ORDER.indexOf(node) + 1) + " " + META[node][0];
-  let h = xbar("sub kp", 'data-rbo="1"', "p", "SYSTEMS", cTx, rbOpen);                           // v43: a bar like the others
-  if (!rbOpen) return h;
-  h += '<div class="rbt">';
+}
+function rsGrid() {
+  let h = '<div class="rbt">';
   for (const k of ORDER) { const s1 = stAny(k); h += '<button class="rb' + (!s1 ? "" : isAct(s1) ? " a" : " v") + (!rGrp && k === node ? " on" : "") + '" data-rs="' + k + '">' + META[k][0] + "</button>"; }
   return h + '<button class="rb g a' + (rGrp === "a" ? " on" : "") + '" data-rs="a"><small>ALL</small>ACTUAL</button><button class="rb g v' + (rGrp === "v" ? " on" : "") + '" data-rs="v"><small>ALL</small>VIRTUAL</button>' +
     '<button class="rb g x' + (rGrp === "x" ? " on" : "") + '" data-rs="x"><small>A + V</small>ALL</button></div>';
 }
+function rBtns() { return ""; }                                     // v67: nothing inside MAIN EA RESULT any more
 // the systems of a side now ("a" ACTUAL / "v" VIRTUAL) and their data (the chosen system: its own fresh data)
 const grpKeys = (kind) => ORDER.filter((k) => { const s1 = stAny(k); return !!s1 && Date.now() - num(s1.t) < 150000 && (kind === "x" || (kind === "a" ? isAct(s1) : !isAct(s1))); });
 const testOf = (k) => (k === node && test && num(test.to) > 0 ? test : (ov[k] && ov[k].tf) || null);
@@ -1078,13 +1113,19 @@ function lotBox(S, n) {
   return '<button type="button" class="kpi klot" data-act="lo"><div class="k">lot</div><div class="v">' + N(v) + '</div><div class="k">' + N(sub) + "</div></button>";
 }
 // the figures of the five boxes: one size for the four, made smaller until the longest is shown whole (after every drawing)
+function fitOver(e) {                                                // v67: the text is wider than its box, to the part of a pixel
+  if (e.scrollWidth > e.clientWidth + 0.5) return true;
+  const to = e.style.textOverflow; e.style.textOverflow = "clip";
+  try { const r = document.createRange(); r.selectNodeContents(e); const cs = getComputedStyle(e), room = e.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
+    return r.getBoundingClientRect().width > room + 0.05; } catch (x) { return false; } finally { e.style.textOverflow = to; }
+}
 function fitKpi() {
   try {
     document.querySelectorAll(".rcard .grid4.g5").forEach((g) => {
       const vs = [...g.querySelectorAll(".kpi:not(.klot) .v")]; if (!vs.length) return;
       vs.forEach((v) => { v.style.fontSize = ""; });
       let f = parseFloat(getComputedStyle(vs[0]).fontSize) || 13.5;
-      while (f > 8.5 && vs.some((v) => v.scrollWidth > v.clientWidth + 0.5)) { f -= 0.5; vs.forEach((v) => { v.style.fontSize = f + "px"; }); }
+      while (f > 8.5 && vs.some(fitOver)) { f -= 0.5; vs.forEach((v) => { v.style.fontSize = f + "px"; }); }
     });
   } catch (e) {}
 }
@@ -1235,7 +1276,7 @@ function vFoot() {
   const s = st(); if (!s) return "";
   const g = s.sig || [];
   return '<div class="note" style="text-align:center">' + T("f_bal") + " " + N(fmt(s.bal, 2)) + " &middot; " + T("f_eq") + " " + N(fmt(s.eq, 2)) + " " + N(esc(s.cur || "")) + "<br>" +
-    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v66") + "</div>";
+    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v67") + "</div>";
 }
 //--- all the zone sources: state, lot and the last 90 days on this broker (two small requests a source, once a minute) -------
 let ov = {}, ovDone = false;
@@ -1306,7 +1347,7 @@ const BIC = { r: "M4 20h16M7 16.5V12M12 16.5V7M17 16.5v-6.5", z: "M12 3 3 7.5 12
   m: "M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z", s: "M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z",
   u: "M3.5 17a8.5 8.5 0 0 1 17 0M12 17l4.5-5.5M13.5 17a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z", o: "M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4",
   c: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12.5l2.7 2.7L16 9.8", g: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3Z",
-  l: "M3 5h18v14H3ZM3 10h18M3 15h18M9 5v14", x: "M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01", p: "M3 6h9M16 6h5M3 12h3M10 12h11M3 18h11M18 18h3M14 4v4M8 10v4M16 16v4" };
+  l: "M3 5h18v14H3ZM3 10h18M3 15h18M9 5v14", x: "M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01", p: "M3 6h9M16 6h5M3 12h3M10 12h11M3 18h11M18 18h3M14 4v4M8 10v4M16 16v4", y: "M3 6h9M16 6h5M3 12h3M10 12h11M3 18h11M18 18h3M14 4v4M8 10v4M16 16v4" };   // v67: y = RESULT SYSTEMS
 const BMS = '<svg class="bm" aria-hidden="true"><rect class="g"></rect><rect class="t"></rect><rect class="h"></rect></svg>';
 const bico = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + BIC[k] + '"></path></svg>';
 function xbar(cls, attr, ic, name, sub, on) {
@@ -1376,7 +1417,7 @@ function beams0() {
 // v63: the 11 big bars move up and down. Each bar has its own place (.bw, CSS order 20 + its place); the phone keeps the order (zt.bord).
 // Press and hold a bar for 0.45 s: it lifts and follows the finger (near the top / bottom the page scrolls by itself); let go = it stays there.
 // A tap still opens / closes; a swipe (the finger moves first) still scrolls. Or MOVE BARS under the last bar: up / down buttons on every bar shown.
-var BW = ["v5", "v0", "vIT", "vSm", "vSs", "v1", "vXe", "vXl", "vbl", "vbq", "vbe", "vbf"];   // v65: vbl = LEVEL LAYER
+var BW = ["v5", "vRS", "v0", "vIT", "vSm", "vSs", "v1", "vXe", "vXl", "vbl", "vbq", "vbe", "vbf"];   // v65: vbl = LEVEL LAYER; v67: vRS = RESULT SYSTEMS (after MAIN EA RESULT)
 var bOrd = (function () { const o = LS.get("zt.bord", null); if (!Array.isArray(o)) return BW.slice();
   const a = o.filter((k, i) => BW.indexOf(k) >= 0 && o.indexOf(k) === i);                    // v65: the saved order of the bars that exist
   for (const k of BW) if (a.indexOf(k) < 0) { const p = BW.indexOf(k); a.splice(p > 0 ? a.indexOf(BW[p - 1]) + 1 : 0, 0, k); }   // a new bar: after the bar before it
@@ -1451,7 +1492,7 @@ document.addEventListener("click", (ev) => {
   document.addEventListener("mouseup", () => fin(null));
 })();
 function barsOf() {
-  const B = { r: "", z: "", t: "", m: "", s: "", u: "", o: "", c: "", xe: "", xl: "" };
+  const B = { r: "", y: "", z: "", t: "", m: "", s: "", u: "", o: "", c: "", xe: "", xl: "" };
   if (!ready() || !cur) return B;
   const stOf = (k) => (k === node && st() ? st() : (ov[k] || {}).st), fr = (k) => { const s1 = stOf(k); return !!s1 && Date.now() - num(s1.t) < 150000 ? s1 : null; };
   let nA = 0, nV = 0, mT = 0, nT = 0, nR = 0, nW = 0, nIn = 0, plIn = 0;
@@ -1462,7 +1503,8 @@ function barsOf() {
     if (n > 0) { nR++; nIn += n; plIn += L.length ? L.reduce((x, q) => x + num(q.pl), 0) : num(s1.fl) + num(s1.vf); }
     if (num(s1.on) === 1 && sensMiss(k).length > 0) nW++;
   }
-  B.r = sbar("r", "RESULT", nA ? "ACTUAL today " + money(mT) + " &middot; " + N(fmt(nT, 0)) + " trades" : "all systems &middot; all tests") + (isOpen("r") ? vResult() : "");
+  B.r = sbar("r", "MAIN EA RESULT", nA ? "ACTUAL today " + money(mT) + " &middot; " + N(fmt(nT, 0)) + " trades" : "all systems &middot; all tests") + (isOpen("r") ? vResult() : "");
+  B.y = sbar("y", "RESULT SYSTEMS", rsTxt() + " &middot; for MAIN EA RESULT") + (isOpen("y") ? '<div class="card rsy">' + rsGrid() + "</div>" : "");   // v67: its own bar
   const ZA = zonesAll().filter((z) => zAlive(z)), zbN = ZA.filter((z) => z.side > 0).length;
   B.z = sbar("z", "ZONES", ZA.length ? N(ZA.length) + " alive &middot; " + N(zbN) + " BUY &middot; " + N(ZA.length - zbN) + " SELL" : "no zone alive now") + (isOpen("z") ? vZoneLog(stAny) : "");
   B.t = sbar("t", "OPEN TRADES", "all systems &middot; " + (nIn ? N(nIn) + " open &middot; " + money(plIn) : "nothing open")) + (isOpen("t") ? '<div class="sbx nl">' + vInTrade() + "</div>" : "");   // v46: the one OPEN TRADES bar (was IN TRADE NOW)
@@ -1490,7 +1532,7 @@ function vSecBtns() {
   const fr = (k) => { const s1 = k === node && st() ? st() : (ov[k] || {}).st; return !!s1 && Date.now() - num(s1.t) < 150000 ? s1 : null; };
   const nA = ORDER.filter((k) => fr(k) && isAct(fr(k))).length, nR = ORDER.filter((k) => fr(k) && openN(k) > 0).length;
   const b = (c, name, sub) => { const on = secO.indexOf(c) >= 0; return '<button class="zmore sbt' + (on ? " on" : "") + '" data-sec="' + c + '"><b>' + name + "</b><small>" + sub + " " + (on ? "&#9650;" : "&#9660;") + "</small></button>"; };
-  return '<div class="card sbc"><div class="zb2 zb3">' + b("r", "RESULT", "all tables") + b("m", "MY SYSTEMS", N(nA) + " ACTUAL") + b("s", "SYSTEMS", N(nR) + " running") + "</div></div>";
+  return '<div class="card sbc"><div class="zb2 zb3">' + b("r", "MAIN EA RESULT", "all tables") + b("m", "MY SYSTEMS", N(nA) + " ACTUAL") + b("s", "SYSTEMS", N(nR) + " running") + "</div></div>";
 }
 async function loadOv() {
   if (!ready() || !cur) return;
@@ -2199,7 +2241,7 @@ const lwPaint = () => { if (lwReq) { try { lwReq(); } catch (e) {} } };
 //    v49: the LINE that is drawn is smooth - an EMA of the snake line ("Line smoothing", start 10), started again at every colour
 //    change, so each green / red piece begins where the snake begins. Display only: the colours and the minute each colour starts
 //    are the snake's own (val / st unchanged); 0 = the line as before.
-const SNK0 = { on: 1, method: "pa", win: 1, ma: 100, req3: 1, size: 1, ema: 20, shift: 3, lw: 2, ribbon: 1, rscale: 0.5, rtr: 75, msrc: "Both", smooth: 5, m2: 1, lw2: 1, vol: 1, sm: 10, star: 1, stmin: 3 };
+const SNK0 = { on: 1, method: "pa", win: 1, ma: 100, req3: 1, size: 1, ema: 20, shift: 3, lw: 2, ribbon: 1, rscale: 0.5, rtr: 75, msrc: "Both", smooth: 5, m2: 1, lw2: 1, vol: 1, sm: 10, star: 1, stmin: 3, clx: 1 };
 const SNK_UP = "#00E676", SNK_DN = "#F23645", SNK_WARM = 300;      // TradingView's lime and red; the first 300 candles only warm the snake up
 function snkFix(o) {
   o = o && typeof o === "object" ? o : {};
@@ -2209,7 +2251,7 @@ function snkFix(o) {
   return { on: B(o.on, 1), method: o.method === "ob" ? "ob" : "pa", win: I(o.win, 1, 240, 1), ma: I(o.ma, 1, 500, 100), req3: B(o.req3, 1),
     size: F(o.size, 0, 10, 1), ema: I(o.ema, 1, 500, 20), shift: F(o.shift, 0, 20, 3), lw: I(o.lw, 1, 4, 2), ribbon: B(o.ribbon, 1),
     rscale: F(o.rscale, 0, 5, 0.5), rtr: I(o.rtr, 0, 100, 75), msrc: ["Price", "Delta", "Both"].indexOf(o.msrc) >= 0 ? o.msrc : "Both",
-    smooth: I(o.smooth, 1, 100, 5), m2: B(o.m2, 1), lw2: I(o.lw2, 1, 3, 1), vol: B(o.vol, 1), sm: I(o.sm, 0, 50, 10), star: B(o.star, 1), stmin: I(o.stmin, 3, 5, 3) };
+    smooth: I(o.smooth, 1, 100, 5), m2: B(o.m2, 1), lw2: I(o.lw2, 1, 3, 1), vol: B(o.vol, 1), sm: I(o.sm, 0, 50, 10), star: B(o.star, 1), stmin: I(o.stmin, 3, 5, 3), clx: B(o.clx, 1) };
 }
 // one run of the script on bars B ({o,h,l,c}) with the requested 1-minute values IN[i] = [o, h, l, c, v, close two back] (NaN = na)
 function snkRun(B, IN, P) {
@@ -2439,6 +2481,36 @@ function snkDraw(sc) {
       }
     }
   }
+  if (R.clx && R.clx.length) {                                      // v67: one arrow over the climax candle of every snake
+    for (const c of R.clx) {
+      if (c.i < a0 || c.i > b0) continue;
+      const b = run.B[c.i], x = X(c.i), y = b ? Y(b.h) : null; if (x == null || y == null) continue;
+      snkArrow(ctx, x, y - 4, c.s === 1 ? SNK_UP : SNK_DN);
+    }
+  }
+}
+// v67: the CLIMAX of every snake - the candle with the highest volume while the snake keeps one colour (green or red), from its first
+// to its last candle; the snake that is still running: its highest candle so far (the arrow moves when a higher one comes).
+// Volume = exactly the grey volume bar of the bottom pane (EFFORT & RESULT): the candle's tick volume / its average of the last "MA" candles
+// (the pane's setting) x 2; before that many candles: the tick volume itself. Equal: the first. One arrow over that candle's high,
+// pointing down at it, in the snake's colour.
+function snkClx(B, st, w0) {
+  const n = B.length, V = new Float64Array(n), L = Math.max(1, Math.round(num(erO && erO.ma) || 20)), W = new Float64Array(n);
+  for (let i = 0; i < n; i++) V[i] = num(B[i].v);
+  for (let i = 0; i < n; i++) { const a = erSma(V, i, L); W[i] = a === a && a !== 0 ? (V[i] / a) * 2 : V[i]; }
+  const out = []; let i = Math.max(0, w0);
+  while (i < n) {
+    const s = st[i]; if (s !== 1 && s !== -1) { i++; continue; }
+    let j = i, k = i;
+    while (j + 1 < n && st[j + 1] === s) { j++; if (W[j] > W[k]) k = j; }
+    out.push({ i: k, s: s, a: i, b: j, v: V[k], w: W[k] }); i = j + 1;
+  }
+  return out;
+}
+function snkArrow(ctx, x, y, col) {                                  // the tip at (x, y); the head 14 px wide, the whole arrow 19 px high
+  const hw = 7, hh = 9, sw = 2.6, sh = 10;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - hw, y - hh); ctx.lineTo(x - sw, y - hh); ctx.lineTo(x - sw, y - hh - sh); ctx.lineTo(x + sw, y - hh - sh); ctx.lineTo(x + sw, y - hh); ctx.lineTo(x + hw, y - hh); ctx.closePath();
+  ctx.lineJoin = "round"; ctx.lineWidth = 1.4; ctx.strokeStyle = "rgba(8,12,22,0.9)"; ctx.stroke(); ctx.fillStyle = col; ctx.fill();
 }
 const snkRen = { draw(target) { try { target.useMediaCoordinateSpace(snkDraw); } catch (e) {} } };
 const snkPV = [{ zOrder() { return "normal"; }, renderer() { return snkRen; } }];
@@ -2466,6 +2538,7 @@ function snkSync() {                                                   // after 
     snkSig = sig; snkRB = B; snkRes = snkCalc(B, snk, !!run.live);
     snkRes.stars = [];                                                  // v50: the strength stars of the closed candles
     if (snk.star && B.length > SNK_WARM + 2) snkRes.stars = strStars(strScores(B, !!snkRes.vol), snkRes.st, SNK_WARM, B.length - 1 - (run.live ? 1 : 0), snk.stmin);
+    snkRes.clx = snk.clx && snkHasV(B) ? snkClx(B, snkRes.st, SNK_WARM) : [];   // v67: the climax candle of every snake
     if (snkReq) snkReq();
   } catch (e) {}
 }
@@ -2479,7 +2552,7 @@ function snkForm() {
   const vn = !s.vol ? "Volume: off &ndash; every candle counts as 1." : !snkRes ? "Volume: shown on the M1 chart." :
     snkRes.vol ? "Volume now: the EA&rsquo;s tick volume &#10003;" : "Volume now: not in the candles yet (needs Zone All-In EA v1.25) &ndash; 1 used.";
   return '<h4 class="snh">SNAKE &middot; M1 chart</h4><p class="snv" id="sn_vnote">' + vn + '</p><div class="sng">' +
-    f("Snake", sel("sn_on", s.on, YN)) + f("Line smoothing (0 = off)", inp("sn_sm", s.sm, 1, 0, 50)) + f("Strength stars", sel("sn_star", s.star, YN)) + f("Stars from", sel("sn_stmin", s.stmin, [[3, "3 of 5 methods"], [4, "4 of 5 methods"], [5, "5 of 5 methods"]])) + f("Delta method", sel("sn_method", s.method, [["pa", "Price Action &amp; OHLC"], ["ob", "Order Book Sim. &amp; Polarity"]])) +
+    f("Snake", sel("sn_on", s.on, YN)) + f("Line smoothing (0 = off)", inp("sn_sm", s.sm, 1, 0, 50)) + f("Strength stars", sel("sn_star", s.star, YN)) + f("Climax arrow (the highest volume of each snake)", sel("sn_clx", s.clx, YN)) + f("Stars from", sel("sn_stmin", s.stmin, [[3, "3 of 5 methods"], [4, "4 of 5 methods"], [5, "5 of 5 methods"]])) + f("Delta method", sel("sn_method", s.method, [["pa", "Price Action &amp; OHLC"], ["ob", "Order Book Sim. &amp; Polarity"]])) +
     f("Rolling window (min)", inp("sn_win", s.win, 1, 1, 240)) + f("Moving avg window", inp("sn_ma", s.ma, 1, 1, 500)) +
     f("3 candles to change", sel("sn_req3", s.req3, [[1, "yes"], [0, "no"]])) + f("Snake size", inp("sn_size", s.size, 0.1, 0, 10)) +
     f("EMA length", inp("sn_ema", s.ema, 1, 1, 500)) + f("Distance (shift)", inp("sn_shift", s.shift, 0.5, 0, 20)) +
@@ -2490,7 +2563,7 @@ function snkForm() {
     f("Volume", sel("sn_vol", s.vol, [[1, "from the EA"], [0, "off (1 a candle)"]])) +
     '</div><button type="button" class="btn snd" onclick="snkDef()">Snake: back to the start settings</button>';
 }
-const SNK_ID = ["on", "sm", "star", "stmin", "method", "win", "ma", "req3", "size", "ema", "shift", "lw", "ribbon", "rscale", "rtr", "msrc", "smooth", "m2", "lw2", "vol"];
+const SNK_ID = ["on", "sm", "star", "clx", "stmin", "method", "win", "ma", "req3", "size", "ema", "shift", "lw", "ribbon", "rscale", "rtr", "msrc", "smooth", "m2", "lw2", "vol"];
 function snkGet() { const o = {}; for (const k of SNK_ID) { const e = $("sn_" + k); if (e) o[k] = e.value; } return snkFix(o); }
 function snkDef() { for (const k of SNK_ID) { const e = $("sn_" + k); if (e) e.value = String(SNK0[k]); } }
 // the old name of the drawing's result (the tests and the buttons read it): the candles on the screen and what is drawn on them
@@ -2848,7 +2921,7 @@ function fpSettings() {
 // closes; a tick changes only the line under its name and the card inside it, so a finger on the bar is never lost.
 var NB = { q: ["kmr", "MANUAL RESULT", "M9 4h6v3H9ZM7 5.5H5V21h14V5.5h-2M8.5 11.5h7M8.5 15.5h4.5"], e: ["ker", "EFFORT &amp; RESULT", "M3 12h4l3-7 4 14 3-7h4"],
   f: ["kfp", "FOOTPRINT", "M4 4.5h9M4 8.5h14M4 12.5h16M4 16.5h11M4 20.5h6"],
-  l: ["kly", "LEVEL LAYER", "M12 3.5l8.5 4.5-8.5 4.5-8.5-4.5ZM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5"] };   // v65
+  l: ["kly", "LEVEL LAYER RESULT", "M12 3.5l8.5 4.5-8.5 4.5-8.5-4.5ZM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5"] };   // v65
 var fpSumT = "", fpSumTx = "", erSumTx = "";
 function nbPut(box, c, on, sub, card) {
   const e = $(box); if (!e) return;
@@ -3187,7 +3260,7 @@ function erCardH() {
 // closed trades). Market orders go at the market price when the EA reads them (about 1-3 s after the tap).
 const TP_NODE = "zm1";
 let tpWin = false, tpOn = LS.get("zt.tp", "0") === "1", tpMan = null, tpGot = 0, tpNext = 0, tpMarkT = 0, tpLoading = false, tpReq = null, tpDrag = null, tpHit = [], tpQuick = LS.get("zt.tpq", "1") === "1", tpRight = LS.get("zt.tpr", "0") === "1";
-let tpMode = "m", tpLim = 0, tpHist = [], tpHv = -1, tpHLoading = false;
+let tpMode = "m", tpLim = 0, tpHist = [], tpHv = -1, tpHVer = "", tpHLoading = false;
 const tpPend = {}, tpOver = {}, tpOverO = {};
 let tpAxV = [];                                                       // a NEW array whenever the tags change (the chart keeps its own copy per array)
 const tpFresh = () => !!tpMan && typeof tpMan === "object" && Date.now() - tpGot < 20000 && Math.abs(Date.now() - num(tpMan.t)) < 90000;
@@ -3223,7 +3296,7 @@ async function tpLoop() {                                             // man.jso
     if (r[0]) { tpMan = r[1] && typeof r[1] === "object" ? r[1] : null; tpGot = Date.now(); tpAcks(); }
   } finally {
     tpLoading = false; tpUpd(); tpCard(); tpPaint();
-    if (tpOn && tpFresh() && num(tpMan.hv) !== tpHv && !tpHLoading && acc === cur) tpHLoad(acc);
+    if (tpOn && tpFresh() && (num(tpMan.hv) !== tpHv || String(tpMan.v || "") !== tpHVer) && !tpHLoading && acc === cur) tpHLoad(acc);   // v67: + the EA's version
   }
 }
 setInterval(tpLoop, 250);
@@ -3231,7 +3304,8 @@ async function tpHLoad(acc) {                                         // manh.js
   tpHLoading = true;
   try {
     const r = await getR(TP_NODE, "/acc/" + encodeURIComponent(acc) + "/manh.json", 5000);
-    if (acc === cur && r[0] && r[1] && typeof r[1] === "object") { tpHist = Array.isArray(r[1].h) ? r[1].h.filter((h) => Array.isArray(h) && h.length >= 10) : []; tpHv = num(r[1].hv); }
+    if (acc === cur && r[0] && r[1] && typeof r[1] === "object") { tpHist = Array.isArray(r[1].h) ? r[1].h.filter((h) => Array.isArray(h) && h.length >= 10) : []; tpHv = num(r[1].hv);
+      tpHD = Array.isArray(r[1].days) && Array.isArray(r[1].tot) && r[1].tot.length >= 5 ? { days: r[1].days, tot: r[1].tot, v: String(r[1].v || "") } : null; tpHVer = String(r[1].v || ""); }   // v67: Zone Manual EA v1.02
   } finally { tpHLoading = false; tpCard(); }
 }
 // the answers of the EA to the orders this phone sent
@@ -3373,13 +3447,14 @@ function tpUpd() {
   const box = $("ztp"), tb = document.querySelector("#zcw .ztb"); if (!box) return;
   if (tb) tb.classList.toggle("on", tpOn);
   const show = tpOn && cShow; if (box.hidden === show) box.hidden = !show;
+  const zw = $("zcw"); if (zw && zw.classList.contains("tp1") !== show) { zw.classList.toggle("tp1", show); lwHead(); }   // v67: the chart's top in one line
   if (!show) return;
   if (!box.firstChild) {
     box.innerHTML = '<button class="tps" data-tp="sell"><small><span id="tpsn">SELL</span><i class="tpd" id="tpds"></i></small><b id="tpbid">-</b></button><div class="tpl"><input id="tplot" type="text" inputmode="decimal" autocomplete="off" maxlength="6" aria-label="lot"><small id="tpsp"></small></div>' +
       '<button class="tpb" data-tp="buy"><small><span id="tpbn">BUY</span><i class="tpd" id="tpdb"></i></small><b id="tpask">-</b></button>' +
       '<button class="tpk" data-tpm="l" aria-label="market or limit"><i>MKT</i><i>LMT</i></button><button class="tpm" data-tp="menu" aria-label="manual trades">&bull;&bull;&bull;</button>';   // v61: one line
     const el = $("tplot"); el.value = String(LS.get("zt.tplot", "") || (tpMan && num(tpMan.lot0) > 0 ? num(tpMan.lot0).toFixed(2) : "0.01"));
-    el.addEventListener("change", () => { const x = lotNorm(el.value); if (x !== null) { el.value = x.toFixed(2); LS.set("zt.tplot", el.value); } });
+    el.addEventListener("change", () => { const x = lotNorm(el.value); if (x !== null) { el.value = x.toFixed(2); LS.set("zt.tplot", el.value); } tpCard(); });
     el.addEventListener("focus", () => { try { el.select(); } catch (e) {} });
   }
   const P = tpPx(), bad = tpSymBad(), ok = P[0] > 0 && tpFresh() && num(tpMan.code) === 1 && num(tpMan.net) !== 1 && !bad, lim = tpMode === "l";
@@ -3388,7 +3463,7 @@ function tpUpd() {
   const fp = (v) => (v > 0 ? fmt(v, 2) : "-");
   if (lim) { tx("tpsn", TP_ONM[tpLimType(false)]); tx("tpbn", TP_ONM[tpLimType(true)]); tx("tpbid", fp(tpLim)); tx("tpask", fp(tpLim)); }
   else { tx("tpsn", "SELL"); tx("tpbn", "BUY"); tx("tpbid", fp(P[0])); tx("tpask", fp(P[1])); }
-  const sp = $("tpsp"), stx = !tpFresh() ? "EA not running" : bad ? "EA on " + tpSyms()[0] : num(tpMan.net) === 1 ? "netting acc." : num(tpMan.algo) !== 1 ? "Algo Trading OFF" : P[0] > 0 ? "spread " + fmt(P[1] - P[0], 2) : "";
+  const sp = $("tpsp"), stx = !tpFresh() ? "EA off" : bad ? "other sym." : num(tpMan.net) === 1 ? "netting" : num(tpMan.algo) !== 1 ? "Algo OFF" : P[0] > 0 ? "sp " + fmt(P[1] - P[0], 2) : "";   // v67: short (one line)
   if (sp && sp.textContent !== stx) { sp.textContent = stx; sp.classList.toggle("dn", !ok); }
   const tk = box.querySelector(".tpk"); if (tk) { const w = lim ? "m" : "l"; if (tk.getAttribute("data-tpm") !== w) tk.setAttribute("data-tpm", w); tk.classList.toggle("lim", lim); }   // v61: a tap switches MKT <-> LMT
   tx("tprs", tpResTxt());
@@ -3428,25 +3503,81 @@ function tpDots() {
   f("tpds", -1); f("tpdb", 1);
 }
 // the MANUAL RESULT card under the chart (below the button bar), shown while the trade panel is on
+// v67: in the RESULT style - boxes today / 7 days / 30 days / total + LOT (the trade panel's lot; a tap = type another lot there), the line OPEN /
+// ORDERS / BEST / WORST, then ALL closed manual trades: the stats row and the month calendar (Zone Manual EA v1.02 sends them by close day in
+// manh.json: "days" [yyyymmdd, money, trades, won], "tot" [trades, won, gross profit, gross loss, deepest fall]), then the last closed trades.
+let tpHD = null, mrCalM = "";
+const mrMk = (sec) => { const d = new Date(num(sec) * 1000); return d.getUTCFullYear() + p2(d.getUTCMonth() + 1); };
+function tpLotNow() {
+  const el = $("tplot"), raw = el && el.value ? el.value : String(LS.get("zt.tplot", "") || (tpMan && num(tpMan.lot0) > 0 ? num(tpMan.lot0).toFixed(2) : "0.01"));
+  const x = lotNorm(raw); return x !== null ? x : 0.01;
+}
+function mrDayTx(v) { const a = Math.abs(v); return innerWidth <= 360 && a >= 999.5 ? (v > 0 ? "+" : "-") + fmt(a / 1000, a >= 9950 ? 0 : 1) + "k" : sgn(v, a < 100 ? 2 : 0); }
+function mrCal(D, srvT) {
+  const days = {}; for (const x of D) if (Array.isArray(x) && x.length >= 4) days[String(x[0])] = [num(x[1]), num(x[2]), num(x[3])];
+  const keys = Object.keys(days).sort(), lastM = mrMk(num(srvT) > 0 ? num(srvT) : Date.now() / 1000);
+  let firstM = keys.length ? keys[0].slice(0, 6) : lastM; if (firstM > lastM) firstM = lastM;
+  let m = mrCalM; if (!m || m > lastM || m < firstM) m = lastM; mrCalM = m;
+  const y = +m.slice(0, 4), mo = +m.slice(4, 6), dim = new Date(Date.UTC(y, mo, 0)).getUTCDate(), off = (new Date(Date.UTC(y, mo - 1, 1)).getUTCDay() + 6) % 7;
+  let sum = 0, cnt = 0, cells = "";
+  for (let i = 0; i < off; i++) cells += '<div class="d x"></div>';
+  for (let dd = 1; dd <= dim; dd++) {
+    const v = days[m + p2(dd)], has = !!v && v[1] > 0, pl = v ? v[0] : 0;
+    if (v) { sum += pl; cnt += v[1]; }
+    cells += '<div class="d' + (has ? (pl >= 0 ? " p" : " m") : "") + '">' + dd + (has ? "<b>" + mrDayTx(pl) + "</b>" : "") + "</div>";
+  }
+  return '<div class="calh"><button class="ib" data-mrc="-1"' + (m <= firstM ? " disabled" : "") + '>&lsaquo;</button><span class="small"><b>' + N(y + "-" + p2(mo)) + "</b> &middot; " + money(sum) + " &middot; " + N(cnt) +
+    '</span><button class="ib" data-mrc="1"' + (m >= lastM ? " disabled" : "") + ">&rsaquo;</button></div>" +
+    '<div class="cal mrcal k0">' + T("wd").map((w) => '<div class="wd">' + w + "</div>").join("") + cells + "</div>";
+}
 function tpCardH() {
   const head = '<div class="mrh"><b>MANUAL RESULT</b><span>' + (tpFresh() ? "Zone Manual EA" + (tpMan.cur ? " &middot; " + esc(tpMan.cur) : "") : "Zone Manual EA not running") + "</span></div>";
   if (!tpFresh() || tpSymBad()) return '<div class="mrc">' + head + '<p class="small">' + (tpFresh() ? "The Zone Manual EA is on another symbol's chart." : "No answer from the Zone Manual EA - put it on a chart in MT5.") + "</p></div>";
-  const R = Array.isArray(tpMan.res) ? tpMan.res : [];
-  const box = (lab, r) => { r = Array.isArray(r) ? r : [0, 0, 0]; const pl = num(r[0]), n = num(r[1]), w = num(r[2]);
-    return '<div class="mrb"><small>' + lab + '</small><b class="' + (pl > 0 ? "up" : pl < 0 ? "dn" : "") + '">' + N(tpSgn(pl)) + "</b><em>" + n + (n === 1 ? " trade" : " trades") + "</em><em>" + (n > 0 ? Math.round((100 * w) / n) + "% won" : "&nbsp;") + "</em></div>"; };
-  const P = tpPos(), O = tpOrd(), op = P.reduce((s, q) => s + num(q[6]), 0);
-  let h = '<div class="mrc">' + head + '<div class="mrg">' + box("TODAY", R[0]) + box("7 DAYS", R[1]) + box("30 DAYS", R[2]) + box("ALL", R[3]) + "</div>" +
+  const R = Array.isArray(tpMan.res) ? tpMan.res : [], g = (i) => (Array.isArray(R[i]) ? R[i] : [0, 0, 0]);
+  const tr = (n) => N(fmt(n, 0)) + (n === 1 ? " trade" : " trades");
+  const kpi = (k, r) => '<div class="kpi"><div class="k">' + k + '</div><div class="v">' + money(num(r[0])) + '</div><div class="k">' + tr(num(r[1])) + "</div></div>";
+  const P = tpPos(), O = tpOrd(), op = P.reduce((s, q) => s + num(q[6]), 0), nAll = num(g(3)[1]);
+  let h = '<div class="mrc mr7">' + head + '<div class="rcard mrb5"><div class="grid4 g5">' + kpi("today", g(0)) + kpi("7 days", g(1)) + kpi("30 days", g(2)) + kpi("total", g(3)) +
+    '<button type="button" class="kpi klot" data-mrlot="1"><div class="k">lot</div><div class="v">' + N(fmt(tpLotNow(), 2)) + '</div><div class="k">panel</div></button></div></div>' +
     '<div class="mrs">OPEN <b class="' + (op >= 0 ? "up" : "dn") + '">' + P.length + (P.length ? " &middot; " + N(tpSgn(op)) : "") + "</b> &middot; ORDERS <b>" + O.length + "</b>" +
     (num(tpMan.hn) > 0 ? ' &middot; BEST <b class="up">' + N(tpSgn(num(tpMan.best))) + '</b> &middot; WORST <b class="dn">' + N(tpSgn(num(tpMan.worst))) + "</b>" : "") + "</div>";
+  const HD = tpHD, t = HD ? HD.tot : null;
+  if (HD && t && num(t[0]) > 0) {
+    const first = HD.days.length && Array.isArray(HD.days[0]) ? String(HD.days[0][0]) : "", fd = first.length === 8 ? +first.slice(6, 8) + " " + T("mon")[+first.slice(4, 6) - 1] + " " + first.slice(0, 4) : "";
+    h += '<div class="msum"><b>Live: every closed manual trade' + (fd ? " since " + fd : "") + ", on its close day</b></div>" +
+      statTable({ n: num(t[0]), won: num(t[1]), gw: num(t[2]), gl: num(t[3]), dd: num(t[4]) }, 1) + mrCal(HD.days, num(tpMan.srvT));
+  } else if (HD && t) h += '<p class="small">No closed manual trade yet.</p>';
+  else if (nAll > 0) h += '<p class="small mrw">The stats row and the calendar come with Zone Manual EA v1.02 (it sends every closed manual trade by its close day).</p>';
   const why = (w) => (w === 5 ? "TP" : w === 4 ? "SL" : w === 3 ? "phone" : w === 6 ? "stop out" : w === 0 || w === 1 || w === 2 ? "MT5" : "");
   if (!tpHist.length) h += '<p class="small">' + (num(tpMan.hn) > 0 ? "Loading the closed trades..." : "No closed manual trade yet.") + "</p>";
-  else h += '<div class="mrl">' + tpHist.map((x) => { const side = num(x[1]) > 0 ? 1 : -1, pts = (num(x[6]) - num(x[4])) * side, pl = num(x[7]);
+  else h += '<div class="lyh2">LAST CLOSED TRADES <b>' + N(tpHist.length) + "</b>" + (num(tpMan.hn) > tpHist.length ? " of " + N(fmt(num(tpMan.hn), 0)) : "") + "</div>" +
+    '<div class="mrl">' + tpHist.map((x) => { const side = num(x[1]) > 0 ? 1 : -1, pts = (num(x[6]) - num(x[4])) * side, pl = num(x[7]);
       return '<div class="mrr"><div class="mr1"><b class="' + (side > 0 ? "cb" : "cs") + '">' + (side > 0 ? "BUY " : "SELL ") + fmt(num(x[2]), 2) + "</b>" + (num(x[9]) === 0 ? "<small>MT5</small>" : "") +
         '<span class="mre">' + why(num(x[8])) + "</span><em>" + N(tpSgn(pts)) + ' pts</em><b class="' + (pl >= 0 ? "up" : "dn") + '">' + N(tpSgn(pl)) + "</b></div>" +
         '<div class="mr2">' + dm(num(x[5])) + " &middot; " + N(fmt(num(x[4]), 2)) + " &rarr; " + N(fmt(num(x[6]), 2)) + "</div></div>"; }).join("") + "</div>";
   return h + "</div>";
 }
-function tpCard() { const on = tpOn && cShow && !cFull; const h = on ? tpCardH() : ""; nbPut("vbq", "q", on, on ? tpSumH() : "", h); }   // v60: a bar
+function mrFit() {                                                    // the box figures get smaller until they fit (as in MAIN EA RESULT)
+  try {
+    const g = document.querySelector("#vbq .mrb5 .grid4"); if (!g) return;
+    for (const sel of [".kpi:not(.klot) .v", ".kpi:not(.klot) .k"]) {
+      const vs = [...g.querySelectorAll(sel)]; if (!vs.length) continue;
+      vs.forEach((v) => { v.style.fontSize = ""; });
+      let f = parseFloat(getComputedStyle(vs[0]).fontSize) || 12, lo = sel.indexOf(".v") > 0 ? 8.5 : 7;
+      while (f > lo && vs.some(fitOver)) { f -= 0.5; vs.forEach((v) => { v.style.fontSize = f + "px"; }); }
+    }
+  } catch (e) {}
+}
+window.addEventListener("resize", mrFit);
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest ? ev.target.closest("[data-mrc],[data-mrlot]") : null; if (!b) return;
+  ev.preventDefault(); ev.stopPropagation();
+  if (b.hasAttribute("data-mrlot")) { const el = $("tplot"); if (el) { try { el.focus(); el.select(); } catch (e) {} } else toast("Turn on the trade panel (the arrows button on the chart) to change the lot."); return; }
+  const k = +b.getAttribute("data-mrc"); if (!mrCalM || !(k === 1 || k === -1)) return;
+  let y = +mrCalM.slice(0, 4), m = +mrCalM.slice(4, 6) + k; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+  mrCalM = y + p2(m); tpCard();
+}, true);
+function tpCard() { const on = tpOn && cShow && !cFull; const h = on ? tpCardH() : "", e = $("vbq"), c0 = e ? e.__c : null; nbPut("vbq", "q", on, on ? tpSumH() : "", h); if (e && e.__c !== c0 && on && isOpen("q")) mrFit(); }   // v60: a bar; v67: + fit
 function tpResTap() {                                                 // the RESULT BAR: to the MANUAL RESULT card (in full screen: the card in a window)
   if (cFull) { dialog(tpCardH() + '<div class="btns"><button class="btn" data-d="no">CLOSE</button></div>'); return; }
   if (!isOpen("q")) { secO += "q"; LS.set("zt.sec", secO); }      // v60: the MANUAL RESULT bar opens
@@ -3688,13 +3819,16 @@ function lwInit() {
 function lwHead() {
   const e = $("zhd"); if (!e || !lw) return;
   const sL = st() || ORDER.map((k) => (ov[k] || {}).st).find((x) => x), pOk = pxOk(), fresh = pOk || (!!sL && Date.now() - num(sL.t) < 150000), liveV = !cEnd;
-  let h = '<span class="hs">' + (sL && sL.sym ? esc(String(sL.sym)) + "&nbsp; " : "") + "M" + cTf + "</span>";
-  h += liveV ? '<span class="' + (fresh ? "hu" : "hs") + '">LIVE</span>' : '<span class="ha">' + dayTx(cEnd - 1) + "</span>";
-  if (liveV && !fresh) h += '<span class="hs">EA offline</span>';
-  if (runBusy) h += '<span class="hs">loading...</span>';
-  if (fpOn) h += '<span class="ha">FP est.</span>';                    // v56: the footprint is an estimate
-  const ab = allBar(), abT = ab.cb + ab.cs;
-  if (abT > 0) { const pb = Math.round(100 * ab.cb / abT); h += '<b class="' + (pb >= 50 ? "hb" : "hr") + '">' + (pb >= 50 ? "BUY " + pb + "%" : "SELL " + (100 - pb) + "%") + "</b>"; }
+  const one = !!$("zcw") && $("zcw").classList.contains("tp1");     // v67: with the trade panel - a small block of up to 3 lines in the one top line
+  const sym = sL && sL.sym ? esc(String(sL.sym)) : "";                // one line: the symbol / M1 + LIVE / BUY or SELL %
+  let h = one ? '<span class="hs h1">' + (sym || "M" + cTf) + "</span>" : '<span class="hs">' + (sym ? sym + "&nbsp; " : "") + "M" + cTf + "</span>", h2 = one && sym ? '<span class="hs">M' + cTf + "</span>" : "";
+  h2 += liveV ? '<span class="' + (fresh ? "hu" : "hs") + '">LIVE</span>' : '<span class="ha">' + dayTx(cEnd - 1) + "</span>";
+  if (liveV && !fresh) h2 += '<span class="hs">EA offline</span>';
+  if (runBusy) h2 += '<span class="hs">loading...</span>';
+  if (fpOn) h2 += '<span class="ha">FP est.</span>';                    // v56: the footprint is an estimate
+  const ab = allBar(), abT = ab.cb + ab.cs; let h3 = "";
+  if (abT > 0) { const pb = Math.round(100 * ab.cb / abT); h3 = '<b class="' + (pb >= 50 ? "hb" : "hr") + (one ? " h3" : "") + '">' + (pb >= 50 ? "BUY " + pb + "%" : "SELL " + (100 - pb) + "%") + "</b>"; }
+  h += one ? '<span class="h2">' + h2 + "</span>" + h3 : h2 + h3;
   if (lwHd !== h) { lwHd = h; e.innerHTML = h; }
 }
 function lwMsg() {
@@ -3715,9 +3849,10 @@ function lwPs() {
   if (!lw) return; const e = $("zps"), f = document.querySelector("#zcw .zfs");
   const w = Math.max(44, lw.chart.priceScale("right").width() || 60), b = Math.max(20, lw.chart.timeScale().height() || 26) + erPaneH();
   if (e) { if (e.style.width !== w + "px") e.style.width = w + "px"; if (e.style.bottom !== b + "px") e.style.bottom = b + "px"; }
-  if (f && f.style.right !== w + 6 + "px") f.style.right = w + 6 + "px";
-  const tb = document.querySelector("#zcw .ztb"), tq = $("ztp");                 // v58: the trade button beside it, the trade panel up to the prices
-  if (tb && tb.style.right !== w + 50 + "px") tb.style.right = w + 50 + "px"; if (tq && tq.style.right !== w + 6 + "px") tq.style.right = w + 6 + "px";
+  const zw = $("zcw"), zr = w + 3 + "px";                                  // v67: the full-screen and trade buttons and the one top line end beside the prices
+  if (zw && zw.style.getPropertyValue("--zr") !== zr) zw.style.setProperty("--zr", zr);
+  const tb = document.querySelector("#zcw .ztb"), tq = $("ztp");
+  for (const x of [f, tb, tq]) if (x && x.style.right) x.style.right = "";
 }
 function psBind(el) {
   let s = null, tapT = 0;
@@ -4020,7 +4155,7 @@ function render() {
   let er = "";
   if (!ready()) er = '<div class="err">' + T("e_cfg") + "</div>"; else if (conn.err) er = '<div class="err">' + T(conn.err) + "</div>";
   if (!$("vSB")) { $("view").innerHTML = '<div id="vc"></div><div id="ve"></div><div id="vSB"></div>' + BW.map((k) => '<div class="bw" id="w_' + k + '"><div id="' + k + '"></div></div>').join("") + '<div id="vbmv"></div><div id="v4"></div><div id="v6"></div><div id="v7"></div>'; last = {}; }
-  chartCard(); put("ve", er); const B = barsOf(); put("v5", B.r); put("v0", B.z); put("vIT", B.t); put("vSB", ""); put("vSm", B.m); put("vSs", B.s); put("v1", B.u); put("vXe", B.xe); put("vXl", B.xl); put("v4", B.o); put("v6", B.c); put("v7", vFoot()); try { mgUpd(); loUpd(); } catch (e) {} try { lyCard(); } catch (e) {} fitKpi(); drawChart(); tick(); bOrdApply(); bmvCtl(); beams();   // v42: the bars; v43: their light; v63: their order
+  chartCard(); put("ve", er); const B = barsOf(); put("v5", B.r); put("vRS", B.y); put("v0", B.z); put("vIT", B.t); put("vSB", ""); put("vSm", B.m); put("vSs", B.s); put("v1", B.u); put("vXe", B.xe); put("vXl", B.xl); put("v4", B.o); put("v6", B.c); put("v7", vFoot()); try { mgUpd(); loUpd(); } catch (e) {} try { lyCard(); } catch (e) {} fitKpi(); drawChart(); tick(); bOrdApply(); bmvCtl(); beams();   // v42: the bars; v43: their light; v63: their order
 }
 window.addEventListener("resize", () => { chartCard(); drawChart(); beams(); });
 //--- dialogs ------------------------------------------------------------------------------------------------------------------
@@ -4251,7 +4386,7 @@ document.addEventListener("click", (ev) => {
   if (b.hasAttribute("data-lot")) { send(b.getAttribute("data-lot")); return; }
   if (b.hasAttribute("data-lt")) { lotTab(); return; }                 // v32: the LOT box
   if (b.hasAttribute("data-rs")) {
-    const k = b.getAttribute("data-rs"); rbOpen = false; LS.set("zt.rbo", "0");     // v41: choosing one closes SYSTEMS
+    const k = b.getAttribute("data-rs"); rbOpen = false; LS.set("zt.rbo", "0"); if (isOpen("y")) { secO = secO.split("y").join(""); LS.set("zt.sec", secO); }     // v41 / v67: choosing one closes RESULT SYSTEMS
     if (k === "a" || k === "v" || k === "x") { rGrp = k; LS.set("zt.rgrp", k); if (grpKeys(k).some((x) => !testOf(x) || !(isAct(stAny(x)) ? histOf(x) : vtOf(x)))) tOv = 0; render(); }
     else if (SRC[k] && !busy) { if (k !== node) selNode(k); else { rGrp = ""; LS.set("zt.rgrp", ""); render(); } }
     return;
@@ -4309,12 +4444,16 @@ function lyCard() { const on = !!lyD && lyAcc === cur && !cFull; nbPut("vbl", "l
 function lyFit() {                                                  // the box figures get smaller until they fit (as fitKpi), the lines under them too
   try {
     const g = document.querySelector("#vbl .lyb .grid4"); if (!g) return;
-    for (const sel of [".kpi .v", ".kpi .k"]) {
-      const vs = [...g.querySelectorAll(sel)]; if (!vs.length) continue;
-      vs.forEach((v) => { v.style.fontSize = ""; });
-      let f = parseFloat(getComputedStyle(vs[0]).fontSize) || 12, lo = sel === ".kpi .v" ? 8.5 : 7;
-      while (f > lo && vs.some((v) => v.scrollWidth > v.clientWidth + 0.5)) { f -= 0.5; vs.forEach((v) => { v.style.fontSize = f + "px"; }); }
-    }
+    const go = () => { let bad = false;
+      for (const sel of [".kpi:not(.klot) .v", ".kpi:not(.klot) .k"]) {   // v67: the LOT box keeps its size (as in MAIN EA RESULT)
+        const vs = [...g.querySelectorAll(sel)]; if (!vs.length) continue;
+        vs.forEach((v) => { v.style.fontSize = ""; });
+        let f = parseFloat(getComputedStyle(vs[0]).fontSize) || 12, lo = sel.indexOf(".v") > 0 ? 8.5 : 7;
+        while (f > lo && vs.some(fitOver)) { f -= 0.5; vs.forEach((v) => { v.style.fontSize = f + "px"; }); }
+        if (vs.some(fitOver)) bad = true;
+      }
+      return bad; };
+    g.classList.remove("ly33"); if (go()) { g.classList.add("ly33"); go(); }   // v67: still too long -> two rows of three
   } catch (e) {}
 }
 window.addEventListener("resize", lyFit);
@@ -4362,7 +4501,8 @@ function lyBoxes() {                                                // LIVE: tod
   const t = Array.isArray(s ? d.ts : d.tl) ? (s ? d.ts : d.tl) : [0, 0, 0, 0], tr = (n) => N(fmt(n, 0)) + (n === 1 ? " trade" : " trades");
   const kpi = (k, v, sub) => '<div class="kpi"><div class="k">' + k + '</div><div class="v">' + money(v) + '</div><div class="k">' + sub + "</div></div>";
   return '<div class="rcard lyb"><div class="grid4 g5 lyg5">' + kpi("today", a[0], tr(a[1])) + kpi("7 days", a[2], tr(a[3])) + kpi("30 days", a[4], tr(a[5])) + kpi("total", num(t[2]) - num(t[3]), tr(num(t[0]))) +
-    '<div class="kpi kop"><div class="k">open</div><div class="v">' + money(num(s ? d.So : d.Lo)) + '</div><div class="k">' + (s ? "same trades" : "of " + N(fmt(num(d.lvl), 0))) + "</div></div></div></div>";
+    '<div class="kpi kop"><div class="k">open</div><div class="v">' + money(num(s ? d.So : d.Lo)) + '</div><div class="k">' + (s ? "same trades" : "of " + N(fmt(num(d.lvl), 0))) + "</div></div>" +
+    '<button type="button" class="kpi klot" data-lylot="1"><div class="k">lot</div><div class="v">' + N(fmt(num(d.lot) > 0 ? num(d.lot) : 0.02, 2)) + '</div><div class="k">layer</div></button></div></div>';   // v67: the 6th box
 }
 const lyDayTx = (v) => (innerWidth <= 360 && Math.abs(v) >= 999.5 ? (v > 0 ? "+" : "-") + fmt(Math.abs(v) / 1000, Math.abs(v) >= 9950 ? 0 : 1) + "k" : sgn(v, 0));   // small phones: 3.8k
 function lyCal(V, md) {                                             // the month calendar, as in RESULT
@@ -4382,13 +4522,66 @@ function lyCal(V, md) {                                             // the month
     '</span><button class="ib" data-lyc="1"' + (m >= lastM ? " disabled" : "") + ">&rsaquo;</button></div>" +
     '<div class="cal lycal k' + (md === 3 ? 2 : md === 4 ? 1 : md) + '">' + T("wd").map((w) => '<div class="wd">' + w + "</div>").join("") + cells + "</div>";
 }
+// v67: LEVEL LAYER RESULT - the LOT box (the input "Layer lot" of the Level Layer EA; the phone cannot change it) and the blue BALANCE box as in
+// MAIN EA RESULT. Job #271's 6.5-year test (1 Jun 2020 - 11 Dec 2026, TRAILING + STOP ON ENTRY, each minute's first price, open trades included),
+// per 0.01 lot: L = the deepest fall of the layer's copies alone; S = of the main EA's 100 systems; r = the fall of S + r x L (the main EA and the
+// layer on one account, r = layer lot / main lot) for r = 0 and every p/q (p, q = 1..10), job #272. In between: the straight line between the
+// two nearest (the fall is a convex function of r: never less than the true figure); past 10: the two falls added (never less either).
+const LYB = {"L":55400.134,"S":64993.485,"r":[[0,64993.485],[0.1,68120.681],[0.111111,68468.148],[0.125,68902.481],[0.142857,69460.908],[0.166667,70205.479],[0.2,71247.878],[0.222222,71942.81],[0.25,72811.476],[0.285714,73928.332],[0.3,74375.074],[0.333333,75711.375],[0.375,77840.76],[0.4,79118.392],[0.428571,80578.542],[0.444444,81389.736],[0.5,84228.917],[0.555556,87068.097],[0.571429,87879.291],[0.6,89339.441],[0.625,90617.073],[0.666667,92746.458],[0.7,94449.966],[0.714286,95180.041],[0.75,97005.229],[0.777778,98424.819],[0.8,99560.491],[0.833333,101264.0],[0.857143,102480.791],[0.875,103393.385],[0.888889,104103.18],[0.9,104671.016],[1.0,109781.541],[1.111111,115459.902],[1.125,116169.697],[1.142857,117082.291],[1.166667,118299.083],[1.2,120002.591],[1.25,122557.853],[1.285714,124383.041],[1.333333,126816.624],[1.4,130223.641],[1.428571,131683.791],[1.5,135334.166],[1.6,140444.69],[1.666667,143851.707],[1.75,148110.478],[1.8,150665.74],[2.0,160886.79],[2.25,173663.102],[2.333333,177921.873],[2.5,186439.415],[2.666667,194962.104],[3.0,213428.815],[3.333333,231895.526],[3.5,241128.882],[4.0,268828.949],[4.5,296529.016],[5.0,324229.083],[6.0,379629.217],[7.0,435029.351],[8.0,490429.485],[9.0,545829.619],[10.0,601229.753]]};
+function lyDDT(a, b) {                                              // the deepest fall at main lot a and layer lot b (100 = tick value of gold)
+  if (!(b > 0)) return a > 0 ? (LYB.S * a) / 0.01 : 0;
+  if (!(a > 0)) return (LYB.L * b) / 0.01;
+  const r = b / a, R = LYB.r;
+  if (r > R[R.length - 1][0] + 1e-9) return (LYB.S * a + LYB.L * b) / 0.01;
+  let i = 1; while (i < R.length - 1 && R[i][0] < r - 1e-12) i++;
+  const p = R[i - 1], q = R[i], f = p[1] + ((q[1] - p[1]) * (r - p[0])) / (q[0] - p[0]);
+  return (f * a) / 0.01;
+}
+function lyBalQ() {                                                 // the figures of the box: the layer's lot b, the main EA's lot a (its ACTUAL systems)
+  const d = lyD, b = num(d.lot) > 0 ? num(d.lot) : 0.02, k = (num(d.tv) > 0 ? num(d.tv) : 100) / 100, p = ddPct(), P = p / 100;
+  let q = null; try { q = ddCalc(grpKeys("x").map(stAny)); } catch (e) { q = null; }
+  const a = q && q.lot > 0 ? q.lot : 0, d1 = ((LYB.L * b) / 0.01) * k, d2 = a > 0 ? lyDDT(a, b) * k : 0;
+  return { b: b, a: a, k: k, p: p, d1: d1, n1: d1 / P, d2: d2, n2: d2 / P, bal: q ? q.bal : 0, same: q ? q.same : true, m: q ? q.m : null, nA: q ? q.n : 0 };
+}
+function lyBal() {
+  const q = lyBalQ(), part = (k, e, v, c) => '<div class="ddp"><span class="ddk">' + k + (e ? " <em>" + e + "</em>" : "") + '</span><span class="ddv' + (c ? " " + c : "") + '">' + v + "</span></div>";
+  const two = q.a > 0, low = q.bal > 0 && q.bal < (two ? q.n2 : q.n1), mt = q.a > 0 ? "main EA " + (q.same ? "" : "up to ") + fmt(q.a, 2) + " + layer " + fmt(q.b, 2) : "";
+  return '<button type="button" class="ddbox lyddb" data-lyddb="1">' + part("BALANCE", "for layer lot " + fmt(q.b, 2), N(fmt(q.n1, 0))) +
+    (two ? part("+ MAIN EA", mt, N(fmt(q.n2, 0)), "ly2") : "") + '<div class="ddl"></div>' + part("MAX DRAWDOWN", "layer alone", N(fmt(q.d1, 0)), "dn") +
+    (two ? part("+ MAIN EA", "together, with open trades", N(fmt(q.d2, 0)), "dn") : "") +
+    '<div class="dds">the deepest fall = ' + q.p + "% of this balance &middot; 6.5-year test, TRAILING + STOP ON ENTRY" + (two ? "" : " &middot; no ACTUAL system in the main EA now") +
+    (q.m != null && q.m !== 2 && two ? ' &middot; <span class="ddw">your main EA ends trades with ' + MGN[q.m] + "</span>" : "") +
+    (low ? ' &middot; <span class="ddw">your balance ' + N(fmt(q.bal, 0)) + " is less</span>" : "") + " &middot; tap for every lot</div></button>";
+}
+function lyBalWinH() {
+  const q = lyBalQ(), P = q.p / 100, two = q.a > 0;
+  const rows = [0.01, 0.02, 0.03, 0.04, 0.05, 0.1].map((l) => { const d1 = ((LYB.L * l) / 0.01) * q.k, d2 = two ? lyDDT(q.a, l) * q.k : 0;
+    return "<tr" + (Math.abs(l - q.b) < 0.005 ? ' class="on"' : "") + "><td>" + fmt(l, 2) + "</td><td>" + N(fmt(d1 / P, 0)) + "</td><td>" + N(fmt(d1, 0)) + "</td>" + (two ? "<td>" + N(fmt(d2 / P, 0)) + "</td><td>" + N(fmt(d2, 0)) + "</td>" : "") + "</tr>"; }).join("");
+  const pctNow = q.bal > 0 ? (100 * (two ? q.d2 : q.d1)) / q.bal : 0;
+  const you = !(q.bal > 0) ? "" : "<p>Your balance now: <b>" + N(fmt(q.bal, 2)) + "</b>. " + (two ? "With the main EA at lot " + fmt(q.a, 2) + " and the layer at " + fmt(q.b, 2) : "With the layer at lot " + fmt(q.b, 2)) +
+    " the deepest fall of the test would be <b" + (pctNow > q.p ? ' class="dn"' : "") + ">" + N(fmt(pctNow, 0)) + "%</b> of it" + (pctNow >= 100 ? " - more than the whole balance: the broker would have closed the account (stop out)." : ".") + "</p>";
+  return "<p>From the 6.5-year test (1 Jun 2020 - 11 Dec 2026) of the Level Layer rule on the 100 systems' trades with <b>TRAILING + STOP ON ENTRY</b>, minute by minute (each minute's first price), open trades included:</p>" +
+    "<p>The layer alone: the deepest fall <b>" + N(fmt(LYB.L * q.k, 0)) + "</b> at lot 0.01 (2 Feb - 17 Mar 2026). The main EA alone: " + N(fmt(LYB.S * q.k, 0)) + " at 0.01 (28 Jan - 19 Feb 2026). Both at 0.01 on one account: <b>" + N(fmt(lyDDT(0.01, 0.01) * q.k, 0)) + "</b> (28 Jan - 17 Mar 2026) - less than the two added, because their worst days are not all the same.</p>" +
+    '<p class="small">The fall you accept - the balance is the deepest fall divided by it (the same choice as in MAIN EA RESULT):</p><div class="ddopt">' + [10, 20, 30, 50].map((v) => '<button type="button" data-lyddp="' + v + '"' + (v === q.p ? ' class="on"' : "") + ">" + v + "%</button>").join("") + "</div>" +
+    '<table class="ddtab"><tr><th>layer lot</th><th>balance</th><th>max dd</th>' + (two ? "<th>+ main " + fmt(q.a, 2) + "</th><th>max dd</th>" : "") + "</tr>" + rows + "</table>" + you +
+    '<p class="small">The layer\'s lot is the input &quot;Layer lot&quot; of the Level Layer EA in MT5 (now ' + fmt(q.b, 2) + "); the phone cannot change it. " + (two ? "The main EA's lot = the biggest lot of its ACTUAL systems. " : "") +
+    "A past fall is not the biggest possible one. A fall of 50% needs +100% to come back. Not financial advice.</p>";
+}
+function lyBalWin() {
+  if (!lyD) return;
+  dialog('<h3>LEVEL LAYER BALANCE</h3><div id="lyw">' + lyBalWinH() + '</div><div class="btns"><button class="btn pri" data-d="no">CLOSE</button></div>');
+  const hook = () => { const w = $("lyw"); if (!w) return; w.querySelectorAll("[data-lyddp]").forEach((b) => b.addEventListener("click", () => {
+    LS.set("zt.ddp", +b.getAttribute("data-lyddp")); w.innerHTML = lyBalWinH(); hook(); render(); lyCard(); })); };
+  hook();
+}
+document.addEventListener("click", (ev) => { const b = ev.target.closest ? ev.target.closest("[data-lyddb],[data-lylot]") : null; if (!b) return; ev.preventDefault(); ev.stopPropagation(); lyBalWin(); }, true);
 function lyCardH() {
   const d = lyD, fresh = lyFresh(), lv = num(d.lvl), ago = Math.max(0, Math.round((Date.now() - num(d.t)) / 1000)), s = lySide === "s", md = lyMode;
-  let h = '<div class="mrc lyc"><div class="mrh"><b>LEVEL LAYER</b><span>' + (fresh ? "lot " + fmt(num(d.lot), 2) + " &middot; all closed at " + fmt(lv, 0) : "Level Layer EA not running") + "</span></div>";
+  let h = '<div class="mrc lyc"><div class="mrh"><b>LEVEL LAYER RESULT</b><span>' + (fresh ? "lot " + fmt(num(d.lot), 2) + " &middot; all closed at " + fmt(lv, 0) : "Level Layer EA not running") + "</span></div>";
   if (!fresh) h += '<p class="small lyw">No data from the Level Layer EA for ' + lyAgo(ago) + ". Is MT5 running with the EA on its chart?</p>";
   else if (num(d.on) === 0) h += '<p class="small lyw">The layer is OFF (input &quot;Layer on&quot;): no new copies.</p>';
   else if (num(d.algo) === 0) h += '<p class="small lyw">Algo Trading is OFF in MT5: no new copies.</p>';
-  h += lyBoxes();
+  h += lyBoxes() + lyBal();                                          // v67: + the blue BALANCE box
   h += '<div class="pseg lys">' + [["l", "LAYER"], ["s", "SAME TRADES"]].map((x) => '<button class="zr' + (lySide === x[0] ? " on" : "") + '" data-lys="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>";
   h += '<div class="seg">' + [0, 4, 1, 2, 3].map((k) => '<button class="sg m' + k + (k === md ? " on" : "") + '" data-lym="' + k + '"><span class="sgt"><span class="sd"></span>' + T("cmt" + k) + "</span><b>" + T("cmb" + k) + "</b></button>").join("") + "</div>";
   const V = lyView();
