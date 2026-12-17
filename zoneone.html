@@ -663,6 +663,40 @@ html[data-skin="light"] .cbm input{color-scheme:light}
 /* narrow phones: the name in a thin line on top, the rest in one line under it */
 @media (max-width:380px){.zcw{--zb:28px}.zcw.tp1 .zhd{height:auto;width:auto;right:calc(var(--zr) + 2 * var(--zb) + 8px);flex-direction:row;justify-content:flex-start;align-items:baseline;gap:5px;top:3px;font-size:9.5px}
   .zcw.tp1 .zhd .h2{gap:5px}.zcw.tp1 .ztp{top:19px;left:6px}.zcw.tp1 .ztb,.zcw.tp1 .zfs{top:19px}}
+/* v69: SELL / BUY names and prices stay inside their boxes (the page makes them smaller when needed) */
+.ztp .tps small,.ztp .tpb small{display:block;max-width:100%;white-space:nowrap;overflow:hidden}
+.ztp .tps b,.ztp .tpb b{display:block;max-width:100%;white-space:nowrap;overflow:hidden}
+/* v69: the sign on MKT / LMT: turning ring = waiting for the EA, green tick = done / filled, red cross = not done, hourglass = an order waits */
+.ztp .tpk{position:relative;overflow:visible}
+.ztp .tpk::after{content:none;position:absolute;top:-5px;right:-8px;width:12px;height:12px;border-radius:50%;box-sizing:border-box;font-size:8px;font-weight:900;line-height:12px;text-align:center;color:#fff;z-index:2;pointer-events:none}
+.ztp .tpk.iw::after{content:"";border:2px solid rgba(255,193,7,.3);border-top-color:#FFC107;background:rgba(14,19,32,.95);animation:tpspin .8s linear infinite}
+.ztp .tpk.iok::after{content:"\2713";background:#00C853}
+.ztp .tpk.ino::after{content:"\2715";background:#F23645}
+.ztp .tpk.ih::after{content:"\231B";background:rgba(14,19,32,.95);border:1px solid #FFC107;font-size:7px;line-height:10px}
+@keyframes tpspin{to{transform:rotate(360deg)}}
+/* v70: PREDICTION */
+.sbar.kpr{--sbk:#38BDF8}
+.prc .prt{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.prc .prt button{min-width:34px;min-height:32px;border-radius:9px;border:1px solid var(--line);background:rgba(14,19,32,.9);color:var(--sec);font:inherit;font-weight:800;font-size:12px}
+.prc .prt button.on{background:#38BDF8;color:#04121c;border-color:#38BDF8}
+.prc .prt span{font-size:11px;color:var(--sec);margin:0 2px 0 6px}
+.prc .prtab{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums;margin:6px 0}
+.prc .prtab th{font-size:9.5px;color:var(--sec);font-weight:700;text-align:right;padding:4px 3px;letter-spacing:.03em}
+.prc .prtab td{text-align:right;padding:5px 3px;border-top:1px solid var(--line)}
+.prc .prtab th:first-child,.prc .prtab td:first-child{text-align:left}
+.prc .prtab tr.off td{opacity:.45}
+.prc .prn{color:var(--sec)}
+html[data-skin="light"] .prc .prt button{background:#fff}
+/* v71: PREDICTION - the 8 experts */
+.prc .prv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0}
+.prc .prv span{font-size:10.5px;font-weight:800;text-align:center;padding:5px 2px;border-radius:7px;border:1px solid var(--line);color:var(--sec);white-space:nowrap;overflow:hidden}
+.prc .prv span.up{color:#00E676;border-color:rgba(0,230,118,.45)}
+.prc .prv span.dn{color:#F23645;border-color:rgba(242,54,69,.45)}
+.prc .prtab tr.now td{background:rgba(56,189,248,.14);font-weight:800}
+.prc .prr{border-left:3px solid #38BDF8;padding-left:8px}
+.prc .up{color:#00E676}
+.prc .dn{color:#F23645}
+@media (max-width:360px){.prc .prv span{font-size:9.5px;padding:5px 1px;letter-spacing:-.01em}}
 </style>
 </head>
 <body>
@@ -785,7 +819,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v67.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v71.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -1276,7 +1310,7 @@ function vFoot() {
   const s = st(); if (!s) return "";
   const g = s.sig || [];
   return '<div class="note" style="text-align:center">' + T("f_bal") + " " + N(fmt(s.bal, 2)) + " &middot; " + T("f_eq") + " " + N(fmt(s.eq, 2)) + " " + N(esc(s.cur || "")) + "<br>" +
-    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v67") + "</div>";
+    T("f_cnt", { a: N(num(g[0])), b: N(num(g[1])), c: N(num(g[2])), d: N(num(g[3])), e: N(num(g[4])) }) + "<br>" + N("Zone ALL-IN EA v" + esc(s.ea || s.v || "?") + " &middot; page v70") + "</div>";
 }
 //--- all the zone sources: state, lot and the last 90 days on this broker (two small requests a source, once a minute) -------
 let ov = {}, ovDone = false;
@@ -1417,7 +1451,7 @@ function beams0() {
 // v63: the 11 big bars move up and down. Each bar has its own place (.bw, CSS order 20 + its place); the phone keeps the order (zt.bord).
 // Press and hold a bar for 0.45 s: it lifts and follows the finger (near the top / bottom the page scrolls by itself); let go = it stays there.
 // A tap still opens / closes; a swipe (the finger moves first) still scrolls. Or MOVE BARS under the last bar: up / down buttons on every bar shown.
-var BW = ["v5", "vRS", "v0", "vIT", "vSm", "vSs", "v1", "vXe", "vXl", "vbl", "vbq", "vbe", "vbf"];   // v65: vbl = LEVEL LAYER; v67: vRS = RESULT SYSTEMS (after MAIN EA RESULT)
+var BW = ["v5", "vRS", "v0", "vIT", "vSm", "vSs", "v1", "vXe", "vXl", "vbl", "vbq", "vbe", "vbf", "vPR"];   // v70: vPR = PREDICTION   // v65: vbl = LEVEL LAYER; v67: vRS = RESULT SYSTEMS (after MAIN EA RESULT)
 var bOrd = (function () { const o = LS.get("zt.bord", null); if (!Array.isArray(o)) return BW.slice();
   const a = o.filter((k, i) => BW.indexOf(k) >= 0 && o.indexOf(k) === i);                    // v65: the saved order of the bars that exist
   for (const k of BW) if (a.indexOf(k) < 0) { const p = BW.indexOf(k); a.splice(p > 0 ? a.indexOf(BW[p - 1]) + 1 : 0, 0, k); }   // a new bar: after the bar before it
@@ -1878,7 +1912,7 @@ function vBars(ex) {                                                 // v24: ACT
 const LWC = window.LightweightCharts || null;
 try { if (window.matchMedia && matchMedia("(hover: none)").matches) document.documentElement.classList.add("tch"); } catch (e) {}
 const LWF = '-apple-system,"Segoe UI",Roboto,Arial,sans-serif', UPC = "#26A69A", DNC = "#EF5350", ZBC = "#2ECC8F", ZSC = "#FF5C5C", AMBC = "#F0B90B";
-const LWOFF = 4, LWBS0 = 5;                                            // candles of room at the right of the newest one; the normal width of a candle
+let LWOFF = 4; const LWBS0 = 5;                                         // candles of room at the right of the newest one (v70: prediction candles + 1); the normal width of a candle
 let lwTgt = null, lwTgtT = 0, lwLMT = 0, lwPend = null, lwBsLock = false, lw = null, lwEl = null, lwReq = null, lwM = null, lwHd = "", lwMs = "", lwKeep = null, lwOldT = 0, lwBsT = 0, lwRT = 0, lwDown = false, lwUpT = 0, lwMoveT = 0, lwWantR = false;
 let lwBs = Math.min(120, Math.max(0.6, num(LS.get("zt.bs", "")) || LWBS0));         // the width of a candle (two fingers change it; the phone remembers it)
 // THE ROW OF CANDLES the engine holds: one unbroken row of one candle size. live = it reaches the newest candle and follows the price.
@@ -2241,7 +2275,7 @@ const lwPaint = () => { if (lwReq) { try { lwReq(); } catch (e) {} } };
 //    v49: the LINE that is drawn is smooth - an EMA of the snake line ("Line smoothing", start 10), started again at every colour
 //    change, so each green / red piece begins where the snake begins. Display only: the colours and the minute each colour starts
 //    are the snake's own (val / st unchanged); 0 = the line as before.
-const SNK0 = { on: 1, method: "pa", win: 1, ma: 100, req3: 1, size: 1, ema: 20, shift: 3, lw: 2, ribbon: 1, rscale: 0.5, rtr: 75, msrc: "Both", smooth: 5, m2: 1, lw2: 1, vol: 1, sm: 10, star: 1, stmin: 3, clx: 1 };
+const SNK0 = { on: 1, method: "pa", win: 1, ma: 100, req3: 1, size: 1, ema: 20, shift: 3, lw: 2, ribbon: 1, rscale: 0.5, rtr: 75, msrc: "Both", smooth: 5, m2: 1, lw2: 1, vol: 1, sm: 10, star: 1, stmin: 3, clx: 1, clxmin: 2.5 };
 const SNK_UP = "#00E676", SNK_DN = "#F23645", SNK_WARM = 300;      // TradingView's lime and red; the first 300 candles only warm the snake up
 function snkFix(o) {
   o = o && typeof o === "object" ? o : {};
@@ -2251,7 +2285,7 @@ function snkFix(o) {
   return { on: B(o.on, 1), method: o.method === "ob" ? "ob" : "pa", win: I(o.win, 1, 240, 1), ma: I(o.ma, 1, 500, 100), req3: B(o.req3, 1),
     size: F(o.size, 0, 10, 1), ema: I(o.ema, 1, 500, 20), shift: F(o.shift, 0, 20, 3), lw: I(o.lw, 1, 4, 2), ribbon: B(o.ribbon, 1),
     rscale: F(o.rscale, 0, 5, 0.5), rtr: I(o.rtr, 0, 100, 75), msrc: ["Price", "Delta", "Both"].indexOf(o.msrc) >= 0 ? o.msrc : "Both",
-    smooth: I(o.smooth, 1, 100, 5), m2: B(o.m2, 1), lw2: I(o.lw2, 1, 3, 1), vol: B(o.vol, 1), sm: I(o.sm, 0, 50, 10), star: B(o.star, 1), stmin: I(o.stmin, 3, 5, 3), clx: B(o.clx, 1) };
+    smooth: I(o.smooth, 1, 100, 5), m2: B(o.m2, 1), lw2: I(o.lw2, 1, 3, 1), vol: B(o.vol, 1), sm: I(o.sm, 0, 50, 10), star: B(o.star, 1), stmin: I(o.stmin, 3, 5, 3), clx: B(o.clx, 1), clxmin: o.clxmin !== "" && o.clxmin != null && [0, 1.5, 2, 2.5, 3, 3.5, 4].indexOf(+o.clxmin) >= 0 ? +o.clxmin : 2.5 };
 }
 // one run of the script on bars B ({o,h,l,c}) with the requested 1-minute values IN[i] = [o, h, l, c, v, close two back] (NaN = na)
 function snkRun(B, IN, P) {
@@ -2481,35 +2515,40 @@ function snkDraw(sc) {
       }
     }
   }
-  if (R.clx && R.clx.length) {                                      // v67: one arrow over the climax candle of every snake
+  if (R.clx && R.clx.length) {                                      // v67: one arrow at the climax candle of every snake
     for (const c of R.clx) {
       if (c.i < a0 || c.i > b0) continue;
-      const b = run.B[c.i], x = X(c.i), y = b ? Y(b.h) : null; if (x == null || y == null) continue;
-      snkArrow(ctx, x, y - 4, c.s === 1 ? SNK_UP : SNK_DN);
+      const top = c.s === 1, b = run.B[c.i], x = X(c.i), y = b ? Y(top ? b.h : b.l) : null; if (x == null || y == null) continue;
+      snkArrow(ctx, x, top ? y - 4 : y + 4, top ? SNK_DN : SNK_UP, !top);   // v69: green snake = RED arrow on top (down), red snake = GREEN arrow under (up)
     }
   }
 }
 // v67: the CLIMAX of every snake - the candle with the highest volume while the snake keeps one colour (green or red), from its first
 // to its last candle; the snake that is still running: its highest candle so far (the arrow moves when a higher one comes).
 // Volume = exactly the grey volume bar of the bottom pane (EFFORT & RESULT): the candle's tick volume / its average of the last "MA" candles
-// (the pane's setting) x 2; before that many candles: the tick volume itself. Equal: the first. One arrow over that candle's high,
-// pointing down at it, in the snake's colour.
-function snkClx(B, st, w0) {
+// (the pane's setting) x 2; before that many candles: the tick volume itself. Equal: the first. One arrow per snake, a REVERSAL mark (v69):
+// a GREEN snake's climax = a possible top -> a RED arrow over the candle's high pointing down; a RED snake's climax = a possible bottom
+// (exhaustion) -> a GREEN arrow under the candle's low pointing up.
+const SNK_CLX_SKIP = 3;                                              // v69: the first 3 candles of a snake are not looked at
+function snkClx(B, st, w0, mn) {                                    // v69: mn = the grey bar must reach -mn (2.50) or deeper
   const n = B.length, V = new Float64Array(n), L = Math.max(1, Math.round(num(erO && erO.ma) || 20)), W = new Float64Array(n);
   for (let i = 0; i < n; i++) V[i] = num(B[i].v);
-  for (let i = 0; i < n; i++) { const a = erSma(V, i, L); W[i] = a === a && a !== 0 ? (V[i] / a) * 2 : V[i]; }
+  for (let i = 0; i < n; i++) { const a = erSma(V, i, L); W[i] = a === a && a !== 0 ? (V[i] / a) * 2 : -1; }   // v69: no average yet = no climax
   const out = []; let i = Math.max(0, w0);
   while (i < n) {
     const s = st[i]; if (s !== 1 && s !== -1) { i++; continue; }
-    let j = i, k = i;
-    while (j + 1 < n && st[j + 1] === s) { j++; if (W[j] > W[k]) k = j; }
-    out.push({ i: k, s: s, a: i, b: j, v: V[k], w: W[k] }); i = j + 1;
+    let j = i; while (j + 1 < n && st[j + 1] === s) j++;
+    if (j - i + 1 > SNK_CLX_SKIP) {                                  // v69: from the 4th candle of the snake on; 3 or fewer candles: no arrow
+      let k = i + SNK_CLX_SKIP; for (let q = k + 1; q <= j; q++) if (W[q] > W[k]) k = q;
+      if (W[k] >= 0 && W[k] >= (num(mn) || 0)) out.push({ i: k, s: s, a: i, b: j, v: V[k], w: W[k] });   // v69: only at -2.50 or deeper
+    }
+    i = j + 1;
   }
   return out;
 }
-function snkArrow(ctx, x, y, col) {                                  // the tip at (x, y); the head 14 px wide, the whole arrow 19 px high
-  const hw = 7, hh = 9, sw = 2.6, sh = 10;
-  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - hw, y - hh); ctx.lineTo(x - sw, y - hh); ctx.lineTo(x - sw, y - hh - sh); ctx.lineTo(x + sw, y - hh - sh); ctx.lineTo(x + sw, y - hh); ctx.lineTo(x + hw, y - hh); ctx.closePath();
+function snkArrow(ctx, x, y, col, up) {                              // the tip at (x, y); the head 14 px wide, the whole arrow 19 px long
+  const hw = 7, hh = 9, sw = 2.6, sh = 10, d = up ? -1 : 1;            // v68: up = the tip on top (the arrow under the candle, pointing up)
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - hw, y - d * hh); ctx.lineTo(x - sw, y - d * hh); ctx.lineTo(x - sw, y - d * (hh + sh)); ctx.lineTo(x + sw, y - d * (hh + sh)); ctx.lineTo(x + sw, y - d * hh); ctx.lineTo(x + hw, y - d * hh); ctx.closePath();
   ctx.lineJoin = "round"; ctx.lineWidth = 1.4; ctx.strokeStyle = "rgba(8,12,22,0.9)"; ctx.stroke(); ctx.fillStyle = col; ctx.fill();
 }
 const snkRen = { draw(target) { try { target.useMediaCoordinateSpace(snkDraw); } catch (e) {} } };
@@ -2538,7 +2577,7 @@ function snkSync() {                                                   // after 
     snkSig = sig; snkRB = B; snkRes = snkCalc(B, snk, !!run.live);
     snkRes.stars = [];                                                  // v50: the strength stars of the closed candles
     if (snk.star && B.length > SNK_WARM + 2) snkRes.stars = strStars(strScores(B, !!snkRes.vol), snkRes.st, SNK_WARM, B.length - 1 - (run.live ? 1 : 0), snk.stmin);
-    snkRes.clx = snk.clx && snkHasV(B) ? snkClx(B, snkRes.st, SNK_WARM) : [];   // v67: the climax candle of every snake
+    snkRes.clx = snk.clx && snkHasV(B) ? snkClx(B, snkRes.st, SNK_WARM, snk.clxmin) : [];   // v67: the climax candle of every snake
     if (snkReq) snkReq();
   } catch (e) {}
 }
@@ -2552,7 +2591,7 @@ function snkForm() {
   const vn = !s.vol ? "Volume: off &ndash; every candle counts as 1." : !snkRes ? "Volume: shown on the M1 chart." :
     snkRes.vol ? "Volume now: the EA&rsquo;s tick volume &#10003;" : "Volume now: not in the candles yet (needs Zone All-In EA v1.25) &ndash; 1 used.";
   return '<h4 class="snh">SNAKE &middot; M1 chart</h4><p class="snv" id="sn_vnote">' + vn + '</p><div class="sng">' +
-    f("Snake", sel("sn_on", s.on, YN)) + f("Line smoothing (0 = off)", inp("sn_sm", s.sm, 1, 0, 50)) + f("Strength stars", sel("sn_star", s.star, YN)) + f("Climax arrow (the highest volume of each snake)", sel("sn_clx", s.clx, YN)) + f("Stars from", sel("sn_stmin", s.stmin, [[3, "3 of 5 methods"], [4, "4 of 5 methods"], [5, "5 of 5 methods"]])) + f("Delta method", sel("sn_method", s.method, [["pa", "Price Action &amp; OHLC"], ["ob", "Order Book Sim. &amp; Polarity"]])) +
+    f("Snake", sel("sn_on", s.on, YN)) + f("Line smoothing (0 = off)", inp("sn_sm", s.sm, 1, 0, 50)) + f("Strength stars", sel("sn_star", s.star, YN)) + f("Climax arrow (highest volume of each snake from its 4th candle: green snake = red arrow on top, red snake = green arrow under)", sel("sn_clx", s.clx, YN)) + f("Climax: the grey volume bar at least", sel("sn_clxmin", s.clxmin, [[0, "any"], [1.5, "-1.50"], [2, "-2.00"], [2.5, "-2.50"], [3, "-3.00"], [3.5, "-3.50"], [4, "-4.00"]])) + f("Stars from", sel("sn_stmin", s.stmin, [[3, "3 of 5 methods"], [4, "4 of 5 methods"], [5, "5 of 5 methods"]])) + f("Delta method", sel("sn_method", s.method, [["pa", "Price Action &amp; OHLC"], ["ob", "Order Book Sim. &amp; Polarity"]])) +
     f("Rolling window (min)", inp("sn_win", s.win, 1, 1, 240)) + f("Moving avg window", inp("sn_ma", s.ma, 1, 1, 500)) +
     f("3 candles to change", sel("sn_req3", s.req3, [[1, "yes"], [0, "no"]])) + f("Snake size", inp("sn_size", s.size, 0.1, 0, 10)) +
     f("EMA length", inp("sn_ema", s.ema, 1, 1, 500)) + f("Distance (shift)", inp("sn_shift", s.shift, 0.5, 0, 20)) +
@@ -2563,7 +2602,7 @@ function snkForm() {
     f("Volume", sel("sn_vol", s.vol, [[1, "from the EA"], [0, "off (1 a candle)"]])) +
     '</div><button type="button" class="btn snd" onclick="snkDef()">Snake: back to the start settings</button>';
 }
-const SNK_ID = ["on", "sm", "star", "clx", "stmin", "method", "win", "ma", "req3", "size", "ema", "shift", "lw", "ribbon", "rscale", "rtr", "msrc", "smooth", "m2", "lw2", "vol"];
+const SNK_ID = ["on", "sm", "star", "clx", "clxmin", "stmin", "method", "win", "ma", "req3", "size", "ema", "shift", "lw", "ribbon", "rscale", "rtr", "msrc", "smooth", "m2", "lw2", "vol"];
 function snkGet() { const o = {}; for (const k of SNK_ID) { const e = $("sn_" + k); if (e) o[k] = e.value; } return snkFix(o); }
 function snkDef() { for (const k of SNK_ID) { const e = $("sn_" + k); if (e) e.value = String(SNK0[k]); } }
 // the old name of the drawing's result (the tests and the buttons read it): the candles on the screen and what is drawn on them
@@ -2651,13 +2690,13 @@ function fpNice(minStep) { for (const s of FPSTEPS) if (s >= minStep - 1e-9) ret
 // FP button (chart line): on / off. Zoomed in: every candle = a thin candle + a column of price rows (colour = BUY / SELL side, stronger =
 // more volume), numbers when they fit; medium zoom: the rows only; far out: normal candles + a POC dash. The card under the chart: the
 // price ladder SELL | PRICE | BUY | delta of one candle (tap a candle) or of the whole screen. M1: one minute's walk only - no imbalances.
-const FPO0 = { row: 0, view: "sb", ratio: 3, prof: 1, zones: 1, npoc: 0, dlt: 1, mode: "c" };
+const FPO0 = { row: 0, view: "sb", ratio: 3, prof: 1, zones: 1, npoc: 0, dlt: 1, mode: "c", cand: 0 };   // v69: cand 0 = clean candles, 1 = footprint on the candles
 function fpFix(o) {
   const q = Object.assign({}, FPO0, o && typeof o === "object" ? o : {});
   q.row = +q.row; if (!(q.row === 0 || [0.1, 0.25, 0.5, 1, 2, 5].indexOf(q.row) >= 0)) q.row = 0;
   if (["sb", "d", "v"].indexOf(q.view) < 0) q.view = "sb";
   q.ratio = +q.ratio; if ([2, 2.5, 3, 4].indexOf(q.ratio) < 0) q.ratio = 3;
-  for (const k of ["prof", "zones", "npoc", "dlt"]) q[k] = +q[k] === 1 ? 1 : 0;
+  for (const k of ["prof", "zones", "npoc", "dlt", "cand"]) q[k] = +q[k] === 1 ? 1 : 0;
   if (["c", "s"].indexOf(q.mode) < 0) q.mode = "c";
   return q;
 }
@@ -2703,7 +2742,7 @@ function fpMul(s0, ppx, px) { for (const m of [1, 2, 4, 5, 10, 20, 40, 50, 100, 
 // the candles hide while the footprint draws its own (thin candles beside the rows); the price line stays
 function fpSer() {
   if (!lw) return;
-  const hide = !!(fpOn && run && run.B.length >= 3 && run.acc === cur && fpMode(lw.chart.timeScale().options().barSpacing) >= 1);
+  const hide = !!(fpOn && fpO.cand === 1 && run && run.B.length >= 3 && run.acc === cur && fpMode(lw.chart.timeScale().options().barSpacing) >= 1);   // v69: clean candles stay
   if (!!lw.fpHide === hide) return;
   lw.fpHide = hide; const T0 = "rgba(0,0,0,0)";
   lw.ser.applyOptions(hide ? { upColor: T0, downColor: T0, wickUpColor: T0, wickDownColor: T0, priceLineColor: lw.col.sec } : { upColor: UPC, downColor: DNC, wickUpColor: UPC, wickDownColor: DNC, priceLineColor: "" });
@@ -2794,7 +2833,7 @@ function fpDrawBack(sc) {                                              // under 
   g.restore();
 }
 function fpDrawFront(sc) {                                             // the candles with their rows (zoomed in) or the POC dash (far out), the chosen candle
-  if (!fpOn || !lw || !run || run.B.length < 3 || run.acc !== cur) return;
+  if (!fpOn || fpO.cand !== 1 || !lw || !run || run.B.length < 3 || run.acc !== cur) return;   // v69: clean candles = nothing on the candles
   const v = lwVis(); if (!v) return;
   const g = sc.context, W = sc.mediaSize.width, H = sc.mediaSize.height, ts = lw.chart.timeScale(), ser = lw.ser, B = run.B, step = run.step, bs = ts.options().barSpacing, c = lw.col;
   const X = (i) => ts.logicalToCoordinate(i), Y = (p) => ser.priceToCoordinate(p), s0 = fpS0(), md = fpMode(bs), m1 = step === 60, ra = fpO.ratio;
@@ -2902,6 +2941,7 @@ function fpSettings() {
   const sel = (id, cur, L) => '<select id="' + id + '">' + L.map((x) => '<option value="' + x[0] + '"' + (String(x[0]) === String(cur) ? " selected" : "") + ">" + x[1] + "</option>").join("") + "</select>";
   const f = (lbl, ctl) => "<label>" + lbl + ctl + "</label>";
   dialog('<h3>FOOTPRINT</h3><p>An <b>estimate</b>: XAUUSDm has no real buy / sell volume. Every 1-minute candle is walked open &ndash; low &ndash; high &ndash; close (up candle) or open &ndash; high &ndash; low &ndash; close (down candle); its MT5 tick volume is spread along the walk; up = BUY, down = SELL.</p><div class="sng">' +
+    f("On the candles", sel("fp_cand", fpO.cand, [[0, "clean candles - only the columns at the right"], [1, "footprint - rows, POC, numbers"]])) +
     f("Row size", sel("fp_row", fpO.row, [[0, "Auto: M1 0.25 &middot; M5 0.50 &middot; M15 1.00"]].concat([0.1, 0.25, 0.5, 1, 2, 5].map((x) => [x, x.toFixed(2)])))) +
     f("Numbers in the rows", sel("fp_view", fpO.view, [["sb", "SELL x BUY"], ["d", "DELTA (BUY - SELL)"], ["v", "VOLUME"]])) +
     f("Imbalance (M5 / M15)", sel("fp_ratio", fpO.ratio, [[2, "2 x"], [2.5, "2.5 x"], [3, "3 x"], [4, "4 x"]])) +
@@ -2910,7 +2950,7 @@ function fpSettings() {
     f("Naked POC lines", sel("fp_npoc", fpO.npoc, [[0, "off"], [1, "on"]])) +
     f("Delta under the candles", sel("fp_dlt", fpO.dlt, [[1, "on"], [0, "off"]])) +
     '</div><div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">' + T("save") + "</button></div>",
-    () => ({ row: +$("fp_row").value, view: $("fp_view").value, ratio: +$("fp_ratio").value, prof: +$("fp_prof").value, zones: +$("fp_zones").value, npoc: +$("fp_npoc").value, dlt: +$("fp_dlt").value })).then((v) => {
+    () => ({ cand: +$("fp_cand").value, row: +$("fp_row").value, view: $("fp_view").value, ratio: +$("fp_ratio").value, prof: +$("fp_prof").value, zones: +$("fp_zones").value, npoc: +$("fp_npoc").value, dlt: +$("fp_dlt").value })).then((v) => {
       if (!v) return;
       fpO = fpFix(Object.assign({}, fpO, v)); LS.set("zt.fpo", fpO); fpMC = null; fpPC = null; render(); fpPaint();
     });
@@ -2921,7 +2961,8 @@ function fpSettings() {
 // closes; a tick changes only the line under its name and the card inside it, so a finger on the bar is never lost.
 var NB = { q: ["kmr", "MANUAL RESULT", "M9 4h6v3H9ZM7 5.5H5V21h14V5.5h-2M8.5 11.5h7M8.5 15.5h4.5"], e: ["ker", "EFFORT &amp; RESULT", "M3 12h4l3-7 4 14 3-7h4"],
   f: ["kfp", "FOOTPRINT", "M4 4.5h9M4 8.5h14M4 12.5h16M4 16.5h11M4 20.5h6"],
-  l: ["kly", "LEVEL LAYER RESULT", "M12 3.5l8.5 4.5-8.5 4.5-8.5-4.5ZM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5"] };   // v65
+  l: ["kly", "LEVEL LAYER RESULT", "M12 3.5l8.5 4.5-8.5 4.5-8.5-4.5ZM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5"],   // v65
+  p: ["kpr", "PREDICTION", "M6 3v3M6 16v3M4 6h4v10H4ZM12 6v2M12 15v3M10 8h4v7h-4ZM18 4v3M18 14v4M16 7h4v7h-4Z"] };   // v70
 var fpSumT = "", fpSumTx = "", erSumTx = "";
 function nbPut(box, c, on, sub, card) {
   const e = $(box); if (!e) return;
@@ -3316,13 +3357,13 @@ function tpAcks() {
     if (a) {
       const ok = num(a.ok) === 1, msg = String(a.msg || "");
       if (/wrong control code/.test(msg)) { ccode = ""; LS.del("zt1.cc"); } else if (p.fresh && p.rem) LS.set("zt1.cc", ccode);
-      toast('<b class="' + (ok ? "up" : "dn") + '">' + (ok ? "" : "NOT DONE: ") + esc(msg) + "</b>", ok ? 4000 : 8000);
+      if (ok) tpIco("ok", 3000); else { toast('<b class="dn">NOT DONE: ' + esc(msg) + "</b>", 8000); tpIco("no", 5000); }   // v69: done = the green tick
       if (p.tk && tpOver[p.tk] && tpOver[p.tk].id === id) delete tpOver[p.tk];
       if (p.tk && tpOverO[p.tk] && tpOverO[p.tk].id === id) delete tpOverO[p.tk];
       if (ok && p.lim) tpMode = "m";                                   // the order is placed: back to MARKET (the order line takes the LIMIT line's place)
       delete tpPend[id];
     } else if (Date.now() - p.t0 > 20000) {
-      toast('<b class="dn">No answer from the Zone Manual EA for ' + esc(p.what) + " (20 s). Is it running on a chart in MT5?</b>", 8000);
+      toast('<b class="dn">No answer from the Zone Manual EA for ' + esc(p.what) + " (20 s). Is it running on a chart in MT5?</b>", 8000); tpIco("no", 5000);
       if (p.tk && tpOver[p.tk] && tpOver[p.tk].id === id) delete tpOver[p.tk];
       if (p.tk && tpOverO[p.tk] && tpOverO[p.tk].id === id) delete tpOverO[p.tk];
       delete tpPend[id];
@@ -3346,7 +3387,7 @@ async function tpOrder(op, m, v, what, tk, ex) {
   if (tk && tpOver[tk] && !tpOver[tk].id) tpOver[tk].id = id;             // the line waits for this answer
   if (tk && tpOverO[tk] && !tpOverO[tk].id) tpOverO[tk].id = id;
   tpNext = 0; tpMarkT = 0;                                              // read the answer at once (and tell the EA that the phone is looking)
-  toast(esc(what) + " sent &middot; waiting for the EA...", 20000);
+  tpUpd();                                                            // v69: the turning ring on MKT / LMT (no message)
   return id;
 }
 const tpLotOk = (x) => { const lmin = tpMan && num(tpMan.lmin) > 0 ? num(tpMan.lmin) : 0.01, lmax = tpMan && num(tpMan.lotmax) > 0 ? num(tpMan.lotmax) : 1.0, st = tpMan && num(tpMan.lstep) > 0 ? num(tpMan.lstep) : 0.01;
@@ -3443,6 +3484,32 @@ function tpResTxt() {
   const P = tpPos(), O = tpOrd(), op = P.reduce((s, q) => s + num(q[6]), 0), R = Array.isArray(tpMan.res) && Array.isArray(tpMan.res[0]) ? tpMan.res[0] : [0, 0, 0];
   return "OPEN " + P.length + (P.length ? " " + tpSgn(op) : "") + (O.length ? " \u00B7 ORD " + O.length : "") + " \u00B7 TODAY " + tpSgn(num(R[0])) + " (" + num(R[1]) + ")";
 }
+// v69: SELL / BUY names and prices always inside their boxes, on any phone, font or text size: both prices get the same size, made
+// smaller until they fit (the names too)
+let tpFitK = "";
+function tpFitNow() {
+  for (const pair of [["tpbid", "tpask"], ["tpsn", "tpbn"]]) {
+    const E = pair.map((id) => $(id)).filter(Boolean); if (!E.length) continue;
+    const host = (e) => (e.id === "tpsn" || e.id === "tpbn" ? e.parentElement : e), lo = pair[0] === "tpbid" ? 6 : 5.5;
+    E.forEach((e) => { e.style.fontSize = ""; });
+    let f = Math.min(...E.map((e) => parseFloat(getComputedStyle(e).fontSize) || 12));
+    E.forEach((e) => { e.style.fontSize = f + "px"; });
+    while (f > lo && E.some((e) => fitOver(host(e)))) { f -= 0.5; E.forEach((e) => { e.style.fontSize = f + "px"; }); }
+  }
+}
+try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { tpFitK = ""; }); } catch (e) {}
+window.addEventListener("resize", () => { tpFitK = ""; });
+// v69: a small sign on the MKT / LMT button instead of the "sent - waiting for the EA" message: a turning ring = waiting for the EA's
+// answer; a green tick = done, or a LIMIT / STOP order filled (3-4 s); a red cross = not done (5 s; the reason still comes as a message);
+// an hourglass = a LIMIT / STOP order is waiting in the market
+let tpIcoS = "", tpIcoT = 0, tpOrdK = null, tpPosN = -1;
+function tpIco(s, ms) { tpIcoS = s; tpIcoT = Date.now() + (ms || 0); }
+function tpIcoNow() {
+  const O = tpFresh() ? tpOrd() : [], P = tpFresh() ? tpPos() : [], ks = O.map((o) => num(o[0]));
+  if (tpFresh() && tpOrdK) for (const k of tpOrdK) if (ks.indexOf(k) < 0 && (P.some((p) => num(p[0]) === k) || P.length > tpPosN)) { tpIco("ok", 4000); break; }   // an order filled
+  if (tpFresh()) { tpOrdK = ks; tpPosN = P.length; }
+  return Object.keys(tpPend).length ? "w" : tpIcoT > Date.now() ? tpIcoS : O.length ? "h" : "";
+}
 function tpUpd() {
   const box = $("ztp"), tb = document.querySelector("#zcw .ztb"); if (!box) return;
   if (tb) tb.classList.toggle("on", tpOn);
@@ -3461,13 +3528,16 @@ function tpUpd() {
   if (lim && !(tpLim > 0) && P[0] > 0) tpLim = tpR2(P[0] - Math.max(1, 5 * tpStp()));   // the LIMIT line starts 1.00 under the price
   const tx = (id, s) => { const e = $(id); if (e && e.textContent !== s) e.textContent = s; };
   const fp = (v) => (v > 0 ? fmt(v, 2) : "-");
-  if (lim) { tx("tpsn", TP_ONM[tpLimType(false)]); tx("tpbn", TP_ONM[tpLimType(true)]); tx("tpbid", fp(tpLim)); tx("tpask", fp(tpLim)); }
+  if (lim) { tx("tpsn", TP_ONS[tpLimType(false)]); tx("tpbn", TP_ONS[tpLimType(true)]); tx("tpbid", fp(tpLim)); tx("tpask", fp(tpLim)); }   // v69: short names (SELL STP, BUY LMT)
   else { tx("tpsn", "SELL"); tx("tpbn", "BUY"); tx("tpbid", fp(P[0])); tx("tpask", fp(P[1])); }
   const sp = $("tpsp"), stx = !tpFresh() ? "EA off" : bad ? "other sym." : num(tpMan.net) === 1 ? "netting" : num(tpMan.algo) !== 1 ? "Algo OFF" : P[0] > 0 ? "sp " + fmt(P[1] - P[0], 2) : "";   // v67: short (one line)
   if (sp && sp.textContent !== stx) { sp.textContent = stx; sp.classList.toggle("dn", !ok); }
   const tk = box.querySelector(".tpk"); if (tk) { const w = lim ? "m" : "l"; if (tk.getAttribute("data-tpm") !== w) tk.setAttribute("data-tpm", w); tk.classList.toggle("lim", lim); }   // v61: a tap switches MKT <-> LMT
   tx("tprs", tpResTxt());
   box.classList.toggle("off", !ok); box.classList.toggle("lim", lim);
+  if (tk) { const ic = tpIcoNow(); for (const c of ["w", "ok", "no", "h"]) tk.classList.toggle("i" + c, ic === c); }   // v69: the sign on MKT / LMT
+  const fk = [lim ? 1 : 0, ($("tpbid") || {}).textContent, ($("tpask") || {}).textContent, ($("tpsn") || {}).textContent, ($("tpbn") || {}).textContent, box.clientWidth, zw ? zw.className : ""].map((x) => (typeof x === "string" && /^[\d,.\-]+$/.test(x) ? x.length : x)).join("|");
+  if (fk !== tpFitK) { tpFitK = fk; tpFitNow(); }                   // v69: fit again only when the text length, the mode or the width changes
   tpDots();                                                          // v62
 }
 // v62: the snake colour on M1, M5 and M15 as three small dots on SELL (lit red) and BUY (lit green), M1 chart only. The page's own snake code
@@ -3798,7 +3868,7 @@ function lwInit() {
     priceLineWidth: 1, priceLineStyle: 1, priceFormat: { type: "price", precision: 2, minMove: 0.01 } });
   lw = { chart: chart, ser: ser, el: el, colKey: JSON.stringify(c), col: c, rt: 0 };
   lwLogo(); try { new MutationObserver(lwLogo).observe(el, { childList: true, subtree: true }); } catch (e) {}
-  ser.attachPrimitive(fpPrim); ser.attachPrimitive(lwPrim); ser.attachPrimitive(tpPrim);   // v58: the manual trades' lines on top                // v56: the footprint first (under the arrows, the names and the snake)
+  ser.attachPrimitive(fpPrim); ser.attachPrimitive(lwPrim); ser.attachPrimitive(prPrim); ser.attachPrimitive(tpPrim);   // v70: the prediction candles under the trade lines   // v58: the manual trades' lines on top                // v56: the footprint first (under the arrows, the names and the snake)
   chart.subscribeClick((p) => { try { fpTap(p); } catch (e) {} });          // v56: a tap on a candle = its footprint in the card
   chart.timeScale().subscribeVisibleLogicalRangeChange(lwRange);
   chart.timeScale().subscribeSizeChange(() => { const q = lwPend; lwPend = null; if (q && run && run.B.length) lwGoto(q.t, q.f, q.after, q.bs); lwPs(); });
@@ -4155,7 +4225,7 @@ function render() {
   let er = "";
   if (!ready()) er = '<div class="err">' + T("e_cfg") + "</div>"; else if (conn.err) er = '<div class="err">' + T(conn.err) + "</div>";
   if (!$("vSB")) { $("view").innerHTML = '<div id="vc"></div><div id="ve"></div><div id="vSB"></div>' + BW.map((k) => '<div class="bw" id="w_' + k + '"><div id="' + k + '"></div></div>').join("") + '<div id="vbmv"></div><div id="v4"></div><div id="v6"></div><div id="v7"></div>'; last = {}; }
-  chartCard(); put("ve", er); const B = barsOf(); put("v5", B.r); put("vRS", B.y); put("v0", B.z); put("vIT", B.t); put("vSB", ""); put("vSm", B.m); put("vSs", B.s); put("v1", B.u); put("vXe", B.xe); put("vXl", B.xl); put("v4", B.o); put("v6", B.c); put("v7", vFoot()); try { mgUpd(); loUpd(); } catch (e) {} try { lyCard(); } catch (e) {} fitKpi(); drawChart(); tick(); bOrdApply(); bmvCtl(); beams();   // v42: the bars; v43: their light; v63: their order
+  chartCard(); put("ve", er); const B = barsOf(); put("v5", B.r); put("vRS", B.y); put("v0", B.z); put("vIT", B.t); put("vSB", ""); put("vSm", B.m); put("vSs", B.s); put("v1", B.u); put("vXe", B.xe); put("vXl", B.xl); put("v4", B.o); put("v6", B.c); put("v7", vFoot()); try { mgUpd(); loUpd(); } catch (e) {} try { lyCard(); } catch (e) {} try { prCard(); } catch (e) {} fitKpi(); drawChart(); tick(); bOrdApply(); bmvCtl(); beams();   // v42: the bars; v43: their light; v63: their order
 }
 window.addEventListener("resize", () => { chartCard(); drawChart(); beams(); });
 //--- dialogs ------------------------------------------------------------------------------------------------------------------
@@ -4440,6 +4510,139 @@ async function lyLoad() {
   } finally { lyBusy = false; }
 }
 setInterval(lyLoad, 1000);
+// v70: PREDICTION CANDLES (job #275). The Zone Predict EA v1.00 (no trading, place "zp1") sends /acc/<acc>/pred.json every 15 s and at
+// every new candle: for M1 / M5 / M15 the last closed candle (b = its time, c = its close) and steps 1..6 [move, size, chance up, upper
+// share of the wicks] from what it learned in the last 90 days (again every hour), and its score of the last 90 days. The page draws
+// prO.n (1..5, start 3) hollow candles with a dotted outline and dotted wicks after the live candle: the first opens at the live price,
+// each next one at the close of the one before; green = up, red = down. Step h = the candle h after the EA's base candle, so the live
+// candle is step 1 when the EA is up to date (and the drawing follows when the EA is one candle behind).
+const PR_NODE = "zp1", PR0 = { on: 1, n: 3, lab: 1, col: "conf" }, PR_GREY = "#9AA3B2";   // v71: col = confirmed / all / grey
+function prFix(o) { const q = Object.assign({}, PR0, o && typeof o === "object" ? o : {}); q.on = +q.on === 0 ? 0 : 1; q.n = Math.min(5, Math.max(1, Math.round(+q.n || 3))); q.lab = +q.lab === 0 ? 0 : 1; q.col = ["conf", "all", "grey"].indexOf(q.col) >= 0 ? q.col : "conf"; return q; }
+let prO = prFix(LS.get("zt.pr", null)), prD = null, prAcc = "", prAsk = 0, prBusy = false, prReq = null;
+const prFresh = () => !!prD && prAcc === cur && Date.now() - num(prD.t) < 120000;
+function prOff() { const want = prO.on ? Math.max(4, prO.n + 1) : 4; if (want !== LWOFF) { LWOFF = want; try { if (lw) lw.chart.timeScale().applyOptions({ rightOffset: LWOFF }); } catch (e) {} } }
+prOff();
+async function prLoad() {
+  if (prBusy || !ready() || !cur || document.hidden) return;
+  if (prAcc === cur && Date.now() - prAsk < (prD ? 5000 : 60000)) return;          // no EA for this account: asked once a minute
+  prBusy = true; prAsk = Date.now(); const acc = cur;
+  try {
+    const r = await getR(PR_NODE, "/acc/" + encodeURIComponent(acc) + "/pred.json", 6000);
+    if (acc !== cur) return;
+    if (r[0] || prAcc !== acc) { const d = r[1]; prD = r[0] && d && typeof d === "object" && num(d.t) > 0 && d.tf ? d : null; prAcc = acc; if (prReq) prReq(); prCard(); }
+  } finally { prBusy = false; }
+}
+setInterval(prLoad, 1000);
+// v71: the colour rule of the timeframe (from the EA v1.01 file): min experts agreeing, min strength, passed on the sealed year, its hit rate, signals
+function prRule(tf) { const r = prD && prD.rule ? prD.rule[tf] : null; return Array.isArray(r) && r.length >= 5 ? { k: num(r[0]), z: num(r[1]), ok: num(r[2]) === 1, hit: num(r[3]), n: num(r[4]) } : null; }
+// v71: the EA's last-90-day hit rate of candle 1 (row 0) when cf experts agreed: [hit %, candles] or null
+function prCfHit(tf, row, cf) { const s = prD && prD.sc ? prD.sc[tf] : null, r = s && Array.isArray(s.cf) ? s.cf[Math.min(4, Math.max(0, row))] : null, q = Array.isArray(r) ? r[cf] : null;
+  return Array.isArray(q) && num(q[1]) >= 30 ? [100 * num(q[0]) / num(q[1]), num(q[1])] : null; }
+function prCandles() {                                                // [[row, open, high, low, close, chance up, confirmations, strength, colour, step], ...] or null
+  if (!prO.on || !prFresh() || !lw || !run || run.acc !== cur || !run.live || run.B.length < 3) return null;
+  const tf = String(Math.round(run.step / 60)), P = prD.tf ? prD.tf[tf] : null; if (!P || !Array.isArray(P.p) || P.p.length < 6) return null;
+  const R = prRule(tf), iL = run.B.length - 1, sh = Math.round((run.B[iL].t - num(P.b)) / run.step) - 1, out = []; let op = run.B[iL].c;
+  for (let k = 1; k <= prO.n; k++) {
+    const h = k + sh + 1, q = h >= 1 && h <= 6 ? P.p[h - 1] : null; if (!Array.isArray(q) || q.length < 4) continue;
+    const mv = num(q[0]), sz = Math.max(0.01, num(q[1])), pu = num(q[2]), us = Math.min(1, Math.max(0, num(q[3]))), v101 = q.length >= 6;
+    const cf = v101 ? num(q[4]) : -1, zz = v101 ? num(q[5]) : 0, sg = mv >= 0 ? 1 : -1;
+    let col = sg;                                                     // "always" (and an EA v1.00 file): by the direction, as page v70
+    if (prO.col === "grey") col = 0;
+    else if (prO.col === "conf" && v101) col = R && R.ok && cf >= R.k && Math.abs(zz) >= R.z ? sg : 0;
+    let body = mv; if (Math.abs(body) > 0.9 * sz) body = body > 0 ? 0.9 * sz : -0.9 * sz;
+    const cl = op + body, rem = sz - Math.abs(body), hi = Math.max(op, cl) + rem * us, lo = Math.min(op, cl) - rem * (1 - us);
+    out.push([iL + k, op, hi, lo, cl, pu, cf, zz, col, h]); op = cl;
+  }
+  return out.length ? out : null;
+}
+function prDraw(sc) {
+  const C = prCandles(); if (!C) return;
+  const ctx = sc.context, ts = lw.chart.timeScale(), ser = lw.ser, bs = ts.options().barSpacing, w = Math.max(3, Math.min(15, bs * 0.72));
+  const X = (k) => ts.logicalToCoordinate(k), Y = (p) => ser.priceToCoordinate(p);
+  ctx.save(); ctx.lineWidth = 1.3; ctx.setLineDash([2.5, 2]);
+  for (const q of C) {
+    const x = X(q[0]), yo = Y(q[1]), yh = Y(q[2]), yl = Y(q[3]), yc = Y(q[4]); if (x == null || yo == null || yh == null || yl == null || yc == null) continue;
+    ctx.strokeStyle = q[8] > 0 ? SNK_UP : q[8] < 0 ? SNK_DN : PR_GREY;   // v71: grey = no confirmed direction
+    const top = Math.round(Math.min(yo, yc)) + 0.5, bot = Math.max(top + 1, Math.round(Math.max(yo, yc)) + 0.5), xl = Math.round(x - w / 2) + 0.5, xr = Math.round(x) + 0.5;
+    ctx.strokeRect(xl, top, Math.max(2, Math.round(w) - 1), bot - top);
+    ctx.beginPath(); ctx.moveTo(xr, Math.min(yh, top)); ctx.lineTo(xr, top); ctx.moveTo(xr, bot); ctx.lineTo(xr, Math.max(yl, bot)); ctx.stroke();
+  }
+  if (prO.lab) {                                                      // v71: the votes of the first one: "^6/8 50%" (EA v1.00 file: "^52%" as v70)
+    const f = C[0], x = X(f[0]), y = Y(f[2]);
+    if (x != null && y != null) { const up = f[5] >= 0.5; let t;
+      if (f[6] >= 0) { const hr = prCfHit(prTf(), f[9] - 2, f[6]); t = (up ? "\u25B2" : "\u25BC") + f[6] + "/8" + (hr ? " " + Math.round(hr[0]) + "%" : ""); }
+      else t = (up ? "\u25B2" : "\u25BC") + Math.round(100 * (up ? f[5] : 1 - f[5])) + "%";
+      ctx.setLineDash([]); ctx.font = "bold 9px " + LWF; ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.fillStyle = f[8] > 0 ? SNK_UP : f[8] < 0 ? SNK_DN : PR_GREY; ctx.fillText(t, x, y - 3); }
+  }
+  ctx.restore();
+}
+const prRen = { draw(target) { try { target.useMediaCoordinateSpace(prDraw); } catch (e) {} } };
+const prPV = [{ zOrder() { return "normal"; }, renderer() { return prRen; } }];
+const prPrim = {
+  attached(q) { prReq = q.requestUpdate; }, detached() { prReq = null; }, updateAllViews() {}, paneViews() { return prPV; },
+  autoscaleInfo(a, b) {                                              // the prediction candles stay on the screen
+    const C = prCandles(); if (!C) return null; let lo = Infinity, hi = -Infinity;
+    for (const q of C) if (q[0] >= a - 1 && q[0] <= b + 1) { if (q[3] < lo) lo = q[3]; if (q[2] > hi) hi = q[2]; }
+    return lo <= hi ? { priceRange: { minValue: lo, maxValue: hi } } : null;
+  },
+};
+// the PREDICTION bar: ON / OFF, 1-5 candles, the % label, and the EA's score of the last 90 days for the chart's timeframe
+function prTf() { return run ? String(Math.round(run.step / 60)) : String(cTf || "1"); }
+const PR_EX = ["TREND", "SWING", "VOLUME", "CANDLE", "LEVELS", "TIME", "SNAKE", "MULTI-TF"];
+function prSumH() {
+  if (!prFresh()) return '<span class="dn">Zone Predict EA: no answer</span>';
+  const tf = prTf(), P = prD.tf ? prD.tf[tf] : null, q = P && Array.isArray(P.p) ? P.p[1] : null;
+  if (Array.isArray(q) && q.length >= 6) {                            // v71: EA v1.01 - the votes of prediction candle 1 and the colour
+    const C = prCandles(), c0 = C ? C[0] : null, cf = c0 ? c0[6] : num(q[4]), up = c0 ? c0[5] >= 0.5 : num(q[2]) >= 0.5, col = c0 ? c0[8] : 0;
+    return (prO.on ? "M" + tf + " &middot; " + prO.n + (prO.n === 1 ? " candle" : " candles") : "OFF") + ' &middot; <span class="' + (col > 0 ? "up" : col < 0 ? "dn" : "") + '">' + (up ? "&#9650;" : "&#9660;") + N(cf) + "/8</span>" +
+      (col === 0 ? " &middot; grey" : "");
+  }
+  const s = prD.sc && prD.sc[tf], k = s && Array.isArray(s.k) && num(s.d) > 0 ? s.k[0] : null, m = k ? num(k[2]) : 0, e = k ? num(k[3]) : 0;
+  return (prO.on ? "M" + tf + " &middot; " + prO.n + (prO.n === 1 ? " candle" : " candles") : "OFF") + (k ? " &middot; direction " + N(fmt(num(k[0]), 0)) + "% &middot; size " + (e > 0 ? (m <= e ? "+" : "-") + N(fmt(Math.abs(100 * (e - m) / e), 0)) + "%" : "") : "");   // size: % better than simple
+}
+function prCardH() {
+  if (!prD) return "";
+  const tf = prTf(), s = prD.sc && prD.sc[tf], fresh = prFresh(), P = prD.tf ? prD.tf[tf] : null, v101 = !!(P && Array.isArray(P.p) && Array.isArray(P.p[0]) && P.p[0].length >= 6);
+  let h = '<div class="mrc prc"><div class="mrh"><b>PREDICTION</b><span>Zone Predict EA v' + esc(String(prD.v || "")) + (v101 ? " &middot; 8 experts" : "") + "</span></div>" +
+    '<div class="prt"><button type="button" data-pr="on" class="' + (prO.on ? "on" : "") + '">' + (prO.on ? "ON" : "OFF") + "</button><span>candles</span>" +
+    [1, 2, 3, 4, 5].map((n) => '<button type="button" data-prn="' + n + '" class="' + (prO.n === n ? "on" : "") + '">' + n + "</button>").join("") +
+    '<button type="button" data-pr="lab" class="' + (prO.lab ? "on" : "") + '">' + (v101 ? "votes" : "%") + "</button></div>";
+  if (v101) h += '<div class="prt"><span>colour</span>' + [["conf", "Confirmed"], ["all", "Always"], ["grey", "Grey"]].map((x) => '<button type="button" data-prc="' + x[0] + '" class="' + (prO.col === x[0] ? "on" : "") + '">' + x[1] + "</button>").join("") + "</div>";
+  if (!fresh) h += '<p class="small dn">No answer from the Zone Predict EA for ' + lyAgo(Math.max(0, Math.round((Date.now() - num(prD.t)) / 1000))) + ": put it on one more XAUUSDm chart in MT5.</p>";
+  if (v101 && fresh) {
+    const C = prCandles(), c0 = C ? C[0] : null, hh = c0 ? c0[9] : 2, q = P.p[Math.min(5, Math.max(0, hh - 1))], vt = Array.isArray(P.vt) ? String(P.vt[Math.min(5, Math.max(0, hh - 1))] || "") : "";
+    const cf = num(q[4]), up = num(q[0]) >= 0, R = prRule(tf);
+    h += '<div class="msum"><b>Prediction candle 1: ' + N(cf) + " of 8 experts say " + (up ? '<span class="up">&#9650; up</span>' : '<span class="dn">&#9660; down</span>') + "</b></div>" +
+      '<div class="prv">' + PR_EX.map((nm, i) => { const c = vt.charAt(i); return '<span class="' + (c === "+" ? "up" : c === "-" ? "dn" : "") + '">' + nm + " " + (c === "+" ? "&#9650;" : c === "-" ? "&#9660;" : "&ndash;") + "</span>"; }).join("") + "</div>" +
+      '<p class="small">strength ' + N(fmt(num(q[5]), 3)) + " &middot; chance up " + N(fmt(100 * num(q[2]), 1)) + "%</p>";
+    if (s && Array.isArray(s.cf) && Array.isArray(s.cf[0]) && num(s.d) > 0) {
+      const r0 = s.cf[0], grp = [[0, 4, "0-4"], [5, 5, "5"], [6, 6, "6"], [7, 7, "7"], [8, 8, "8"]];
+      h += '<div class="msum"><b>The last ' + N(num(s.d)) + " days on M" + tf + ", candle 1: how often it was right by experts agreeing</b></div>" +
+        '<table class="prtab"><tr><th>agree</th><th>right</th><th>candles</th></tr>' + grp.map((g) => { let a = 0, n = 0; for (let c = g[0]; c <= g[1]; c++) { const x = r0[c]; if (Array.isArray(x)) { a += num(x[0]); n += num(x[1]); } }
+          return "<tr" + (cf >= g[0] && cf <= g[1] ? ' class="now"' : "") + "><td>" + g[2] + "/8</td><td>" + (n > 0 ? N(fmt(100 * a / n, 1)) + "%" : "-") + "</td><td>" + N(fmt(n, 0)) + "</td></tr>"; }).join("") + "</table>";
+    }
+    if (R) h += '<p class="small prr">Colour rule from the six-year test: at least ' + N(R.k) + " of 8 agree and strength " + N(fmt(R.z, 2)) + "+. Sealed year (Dec 2025 - Dec 2026): right " + N(fmt(R.hit, 1)) + "% of " + N(fmt(R.n, 0)) +
+      " signals; the rule needed 53%: " + (R.ok ? '<b class="up">passed</b>.' : '<b class="dn">not passed</b>, so &quot;Confirmed&quot; draws grey candles.') + "</p>";
+  }
+  if (s && num(s.d) > 0 && Array.isArray(s.k)) {
+    h += '<div class="msum"><b>The last ' + N(num(s.d)) + " days on M" + tf + ": each day predicted with what the EA knew before it</b></div>" +
+      '<table class="prtab"><tr><th>candle</th><th>direction right</th><th>size error</th><th>simple</th><th>close inside</th></tr>' +
+      s.k.map((k, i) => "<tr" + (i < prO.n ? "" : ' class="off"') + "><td>" + (i + 1) + "</td><td>" + N(fmt(num(k[0]), 1)) + "%</td><td>" + N(fmt(num(k[2]), 3)) + "</td><td>" + N(fmt(num(k[3]), 3)) + "</td><td>" + N(fmt(num(k[5]), 0)) + "%</td></tr>").join("") + "</table>";
+  } else h += '<p class="small">The score needs about ' + (v101 ? "550" : "270") + " days of 1-minute history in MT5 (Tools - Options - Charts - Max bars in chart = Unlimited).</p>";
+  h += '<p class="small prn">' + (v101 ? "Six years, 47 indicators, 8 experts: the next candle&rsquo;s direction was still right only about 50-53% (a coin is 50%). Read" : "Direction near 50% = like a coin: read") +
+    " the candles for their SIZE - how far the high and low may go - not as buy / sell. Size error = how far the real size was from the prediction (smaller = better); simple = &quot;the same as the last 10 candles&quot;. Close inside = the real close inside the dotted candle&rsquo;s high - low.</p>" +
+    '<p class="small">Learned ' + (num(prD.fit) > 0 ? dm(num(prD.fit)) : "-") + " &middot; history " + N(fmt(num(prD.hist), 0)) + " days &middot; updated " + lyAgo(Math.max(0, Math.round((Date.now() - num(prD.t)) / 1000))) + " ago" +
+    (prD.st ? ' &middot; <span class="dn">' + esc(String(prD.st)) + "</span>" : "") + "</p>";
+  return h + "</div>";
+}
+function prCard() { const on = !!prD && prAcc === cur && !cFull; nbPut("vPR", "p", on, on ? prSumH() : "", on && isOpen("p") ? prCardH() : ""); }
+setInterval(() => { if (prD) prCard(); }, 5000);
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest ? ev.target.closest("[data-pr],[data-prn],[data-prc]") : null; if (!b) return;
+  ev.preventDefault(); ev.stopPropagation();
+  if (b.hasAttribute("data-prn")) prO.n = +b.getAttribute("data-prn"); else if (b.hasAttribute("data-prc")) prO.col = b.getAttribute("data-prc"); else if (b.getAttribute("data-pr") === "on") prO.on = prO.on ? 0 : 1; else prO.lab = prO.lab ? 0 : 1;
+  prO = prFix(prO); LS.set("zt.pr", prO); prOff(); prCard(); if (prReq) prReq();
+}, true);
 function lyCard() { const on = !!lyD && lyAcc === cur && !cFull; nbPut("vbl", "l", on, on ? lySumH() : "", on && isOpen("l") ? lyCardH() : ""); if (on && isOpen("l")) lyFit(); }
 function lyFit() {                                                  // the box figures get smaller until they fit (as fitKpi), the lines under them too
   try {
