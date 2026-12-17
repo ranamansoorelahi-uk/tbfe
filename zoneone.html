@@ -819,7 +819,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v71.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v72.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -4516,8 +4516,10 @@ setInterval(lyLoad, 1000);
 // prO.n (1..5, start 3) hollow candles with a dotted outline and dotted wicks after the live candle: the first opens at the live price,
 // each next one at the close of the one before; green = up, red = down. Step h = the candle h after the EA's base candle, so the live
 // candle is step 1 when the EA is up to date (and the drawing follows when the EA is one candle behind).
-const PR_NODE = "zp1", PR0 = { on: 1, n: 3, lab: 1, col: "conf" }, PR_GREY = "#9AA3B2";   // v71: col = confirmed / all / grey
-function prFix(o) { const q = Object.assign({}, PR0, o && typeof o === "object" ? o : {}); q.on = +q.on === 0 ? 0 : 1; q.n = Math.min(5, Math.max(1, Math.round(+q.n || 3))); q.lab = +q.lab === 0 ? 0 : 1; q.col = ["conf", "all", "grey"].indexOf(q.col) >= 0 ? q.col : "conf"; return q; }
+const PR_NODE = "zp1", PR0 = { on: 1, n: 3, lab: 1, col: "all", ln: "dot", cv: 72 }, PR_GREY = "#9AA3B2";   // v71: col = confirmed / all / grey; v72: start "all", line dot / solid
+function prFix(o) { const q = Object.assign({}, PR0, o && typeof o === "object" ? o : {}); q.on = +q.on === 0 ? 0 : 1; q.n = Math.min(5, Math.max(1, Math.round(+q.n || 3))); q.lab = +q.lab === 0 ? 0 : 1; q.col = ["conf", "all", "grey"].indexOf(q.col) >= 0 ? q.col : "all";
+  if (!(o && typeof o === "object" && +o.cv >= 72)) q.col = "all";   // v72: a v71 setting moves to green / red once
+  q.ln = q.ln === "solid" ? "solid" : "dot"; q.cv = 72; return q; }
 let prO = prFix(LS.get("zt.pr", null)), prD = null, prAcc = "", prAsk = 0, prBusy = false, prReq = null;
 const prFresh = () => !!prD && prAcc === cur && Date.now() - num(prD.t) < 120000;
 function prOff() { const want = prO.on ? Math.max(4, prO.n + 1) : 4; if (want !== LWOFF) { LWOFF = want; try { if (lw) lw.chart.timeScale().applyOptions({ rightOffset: LWOFF }); } catch (e) {} } }
@@ -4538,18 +4540,30 @@ function prRule(tf) { const r = prD && prD.rule ? prD.rule[tf] : null; return Ar
 // v71: the EA's last-90-day hit rate of candle 1 (row 0) when cf experts agreed: [hit %, candles] or null
 function prCfHit(tf, row, cf) { const s = prD && prD.sc ? prD.sc[tf] : null, r = s && Array.isArray(s.cf) ? s.cf[Math.min(4, Math.max(0, row))] : null, q = Array.isArray(r) ? r[cf] : null;
   return Array.isArray(q) && num(q[1]) >= 30 ? [100 * num(q[0]) / num(q[1]), num(q[1])] : null; }
+// v72: the body share of a real candle on this chart: sum |close - open| / sum (high - low) of the last 200 closed candles (0.20 - 0.80; 0.50 with
+// fewer than 20). The prediction candle's body = this share x its predicted size, so it looks like the real candles around it.
+let prBS = { k: "", v: 0.5 };
+function prBody() {
+  if (!run || !Array.isArray(run.B) || run.B.length < 2) return 0.5;
+  const B = run.B, iL = B.length - 1, key = run.step + ":" + iL + ":" + B[iL - 1].t + ":" + B[0].t; if (prBS.k === key) return prBS.v;
+  let sb = 0, sr = 0, m = 0;
+  for (let i = Math.max(0, iL - 200); i < iL; i++) { const b = B[i], r = b.h - b.l; if (r > 0) { sb += Math.abs(b.c - b.o); sr += r; m++; } }
+  const v = m >= 20 && sr > 0 ? Math.min(0.8, Math.max(0.2, sb / sr)) : 0.5; prBS = { k: key, v: v }; return v;
+}
+function prSg(mv, pu) { return mv > 0 ? 1 : mv < 0 ? -1 : pu >= 0.5 ? 1 : -1; }   // v72: one direction for the candle, its colour, label and card
 function prCandles() {                                                // [[row, open, high, low, close, chance up, confirmations, strength, colour, step], ...] or null
   if (!prO.on || !prFresh() || !lw || !run || run.acc !== cur || !run.live || run.B.length < 3) return null;
   const tf = String(Math.round(run.step / 60)), P = prD.tf ? prD.tf[tf] : null; if (!P || !Array.isArray(P.p) || P.p.length < 6) return null;
   const R = prRule(tf), iL = run.B.length - 1, sh = Math.round((run.B[iL].t - num(P.b)) / run.step) - 1, out = []; let op = run.B[iL].c;
+  const bsh = prBody();                                               // v72
   for (let k = 1; k <= prO.n; k++) {
     const h = k + sh + 1, q = h >= 1 && h <= 6 ? P.p[h - 1] : null; if (!Array.isArray(q) || q.length < 4) continue;
     const mv = num(q[0]), sz = Math.max(0.01, num(q[1])), pu = num(q[2]), us = Math.min(1, Math.max(0, num(q[3]))), v101 = q.length >= 6;
-    const cf = v101 ? num(q[4]) : -1, zz = v101 ? num(q[5]) : 0, sg = mv >= 0 ? 1 : -1;
+    const cf = v101 ? num(q[4]) : -1, zz = v101 ? num(q[5]) : 0, sg = prSg(mv, pu);
     let col = sg;                                                     // "always" (and an EA v1.00 file): by the direction, as page v70
     if (prO.col === "grey") col = 0;
     else if (prO.col === "conf" && v101) col = R && R.ok && cf >= R.k && Math.abs(zz) >= R.z ? sg : 0;
-    let body = mv; if (Math.abs(body) > 0.9 * sz) body = body > 0 ? 0.9 * sz : -0.9 * sz;
+    const body = sg * bsh * sz;                                       // v72: a real body up / down (v71: the expected move, almost 0)
     const cl = op + body, rem = sz - Math.abs(body), hi = Math.max(op, cl) + rem * us, lo = Math.min(op, cl) - rem * (1 - us);
     out.push([iL + k, op, hi, lo, cl, pu, cf, zz, col, h]); op = cl;
   }
@@ -4557,9 +4571,9 @@ function prCandles() {                                                // [[row, 
 }
 function prDraw(sc) {
   const C = prCandles(); if (!C) return;
-  const ctx = sc.context, ts = lw.chart.timeScale(), ser = lw.ser, bs = ts.options().barSpacing, w = Math.max(3, Math.min(15, bs * 0.72));
+  const ctx = sc.context, ts = lw.chart.timeScale(), ser = lw.ser, bs = ts.options().barSpacing, w = Math.max(3, Math.min(40, bs * 0.8));   // v72: real-candle width
   const X = (k) => ts.logicalToCoordinate(k), Y = (p) => ser.priceToCoordinate(p);
-  ctx.save(); ctx.lineWidth = 1.3; ctx.setLineDash([2.5, 2]);
+  ctx.save(); ctx.lineWidth = 1.5; ctx.setLineDash(prO.ln === "solid" ? [] : [3, 2]);   // v72: dotted (start) or solid
   for (const q of C) {
     const x = X(q[0]), yo = Y(q[1]), yh = Y(q[2]), yl = Y(q[3]), yc = Y(q[4]); if (x == null || yo == null || yh == null || yl == null || yc == null) continue;
     ctx.strokeStyle = q[8] > 0 ? SNK_UP : q[8] < 0 ? SNK_DN : PR_GREY;   // v71: grey = no confirmed direction
@@ -4568,8 +4582,8 @@ function prDraw(sc) {
     ctx.beginPath(); ctx.moveTo(xr, Math.min(yh, top)); ctx.lineTo(xr, top); ctx.moveTo(xr, bot); ctx.lineTo(xr, Math.max(yl, bot)); ctx.stroke();
   }
   if (prO.lab) {                                                      // v71: the votes of the first one: "^6/8 50%" (EA v1.00 file: "^52%" as v70)
-    const f = C[0], x = X(f[0]), y = Y(f[2]);
-    if (x != null && y != null) { const up = f[5] >= 0.5; let t;
+    const f = C[0], L = C[C.length - 1], x0 = X(f[0]), x1 = X(L[0]), x = x0 != null && x1 != null ? (x0 + x1) / 2 : x0, y = Y(Math.max.apply(null, C.map((q) => q[2])));   // v72: over the tallest one, so a rising staircase never runs into it
+    if (x != null && y != null) { const up = f[4] >= f[1]; let t;   // v72: the drawn direction
       if (f[6] >= 0) { const hr = prCfHit(prTf(), f[9] - 2, f[6]); t = (up ? "\u25B2" : "\u25BC") + f[6] + "/8" + (hr ? " " + Math.round(hr[0]) + "%" : ""); }
       else t = (up ? "\u25B2" : "\u25BC") + Math.round(100 * (up ? f[5] : 1 - f[5])) + "%";
       ctx.setLineDash([]); ctx.font = "bold 9px " + LWF; ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.fillStyle = f[8] > 0 ? SNK_UP : f[8] < 0 ? SNK_DN : PR_GREY; ctx.fillText(t, x, y - 3); }
@@ -4593,7 +4607,7 @@ function prSumH() {
   if (!prFresh()) return '<span class="dn">Zone Predict EA: no answer</span>';
   const tf = prTf(), P = prD.tf ? prD.tf[tf] : null, q = P && Array.isArray(P.p) ? P.p[1] : null;
   if (Array.isArray(q) && q.length >= 6) {                            // v71: EA v1.01 - the votes of prediction candle 1 and the colour
-    const C = prCandles(), c0 = C ? C[0] : null, cf = c0 ? c0[6] : num(q[4]), up = c0 ? c0[5] >= 0.5 : num(q[2]) >= 0.5, col = c0 ? c0[8] : 0;
+    const C = prCandles(), c0 = C ? C[0] : null, cf = c0 ? c0[6] : num(q[4]), up = c0 ? c0[4] >= c0[1] : prSg(num(q[0]), num(q[2])) > 0, col = c0 ? c0[8] : 0;
     return (prO.on ? "M" + tf + " &middot; " + prO.n + (prO.n === 1 ? " candle" : " candles") : "OFF") + ' &middot; <span class="' + (col > 0 ? "up" : col < 0 ? "dn" : "") + '">' + (up ? "&#9650;" : "&#9660;") + N(cf) + "/8</span>" +
       (col === 0 ? " &middot; grey" : "");
   }
@@ -4608,10 +4622,11 @@ function prCardH() {
     [1, 2, 3, 4, 5].map((n) => '<button type="button" data-prn="' + n + '" class="' + (prO.n === n ? "on" : "") + '">' + n + "</button>").join("") +
     '<button type="button" data-pr="lab" class="' + (prO.lab ? "on" : "") + '">' + (v101 ? "votes" : "%") + "</button></div>";
   if (v101) h += '<div class="prt"><span>colour</span>' + [["conf", "Confirmed"], ["all", "Always"], ["grey", "Grey"]].map((x) => '<button type="button" data-prc="' + x[0] + '" class="' + (prO.col === x[0] ? "on" : "") + '">' + x[1] + "</button>").join("") + "</div>";
+  h += '<div class="prt"><span>line</span>' + [["dot", "Dotted"], ["solid", "Solid"]].map((x) => '<button type="button" data-prl="' + x[0] + '" class="' + (prO.ln === x[0] ? "on" : "") + '">' + x[1] + "</button>").join("") + "</div>";   // v72
   if (!fresh) h += '<p class="small dn">No answer from the Zone Predict EA for ' + lyAgo(Math.max(0, Math.round((Date.now() - num(prD.t)) / 1000))) + ": put it on one more XAUUSDm chart in MT5.</p>";
   if (v101 && fresh) {
     const C = prCandles(), c0 = C ? C[0] : null, hh = c0 ? c0[9] : 2, q = P.p[Math.min(5, Math.max(0, hh - 1))], vt = Array.isArray(P.vt) ? String(P.vt[Math.min(5, Math.max(0, hh - 1))] || "") : "";
-    const cf = num(q[4]), up = num(q[0]) >= 0, R = prRule(tf);
+    const cf = num(q[4]), up = prSg(num(q[0]), num(q[2])) > 0, R = prRule(tf);
     h += '<div class="msum"><b>Prediction candle 1: ' + N(cf) + " of 8 experts say " + (up ? '<span class="up">&#9650; up</span>' : '<span class="dn">&#9660; down</span>') + "</b></div>" +
       '<div class="prv">' + PR_EX.map((nm, i) => { const c = vt.charAt(i); return '<span class="' + (c === "+" ? "up" : c === "-" ? "dn" : "") + '">' + nm + " " + (c === "+" ? "&#9650;" : c === "-" ? "&#9660;" : "&ndash;") + "</span>"; }).join("") + "</div>" +
       '<p class="small">strength ' + N(fmt(num(q[5]), 3)) + " &middot; chance up " + N(fmt(100 * num(q[2]), 1)) + "%</p>";
@@ -4630,7 +4645,7 @@ function prCardH() {
       s.k.map((k, i) => "<tr" + (i < prO.n ? "" : ' class="off"') + "><td>" + (i + 1) + "</td><td>" + N(fmt(num(k[0]), 1)) + "%</td><td>" + N(fmt(num(k[2]), 3)) + "</td><td>" + N(fmt(num(k[3]), 3)) + "</td><td>" + N(fmt(num(k[5]), 0)) + "%</td></tr>").join("") + "</table>";
   } else h += '<p class="small">The score needs about ' + (v101 ? "550" : "270") + " days of 1-minute history in MT5 (Tools - Options - Charts - Max bars in chart = Unlimited).</p>";
   h += '<p class="small prn">' + (v101 ? "Six years, 47 indicators, 8 experts: the next candle&rsquo;s direction was still right only about 50-53% (a coin is 50%). Read" : "Direction near 50% = like a coin: read") +
-    " the candles for their SIZE - how far the high and low may go - not as buy / sell. Size error = how far the real size was from the prediction (smaller = better); simple = &quot;the same as the last 10 candles&quot;. Close inside = the real close inside the dotted candle&rsquo;s high - low.</p>" +
+    " the candles for their SIZE - how far the high and low may go - not as buy / sell. Drawing: each body = the typical body of the last 200 real candles on this chart (" + N(fmt(100 * prBody(), 0)) + "% of the candle&rsquo;s size), up or down by the experts&rsquo; vote, the next one opening at its close. Size error = how far the real size was from the prediction (smaller = better); simple = &quot;the same as the last 10 candles&quot;. Close inside = the real close inside the dotted candle&rsquo;s high - low.</p>" +
     '<p class="small">Learned ' + (num(prD.fit) > 0 ? dm(num(prD.fit)) : "-") + " &middot; history " + N(fmt(num(prD.hist), 0)) + " days &middot; updated " + lyAgo(Math.max(0, Math.round((Date.now() - num(prD.t)) / 1000))) + " ago" +
     (prD.st ? ' &middot; <span class="dn">' + esc(String(prD.st)) + "</span>" : "") + "</p>";
   return h + "</div>";
@@ -4638,9 +4653,9 @@ function prCardH() {
 function prCard() { const on = !!prD && prAcc === cur && !cFull; nbPut("vPR", "p", on, on ? prSumH() : "", on && isOpen("p") ? prCardH() : ""); }
 setInterval(() => { if (prD) prCard(); }, 5000);
 document.addEventListener("click", (ev) => {
-  const b = ev.target.closest ? ev.target.closest("[data-pr],[data-prn],[data-prc]") : null; if (!b) return;
+  const b = ev.target.closest ? ev.target.closest("[data-pr],[data-prn],[data-prc],[data-prl]") : null; if (!b) return;
   ev.preventDefault(); ev.stopPropagation();
-  if (b.hasAttribute("data-prn")) prO.n = +b.getAttribute("data-prn"); else if (b.hasAttribute("data-prc")) prO.col = b.getAttribute("data-prc"); else if (b.getAttribute("data-pr") === "on") prO.on = prO.on ? 0 : 1; else prO.lab = prO.lab ? 0 : 1;
+  if (b.hasAttribute("data-prn")) prO.n = +b.getAttribute("data-prn"); else if (b.hasAttribute("data-prc")) prO.col = b.getAttribute("data-prc"); else if (b.hasAttribute("data-prl")) prO.ln = b.getAttribute("data-prl"); else if (b.getAttribute("data-pr") === "on") prO.on = prO.on ? 0 : 1; else prO.lab = prO.lab ? 0 : 1;
   prO = prFix(prO); LS.set("zt.pr", prO); prOff(); prCard(); if (prReq) prReq();
 }, true);
 function lyCard() { const on = !!lyD && lyAcc === cur && !cFull; nbPut("vbl", "l", on, on ? lySumH() : "", on && isOpen("l") ? lyCardH() : ""); if (on && isOpen("l")) lyFit(); }
