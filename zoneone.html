@@ -572,6 +572,19 @@ html[data-bml="o"] .bm{display:none}
 .cal .d.lv{position:relative}.cal .d.lv::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#A78BFA}
 /* v74: DAILY CASH COW RESULT (Zone Daily EA v1.01, place zd1) */ .sbar.kdy{--sbk:#22C55E}
 /* v78: the side-by-side Daily EAs */ .sbar.kdg{--sbk:#14B8A6}.sbar.kdn{--sbk:#F59E0B}
+/* v80: ZONEDAILY TARGET */ .sbar.kdt{--sbk:#8B5CF6}
+.dtg .dtq{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin-top:2px}
+.dtg .dtq label{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--sec)}
+.dtg .dtq input{width:100%;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:10px;padding:9px 10px;font-size:16px;font-weight:800;text-align:right;direction:ltr}
+.dtg .dtq .dtc{font-size:12px;color:var(--sec);white-space:nowrap}
+.dtg .dyset{margin-top:8px}
+.dtt{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px;font-variant-numeric:tabular-nums}
+.dtt th,.dtt td{padding:6px 2px;text-align:right;font-size:12px;border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtt thead th{border-top:0;font-size:11px;letter-spacing:.05em;color:var(--sec)}
+.dtt th:first-child,.dtt td:first-child{text-align:left;color:var(--sec);width:31%;white-space:normal;line-height:1.2}
+.dtt tr.dtl td{font-size:14.5px;font-weight:800;color:var(--txt)}.dtt tr.dtl td:first-child{font-size:12px}
+@media (max-width:360px){.dtt th,.dtt td{font-size:11px;padding:6px 1px}.dtt tr.dtl td{font-size:13px}}
+.dtg .dtn{margin-top:8px}
 .dyc .seg{grid-template-columns:repeat(3,minmax(0,1fr))}
 .dywt{border:1px solid #F59E0B;background:rgba(245,158,11,.12);border-radius:10px;padding:7px 9px;margin:8px 0 2px;font-size:11.5px;line-height:1.45;color:var(--txt)}
 .dywt b{color:#F59E0B;letter-spacing:.04em}
@@ -835,7 +848,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v79.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v80.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -1467,7 +1480,7 @@ function beams0() {
 // v63: the 11 big bars move up and down. Each bar has its own place (.bw, CSS order 20 + its place); the phone keeps the order (zt.bord).
 // Press and hold a bar for 0.45 s: it lifts and follows the finger (near the top / bottom the page scrolls by itself); let go = it stays there.
 // A tap still opens / closes; a swipe (the finger moves first) still scrolls. Or MOVE BARS under the last bar: up / down buttons on every bar shown.
-var BW = ["v5", "vRS", "v0", "vIT", "vSm", "vSs", "v1", "vXe", "vXl", "vbl", "vbd", "vbg", "vbn", "vbq", "vbe", "vbf", "vPR"];   // v70: vPR = PREDICTION   // v65: vbl = LEVEL LAYER; v67: vRS = RESULT SYSTEMS (after MAIN EA RESULT)
+var BW = ["v5", "vRS", "v0", "vIT", "vSm", "vSs", "v1", "vXe", "vXl", "vbl", "vbd", "vbg", "vbn", "vbt", "vbq", "vbe", "vbf", "vPR"];   // v70: vPR = PREDICTION   // v65: vbl = LEVEL LAYER; v67: vRS = RESULT SYSTEMS (after MAIN EA RESULT)
 var bOrd = (function () { const o = LS.get("zt.bord", null); if (!Array.isArray(o)) return BW.slice();
   const a = o.filter((k, i) => BW.indexOf(k) >= 0 && o.indexOf(k) === i);                    // v65: the saved order of the bars that exist
   for (const k of BW) if (a.indexOf(k) < 0) { const p = BW.indexOf(k); a.splice(p > 0 ? a.indexOf(BW[p - 1]) + 1 : 0, 0, k); }   // a new bar: after the bar before it
@@ -2981,6 +2994,7 @@ var NB = { q: ["kmr", "MANUAL RESULT", "M9 4h6v3H9ZM7 5.5H5V21h14V5.5h-2M8.5 11.
   d: ["kdy", "ZONEDAILY EA RESULT", "M4 6h16v14H4ZM4 10h16M8 3.5v4M16 3.5v4M8.5 15l2.5 2.5 4.5-5"],   // v74
   g: ["kdg", "ZONEDAILY GREEN RESULT", "M4 6h16v14H4ZM4 10h16M8 3.5v4M16 3.5v4M12 12.5v5M9.5 15h5"],   // v78: side-by-side slot 1
   n: ["kdn", "ZONEDAILY ONE RESULT", "M4 6h16v14H4ZM4 10h16M8 3.5v4M16 3.5v4M11 13.5l1.5-1v6"],   // v78: side-by-side slot 2
+  k: ["kdt", "ZONEDAILY TARGET", "M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17ZM12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9ZM12 11.2a.8.8 0 1 0 0 1.6a.8.8 0 1 0 0-1.6Z"],   // v80
   p: ["kpr", "PREDICTION", "M6 3v3M6 16v3M4 6h4v10H4ZM12 6v2M12 15v3M10 8h4v7h-4ZM18 4v3M18 14v4M16 7h4v7h-4Z"] };   // v70
 var fpSumT = "", fpSumTx = "", erSumTx = "";
 function nbPut(box, c, on, sub, card) {
@@ -4969,7 +4983,64 @@ function dyAlert() {
     dySeen.n = n;
   }
 }
-function dyCard() { const on = !!dyD && dyAcc === cur && !cFull; nbPut("vbd", "d", on, on ? dySumH() : "", on && isOpen("d") ? dyCardH() : ""); if (on && isOpen("d")) dyFit(); dsCards(); }
+function dyCard() { const on = !!dyD && dyAcc === cur && !cFull; nbPut("vbd", "d", on, on ? dySumH() : "", on && isOpen("d") ? dyCardH() : ""); if (on && isOpen("d")) dyFit(); dsCards(); dtCard(); }
+// v80: ZONEDAILY TARGET - a daily target -> the lot and what comes with it, for the three ZoneDaily EAs, from their research (past results, not a promise)
+const DTWAYS = () => [{ nm: "EA", t: DYT2, L: num(DYB2.L), st: 0.2 }, { nm: "GREEN", t: DYW.g.t, L: num(DYW.g.b.L), st: 0.04 }, { nm: "ONE", t: DYW.n.t, L: num(DYW.n.b.L), st: 0.2 }];
+function dtStat(T) {
+  const c = (T && Array.isArray(T.c)) ? T.c : []; let tot = 0, g = 0, r = 0, sg = 0, sr = 0, w = 0;
+  for (const d of c) { const p = num(d[1]); tot += p; if (p > 0) { g++; sg += p; } else if (p < 0) { r++; sr += p; } if (p < w) w = p; }
+  return { pd: c.length ? tot / c.length : 0, gp: g + r ? g / (g + r) : 0, ag: g ? sg / g : 0, ar: r ? sr / r : 0, worst: w };
+}
+function dtLot(pd, step, target, tv) {                                // the smallest lot in the EA's step whose average a day (a whole number) reaches the target
+  if (!(pd > 0) || !(target > 0)) return 0;
+  const per = (x) => pd * (x / 0.01) * (tv / 100); let n = Math.max(1, Math.floor(target / per(step)) - 2);
+  for (let i = 0; i < 100000 && Math.round(per(n * step)) < target; i++) n++;
+  return Math.round(n * step * 100) / 100;
+}
+const dtTarget = () => { const v = num(String(LS.get("zt.dtg", 2500)).replace(/,/g, "")); return v > 0 ? Math.min(v, 1e9) : 0; };
+const dtBasis = () => (LS.get("zt.dtb", "y") === "a" ? "a" : "y");
+function dtTv() { return dyD && num(dyD.tv) > 0 ? num(dyD.tv) : 100; }
+function dtCalc() {
+  const tg = dtTarget(), b = dtBasis(), tv = dtTv();
+  return DTWAYS().map((w) => { const S = dtStat(w.t ? w.t[b] : null), x = dtLot(S.pd, w.st, tg, tv), m = (x / 0.01) * (tv / 100); return { nm: w.nm, x: x, S: S, m: m, L: w.L }; });
+}
+function dtTable() {
+  if (!(dtTarget() > 0)) return '<p class="small lyw">Type a daily target (for example 2500).</p>';
+  const R = dtCalc(), c = (v) => (v > 0.004 ? "up" : v < -0.004 ? "dn" : "");
+  const row = (lab, f, cls) => "<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + lab + "</td>" + R.map((r) => "<td>" + (r.x > 0 ? f(r) : "-") + "</td>").join("") + "</tr>";
+  return '<table class="dtt"><thead><tr><th></th>' + R.map((r) => "<th>" + r.nm + "</th>").join("") + "</tr></thead><tbody>" +
+    row("Lot", (r) => fmt(r.x, 2), "dtl") +
+    row("Average a day", (r) => N(sgn(r.S.pd * r.m, 0), c(r.S.pd))) +
+    row("Green days", (r) => N(Math.round(100 * r.S.gp) + "%")) +
+    row("Average green day", (r) => N(sgn(r.S.ag * r.m, 0), "up")) +
+    row("Average red day", (r) => N(sgn(r.S.ar * r.m, 0), "dn")) +
+    row("Worst day", (r) => N(sgn(r.S.worst * r.m, 0), c(r.S.worst))) +
+    row("Deepest fall", (r) => N(fmt(r.L * r.m, 0))) +
+    row("BALANCE", (r) => N(fmt(5 * r.L * r.m, 0))) + "</tbody></table>";
+}
+function dtCur() { const c = dyD && dyD.cur ? String(dyD.cur) : ""; return c === "USC" ? "USC (cents)" : c || "the account's currency"; }
+function dtCardH() {
+  const b = dtBasis(), tg = dtTarget(), v = LS.get("zt.dtg", 2500);
+  return '<div class="mrc dtg"><div class="dtq"><label for="dtgv">DAILY TARGET</label><input id="dtgv" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="' + esc(String(v)) + '"><span class="dtc">' + esc(dtCur()) + " a day</span></div>" +
+    '<div class="dyset"><button type="button" class="zr' + (b === "y" ? " on" : "") + '" data-dtb="y">THIS YEAR</button><button type="button" class="zr' + (b === "a" ? " on" : "") + '" data-dtb="a">6.5 YEARS</button></div>' +
+    '<div id="dtgt">' + dtTable() + "</div>" +
+    '<p class="small dtn">' + (b === "y" ? "The research of this year (1 Dec 2025 - 11 Dec 2026)" : "The research of 6.5 years (1 Jun 2020 - 11 Dec 2026)") + ": EA = test #286, GREEN and ONE = test #288. " +
+    "An average a day, not every day. Lots in the steps the EAs can split: EA and ONE 0.20 (20 parts), GREEN 0.04 (4 parts). " +
+    "Deepest fall and BALANCE from the 6.5 years (BALANCE = 5 x the deepest fall, as in the BALANCE boxes). " +
+    "Money in " + esc(dtCur()) + "; on a cent account the same lots give the same numbers in USC. Past results, not a promise.</p></div>";
+}
+function dtSumH() {
+  const tg = dtTarget(); if (!(tg > 0)) return "type a daily target";
+  const R = dtCalc(); return N(fmt(tg, 0)) + " a day &middot; lot " + R.map((r) => (r.x > 0 ? fmt(r.x, 2) : "-")).join(" / ");
+}
+function dtCard() { const on = !!dyD && dyAcc === cur && !cFull; nbPut("vbt", "k", on, on ? dtSumH() : "", on && isOpen("k") ? dtCardH() : ""); }
+document.addEventListener("input", (ev) => {                         // v80: typing the target changes the table and the bar line, the field keeps its place
+  const el = ev.target; if (!el || el.id !== "dtgv") return;
+  LS.set("zt.dtg", String(el.value).trim()); const box = $("vbt"); if (!box) return;
+  const t = $("dtgt"); if (t) t.innerHTML = dtTable();
+  const sub = dtSumH(), sp = box.querySelector(".nbs"); if (sp) sp.innerHTML = sub; box.__s = sub; box.__c = dtCardH();
+});
+document.addEventListener("click", (ev) => { const b = ev.target.closest ? ev.target.closest("[data-dtb]") : null; if (!b) return; LS.set("zt.dtb", b.getAttribute("data-dtb") === "a" ? "a" : "y"); dtCard(); });
 // v78: a side-by-side Daily EA's card = the main card's code on its own data: the globals are swapped in while it is drawn (no await inside)
 function dsWayOf(q) {
   const np = num(q.np), pf = num(q.pf), tp = num(q.tp), sl = num(q.sl), aa = num(q.aa), lk = num(q.lk), mx = num(q.mx);
