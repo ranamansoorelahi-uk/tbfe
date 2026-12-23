@@ -670,6 +670,7 @@ html[data-skin="light"] .cbm input{color-scheme:light}
 .lyb .g5 .klot .k{font-size:9px}
 @media (max-width:360px){.lyb .grid4.g5.lyg5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lyb .grid4.g5.lyg5.ly33{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.rcard .grid4.g5.g6{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.rcard .grid4.g5.g6 .klot{grid-column:auto}@media (max-width:340px){.rcard .grid4.g5.g6 .kpi .k{white-space:normal}}
 .ddbox.lyddb{margin-top:8px}.ddbox .ddp+.ddp{margin-top:3px}.ddbox .ddv.ly2{color:#A78BFA}
 /* v67: RESULT SYSTEMS - the systems chooser as its own bar (pink, as the small bar was) */
 .sbar.ky{--sbk:#F472B6}.card.rsy{padding:10px 10px 1px}.card.rsy .rbt{margin:0 0 10px}
@@ -719,7 +720,7 @@ html[data-skin="light"] .cbm input{color-scheme:light}
 .tbl.ttt{grid-template-columns:minmax(0,1.5fr) minmax(0,.82fr) minmax(0,.66fr) minmax(0,.66fr) minmax(0,1.2fr);font-size:12.5px;margin-top:4px}
 .tbl.ttt>.n small{display:block;font-size:9.5px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tbl.ttt>.x{grid-column:2/-1;text-align:start;color:var(--mut);font-size:11.5px;padding-left:6px}.tbl.ttt>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ttc .lyh2{margin-top:12px}
+.ttc .lyh2{margin-top:12px}.tbl.tto{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.2fr);font-size:13px;margin-top:4px}.tbl.tto>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tbl.tto>div:nth-child(3n){text-align:end;padding-right:6px}.small.tton{margin:5px 0 8px}
 .prc .prt{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .prc .prt button{min-width:34px;min-height:32px;border-radius:9px;border:1px solid var(--line);background:rgba(14,19,32,.9);color:var(--sec);font:inherit;font-weight:800;font-size:12px}
 .prc .prt button.on{background:#38BDF8;color:#04121c;border-color:#38BDF8}
@@ -863,7 +864,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v88.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v89.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -1066,12 +1067,12 @@ function vResult() {
   const s = st(); if (!s) { const s0 = (ov[node] || {}).st; return s0 ? '<div class="card rcard"><div class="lbl"><span>' + T("r_t") + " &middot; " + META[node][0] + "</span></div>" + rBtns() + '<div class="small">Loading ' + META[node][0] + "...</div></div>" : ""; }
   const n = num(s.n), cur2 = esc(s.cur || "");
   const vir = isNewEA(s) && !isAct(s), vp = s.vp || [], va = s.va || [];
-  let h = '<div class="card rcard"><div class="lbl"><span>' + T("r_t") + " &middot; " + META[node][0] + (isNewEA(s) ? " &middot; " + (vir ? '<span class="vtag">VIRTUAL</span>' : '<span class="atag">ACTUAL</span>') : "") + "</span><span>" + N(cur2) + "</span></div>" + rBtns() + '<div class="grid4 g5">';
+  let h = '<div class="card rcard"><div class="lbl"><span>' + T("r_t") + " &middot; " + META[node][0] + (isNewEA(s) ? " &middot; " + (vir ? '<span class="vtag">VIRTUAL</span>' : '<span class="atag">ACTUAL</span>') : "") + "</span><span>" + N(cur2) + "</span></div>" + rBtns() + '<div class="grid4 g5 g6">';
   const kpi = (k, v, sub) => '<div class="kpi"><div class="k">' + k + '</div><div class="v">' + money(v) + "</div>" + (sub ? '<div class="k">' + sub + "</div>" : "") + "</div>";
   if (vir) h += kpi("today (virtual)", vp[0], T("r_tr", { n: N(fmt(vp[1], 0)) })) + kpi("7 days", vp[2], T("r_tr", { n: N(fmt(vp[3], 0)) })) + kpi("30 days", vp[4], T("r_tr", { n: N(fmt(vp[5], 0)) })) +
-    kpi("all virtual", va[0], T("r_tr", { n: N(fmt(va[1], 0)) })) + lotBox([s], 1) + "</div>";
+    kpi("all virtual", va[0], T("r_tr", { n: N(fmt(va[1], 0)) })) + aiBox + lotBox([s], 1) + "</div>";
   else h += kpi(T("r_day"), s.day, T("r_tr", { n: N(fmt(s.nd, 0)) })) + kpi(T("r_wk"), s.wk, "") + kpi(T("r_mon"), s.mon, "") +
-    kpi(T("r_all"), s.all, T("r_tr", { n: N(fmt(n, 0)) }) + (n > 0 ? " &middot; " + T("r_won", { p: N(fmt(100 * num(s.won) / n, 0)) }) : "")) + lotBox([s], 1) + "</div>";
+    kpi(T("r_all"), s.all, T("r_tr", { n: N(fmt(n, 0)) }) + (n > 0 ? " &middot; " + T("r_won", { p: N(fmt(100 * num(s.won) / n, 0)) }) : "")) + aiBox + lotBox([s], 1) + "</div>";
   // the calendar: LIVE (this account's closed trades) / BROKER 90 DAYS (the EA's test on this broker) / TEST 12 MONTHS (research)
   const md = calMode, now = new Date(num(s.srvT) * 1000), thisM = now.getUTCFullYear() + p2(now.getUTCMonth() + 1);
   const mk = (sec) => { const d = new Date(num(sec) * 1000); return d.getUTCFullYear() + p2(d.getUTCMonth() + 1); };
@@ -1182,6 +1183,19 @@ function calHtml(days, md, firstM, lastM) {
 }
 // RESULT of a group: the same five views as a system, its systems added up (each at its lot of now)
 // v55: the fifth box beside today / 7 days / 30 days / total: the lot of now (the test tables on this page are counted with it). A tap opens LOT FOR ALL SYSTEMS.
+// v89 (job #325): the open money of ALL-IN - in the words of its bar and in the box "open" of its card. Filled in after the bar is drawn: a changing number never draws the bar again.
+const aiBox = '<div class="kpi kop"><div class="k">open</div><div class="v" id="aiO"></div><div class="k" id="aiN"></div></div>';
+function aiOpen() {                                                  // [money, trades] of what the card shows: ALL ACTUAL / ALL VIRTUAL / A + V ALL / one system
+  const S = rGrp ? grpKeys(rGrp).map(stAny) : [st()], o = [0, 0];
+  for (const x of S) { if (!x) continue; const v = isNewEA(x) && !isAct(x); o[0] += num(v ? x.vf : x.fl); o[1] += num(v ? x.vn : x.no); }
+  return o;
+}
+function aiPut(t) {
+  const set = (e, h) => { if (e && e.__s !== h) { e.__s = h; e.innerHTML = h; } };
+  set($("aiS"), t || ""); if (!$("aiO")) return;
+  let o = [0, 0]; try { o = aiOpen(); } catch (e) {}
+  set($("aiO"), money(o[0])); set($("aiN"), N(fmt(o[1], 0)) + (o[1] === 1 ? " trade" : " trades"));
+}
 function lotBox(S, n) {
   const L = (S || []).filter((x) => x && x.lot != null && isFinite(num(x.lot))).map((x) => Math.round(num(x.lot) * 100) / 100);
   let v = "...", sub = "";
@@ -1202,6 +1216,7 @@ function fitKpi() {
       vs.forEach((v) => { v.style.fontSize = ""; });
       let f = parseFloat(getComputedStyle(vs[0]).fontSize) || 13.5;
       while (f > 8.5 && vs.some(fitOver)) { f -= 0.5; vs.forEach((v) => { v.style.fontSize = f + "px"; }); }
+      if (g.classList.contains("g6")) g.querySelectorAll(".kpi .k").forEach((k) => { k.style.fontSize = ""; let q = parseFloat(getComputedStyle(k).fontSize) || 9.5; while (q > 7 && fitOver(k)) { q -= 0.5; k.style.fontSize = q + "px"; } });
     });
   } catch (e) {}
 }
@@ -1253,7 +1268,7 @@ function vResultG(kind) {
   h += '<div class="gnm">' + (kind === "x" ? '<span class="atag">' + N(nA) + ' ACTUAL</span> (real trades) + <span class="vtag">' + N(K.length - nA) + " VIRTUAL</span> (written down only) together" : K.map((k) => META[k][0]).join(" + ")) + "</div>";
   const sum = (f) => S.reduce((a, x) => a + num(f(x)), 0);
   const kpi = (k, v, sub) => '<div class="kpi"><div class="k">' + k + '</div><div class="v">' + money(v) + "</div>" + (sub ? '<div class="k">' + sub + "</div>" : "") + "</div>";
-  h += '<div class="grid4 g5">';
+  h += '<div class="grid4 g5 g6">';
   if (kind === "x") {                                              // each system its own record: ACTUAL = real trades (since its switch), VIRTUAL = virtual trades
     const pr = (x, i) => (isAct(x) ? (isNewEA(x) ? num((x.rp || [])[i]) : num([x.day, x.nd, x.wk, 0, x.mon, 0][i])) : num((x.vp || [])[i]));
     const tot = (x) => (isAct(x) ? num(x.all) : num((x.va || [])[0])), totn = (x) => (isAct(x) ? num(x.n) : num((x.va || [])[1]));
@@ -1266,7 +1281,7 @@ function vResultG(kind) {
     h += kpi(T("r_day"), sum((x) => x.day), T("r_tr", { n: N(fmt(sum((x) => x.nd), 0)) })) + kpi(T("r_wk"), sum((x) => x.wk), "") + kpi(T("r_mon"), sum((x) => x.mon), "") +
       kpi(T("r_all"), sum((x) => x.all), T("r_tr", { n: N(fmt(n, 0)) }) + (n > 0 ? " &middot; " + T("r_won", { p: N(fmt(100 * won / n, 0)) }) : ""));
   }
-  h += lotBox(S, K.length) + "</div>" + (kind !== "v" ? ddBox(S) : "");   // v64: the blue BALANCE / MAX DRAWDOWN box
+  h += aiBox + lotBox(S, K.length) + "</div>" + (kind !== "v" ? ddBox(S) : "");   // v64: the blue BALANCE / MAX DRAWDOWN box
   const md = calMode, now = new Date(num(any.srvT) * 1000), thisM = now.getUTCFullYear() + p2(now.getUTCMonth() + 1);
   const mk = (sec) => { const d = new Date(num(sec) * 1000); return d.getUTCFullYear() + p2(d.getUTCMonth() + 1); };
   const dmy = (sec) => { const d = new Date(num(sec) * 1000); return d.getUTCDate() + " " + T("mon")[d.getUTCMonth()] + " " + d.getUTCFullYear(); };
@@ -1594,15 +1609,16 @@ function barsOf() {
   const B = { r: "", y: "", z: "", t: "", m: "", s: "", u: "", o: "", c: "", xe: "", xl: "" };
   if (!ready() || !cur) return B;
   const stOf = (k) => (k === node && st() ? st() : (ov[k] || {}).st), fr = (k) => { const s1 = stOf(k); return !!s1 && Date.now() - num(s1.t) < 150000 ? s1 : null; };
-  let nA = 0, nV = 0, mT = 0, nT = 0, nR = 0, nW = 0, nIn = 0, plIn = 0;
+  let nA = 0, nV = 0, mT = 0, nT = 0, nR = 0, nW = 0, nIn = 0, plIn = 0, oA = 0;
   for (const k of ORDER) {
     const s1 = fr(k); if (!s1) continue;
-    if (isAct(s1)) { nA++; if (isNewEA(s1) && Array.isArray(s1.rp)) { mT += num(s1.rp[0]); nT += num(s1.rp[1]); } else { mT += num(s1.day); nT += num(s1.nd); } } else nV++;
+    if (isAct(s1)) { nA++; oA += num(s1.fl); if (isNewEA(s1) && Array.isArray(s1.rp)) { mT += num(s1.rp[0]); nT += num(s1.rp[1]); } else { mT += num(s1.day); nT += num(s1.nd); } } else nV++;
     const o = openOf(k), L = o.open.concat(o.vopen), n = L.length || o.n0 || 0;
     if (n > 0) { nR++; nIn += n; plIn += L.length ? L.reduce((x, q) => x + num(q.pl), 0) : num(s1.fl) + num(s1.vf); }
     if (num(s1.on) === 1 && sensMiss(k).length > 0) nW++;
   }
-  B.r = sbar("r", "ALL-IN", nA ? "ACTUAL today " + money(mT) + " &middot; " + N(fmt(nT, 0)) + " trades" : "all systems &middot; all tests") + (isOpen("r") ? vResult() : "");
+  B.r = sbar("r", "ALL-IN", nA ? '<span id="aiS"></span>' : "all systems &middot; all tests") + (isOpen("r") ? vResult() : "");
+  B.rs = nA ? "open " + money(oA) + " &middot; today " + money(mT) : "";   // v89: its open money = what TOTAL adds for ALL-IN; the number of trades of today stands in its card
   B.y = sbar("y", "PICK SYSTEM", rsTxt() + " &middot; shown in ALL-IN") + (isOpen("y") ? '<div class="card rsy">' + rsGrid() + "</div>" : "");   // v67: its own bar
   const ZA = zonesAll().filter((z) => zAlive(z)), zbN = ZA.filter((z) => z.side > 0).length;
   B.z = sbar("z", "ZONES", ZA.length ? N(ZA.length) + " alive &middot; " + N(zbN) + " BUY &middot; " + N(ZA.length - zbN) + " SELL" : "no zone alive now") + (isOpen("z") ? vZoneLog(stAny) : "");
@@ -3098,7 +3114,8 @@ function tpSumH() {
   if (!tpFresh()) return "Zone Manual EA not running";
   if (tpSymBad()) return "the EA is on another symbol";
   const r = Array.isArray(tpMan.res) && Array.isArray(tpMan.res[0]) ? tpMan.res[0] : [0, 0, 0], pl = num(r[0]), n = num(r[1]), w = num(r[2]);
-  return 'today <b class="' + (pl > 0 ? "up" : pl < 0 ? "dn" : "") + '">' + N(tpSgn(pl)) + "</b> &middot; " + N(n) + (n === 1 ? " trade" : " trades") + (n > 0 ? " &middot; " + N(Math.round((100 * w) / n) + "%") + " won" : "");
+  const op = tpPos().reduce((a, q) => a + num(q[6]), 0), b = (v) => '<b class="' + (v > 0.004 ? "up" : v < -0.004 ? "dn" : "") + '">' + N(Math.abs(v) < 0.005 ? "0.00" : tpSgn(v)) + "</b>";   // v89: open first, as in the other bars
+  return "open " + b(op) + " &middot; today " + b(pl) + " &middot; " + N(n) + (n === 1 ? " trade" : " trades");   // v89: "won" stands in its card
 }
 function fpCard() { const on = fpOn && cShow && !cFull; fpSumTx = ""; const h = on ? fpCardH() : ""; nbPut("vbf", "f", on, fpSumTx || (fpO.mode === "s" ? "SCREEN" : "CANDLE") + " &middot; M" + cTf + " &middot; est.", h); }
 function fpCardH() {
@@ -4339,7 +4356,7 @@ function render() {
   let er = "";
   if (!ready()) er = '<div class="err">' + T("e_cfg") + "</div>"; else if (conn.err) er = '<div class="err">' + T(conn.err) + "</div>";
   if (!$("vSB")) { $("view").innerHTML = '<div id="vc"></div><div id="ve"></div><div id="vSB"></div>' + BW.map((k) => '<div class="bw" id="w_' + k + '"><div id="' + k + '"></div></div>').join("") + '<div id="vbmv"></div><div id="v4"></div><div id="v6"></div><div id="v7"></div>'; last = {}; }
-  chartCard(); put("ve", er); const B = barsOf(); put("v5", B.r); put("vRS", B.y); put("v0", B.z); put("vIT", B.t); put("vSB", ""); put("vSm", B.m); put("vSs", B.s); put("v1", B.u); put("vXe", B.xe); put("vXl", B.xl); put("vMO", moreBar()); put("v4", B.o); put("v6", B.c); put("v7", vFoot()); try { mgUpd(); loUpd(); } catch (e) {} try { lyCard(); } catch (e) {} try { dyCard(); } catch (e) {} try { prCard(); } catch (e) {} try { ttCard(); } catch (e) {} fitKpi(); drawChart(); tick(); bOrdApply(); bmvCtl(); beams();   // v42: the bars; v43: their light; v63: their order
+  chartCard(); put("ve", er); const B = barsOf(); put("v5", B.r); aiPut(B.rs); put("vRS", B.y); put("v0", B.z); put("vIT", B.t); put("vSB", ""); put("vSm", B.m); put("vSs", B.s); put("v1", B.u); put("vXe", B.xe); put("vXl", B.xl); put("vMO", moreBar()); put("v4", B.o); put("v6", B.c); put("v7", vFoot()); try { mgUpd(); loUpd(); } catch (e) {} try { lyCard(); } catch (e) {} try { dyCard(); } catch (e) {} try { prCard(); } catch (e) {} try { ttCard(); } catch (e) {} fitKpi(); drawChart(); tick(); bOrdApply(); bmvCtl(); beams();   // v42: the bars; v43: their light; v63: their order
 }
 window.addEventListener("resize", () => { chartCard(); drawChart(); beams(); });
 //--- dialogs ------------------------------------------------------------------------------------------------------------------
@@ -5210,7 +5227,7 @@ function ttAllIn(md) {                                               // the same
   });
   const L = S.map(lotOf), mn = Math.min(...L), mx = Math.max(...L);
   const td = FR.reduce((a, x) => { const ne = isNewEA(x) && Array.isArray(x.rp); a[0] += num(ne ? x.rp[0] : x.day); a[1] += num(ne ? x.rp[1] : x.nd); return a; }, [0, 0]);   // as the bar ALL-IN counts "ACTUAL today"
-  const p = { nm: "ALL-IN", lot: mx - mn < 0.005 ? fmt(mn, 2) : fmt(mn, 2) + "-" + fmt(mx, 2), nsys: K.length, open: FR.reduce((a, x) => a + num(x.fl), 0), today: FR.length ? td : null, off: !FR.length, miss: miss };
+  const p = { nm: "ALL-IN", lot: mx - mn < 0.005 ? fmt(mn, 2) : fmt(mn, 2) + "-" + fmt(mx, 2), nsys: K.length, open: FR.reduce((a, x) => a + num(x.fl), 0), no: FR.reduce((a, x) => a + num(x.no), 0), today: FR.length ? td : null, off: !FR.length, miss: miss };
   if (!parts.length) { p.ok = false; p.msg = ttWhy(md, false); return p; }
   const R = grpSum(parts); p.ok = true; p.days = R.days; p.st = { n: R.n, won: R.won, gw: R.gw, gl: R.gl, dd: R.dd }; p.from = from; p.to = to; return p;
 }
@@ -5219,21 +5236,21 @@ function ttLayer(md) {                                               // the laye
   const sv = [lyMode, lySide]; let V; lyMode = md; lySide = "l"; try { V = lyView(); } finally { lyMode = sv[0]; lySide = sv[1]; }
   const C0 = lyDD && lyDDacc === lyAcc && Array.isArray(lyDD.c) ? lyDD.c : [], tk = lyKey(num(lyD.srvT));
   const off = !lyFresh();                                              // silent: its bar shows no today / open; its closed trades stay counted from the day table
-  const p = { nm: "LAYER", lot: fmt(num(lyD.lot) > 0 ? num(lyD.lot) : 0.02, 2), open: off ? 0 : num(lyD.Lo), today: off ? null : [lyToday(), C0.reduce((a, x) => a + (String(x[0]) === tk ? num(x[2]) : 0), 0)], off: off };
+  const p = { nm: "LAYER", lot: fmt(num(lyD.lot) > 0 ? num(lyD.lot) : 0.02, 2), open: off ? 0 : num(lyD.Lo), no: off ? 0 : num(lyD.n), today: off ? null : [lyToday(), C0.reduce((a, x) => a + (String(x[0]) === tk ? num(x[2]) : 0), 0)], off: off };
   if (!V.ok) { p.ok = false; p.msg = ttWhy(md, false); return p; }
   p.ok = true; p.days = V.days; p.st = V.st; p.from = num(V.from); p.to = num(V.to); return p;
 }
 function ttDaily(k, md) {                                            // a ZoneDaily part (0 = the main EA, 1 - 6 = the side-by-side slots), as its own card
   if (!dyD || dyAcc !== cur || (k > 0 && (dsAcc !== dyAcc || !dsD[k] || dyOld2(k)))) return null;   // v88: the old ONE is not counted as DAILY PLUS
-  const f = () => { const m0 = dyMode; dyMode = md; try { const C0 = dyCl() || [], tk = lyKey(num(dyD.srvT)), off = !dyFresh(); return { V: dyView(), lot: dyLot(), off: off, open: off ? 0 : dyOpenM(), noB: dyRnd() || dyAg() || dyTm(), ag: dyAg(), today: off ? null : [dyTodayM(), C0.reduce((a, x) => a + (lyKey(num(x[3])) === tk ? 1 : 0), 0)] }; } finally { dyMode = m0; } };
-  const q = k > 0 ? dsWith(k, f) : f(), p = { nm: TTNM[k], lot: fmt(q.lot, 2), open: q.open, today: q.today, off: q.off, ag: q.ag };
+  const f = () => { const m0 = dyMode; dyMode = md; try { const C0 = dyCl() || [], tk = lyKey(num(dyD.srvT)), off = !dyFresh(), o = !off && Array.isArray(dyD.o) ? dyD.o : null; return { V: dyView(), lot: dyLot(), off: off, open: off ? 0 : dyOpenM(), no: !o ? 0 : (dyAg() || dyTm()) && Array.isArray(dyD.os) && dyD.os.length ? dyD.os.length : 1, pc: o && o.length > 15 ? num(o[15]) : 0, noB: dyRnd() || dyAg() || dyTm(), ag: dyAg(), today: off ? null : [dyTodayM(), C0.reduce((a, x) => a + (lyKey(num(x[3])) === tk ? 1 : 0), 0)] }; } finally { dyMode = m0; } };
+  const q = k > 0 ? dsWith(k, f) : f(), p = { nm: TTNM[k], lot: fmt(q.lot, 2), open: q.open, no: q.no, pc: q.pc, today: q.today, off: q.off, ag: q.ag };
   if (!q.V.ok) { p.ok = false; p.msg = ttWhy(md, q.noB); return p; }
   p.ok = true; p.days = q.V.days; p.st = q.V.st; p.from = num(q.V.from); p.to = num(q.V.to); return p;
 }
 function ttManual(md) {                                              // the manual trades (only while the trade panel is on: the page reads them then)
   if (!tpOn || !cShow || !tpFresh() || tpSymBad()) return null;
   const r0 = Array.isArray(tpMan.res) && Array.isArray(tpMan.res[0]) ? tpMan.res[0] : [0, 0];
-  const p = { nm: "MANUAL", lot: "", open: tpPos().reduce((a, q) => a + num(q[6]), 0), today: [num(r0[0]), num(r0[1])], off: false };
+  const p = { nm: "MANUAL", lot: "", open: tpPos().reduce((a, q) => a + num(q[6]), 0), no: tpPos().length, today: [num(r0[0]), num(r0[1])], off: false };
   if (md !== 0) { p.ok = false; p.msg = "manual trades have no test"; return p; }
   const HD = tpHD, t = HD ? HD.tot : null;
   if (!HD || !t) { if (num(tpMan.hn) > 0) { p.ok = false; p.msg = ttWhy(0, false); return p; } p.ok = true; p.days = {}; p.st = { n: 0, won: 0, gw: 0, gl: 0, dd: 0 }; p.from = 0; p.to = 0; return p; }
@@ -5259,14 +5276,14 @@ function ttSum(P) {                                                  // the part
 const ttSrv = () => { let t = 0; try { t = Math.max(num(dyD && dyD.srvT), num(lyD && lyD.srvT), num((st() || {}).srvT)); } catch (e) { t = 0; } return t > 0 ? t : Date.now() / 1000; };
 const ttCur = () => { try { const a = st(); return String((a && a.cur) || (dyD && dyD.cur) || ""); } catch (e) { return ""; } };
 function ttNow(P0) {                                                 // the boxes. today = the bars' own "today" figures added (TOTAL today = the sum of the bars under it);
-  const d0 = Math.floor(ttSrv() / 86400) * 86400, tk = lyKey(d0), k7 = lyKey(d0 - 6 * 86400), k30 = lyKey(d0 - 29 * 86400), a = [0, 0, 0, 0, 0, 0, 0, 0]; let open = 0, wait = 0;   // 7 days / 30 days = the NOW LIVE days before today + that today
+  const d0 = Math.floor(ttSrv() / 86400) * 86400, tk = lyKey(d0), k7 = lyKey(d0 - 6 * 86400), k30 = lyKey(d0 - 29 * 86400), a = [0, 0, 0, 0, 0, 0, 0, 0]; let open = 0, wait = 0, no = 0, pc = 0;   // 7 days / 30 days = the NOW LIVE days before today + that today
   for (const p of P0) {
     const td = Array.isArray(p.today) ? [num(p.today[0]), num(p.today[1])] : p.ok && p.days[tk] ? [num(p.days[tk][0]), num(p.days[tk][1])] : [0, 0];
-    open += num(p.open); a[0] += td[0]; a[1] += td[1]; a[2] += td[0]; a[3] += td[1]; a[4] += td[0]; a[5] += td[1]; if (!p.ok) { wait++; continue; }
+    open += num(p.open); no += num(p.no); pc += num(p.pc); a[0] += td[0]; a[1] += td[1]; a[2] += td[0]; a[3] += td[1]; a[4] += td[0]; a[5] += td[1]; if (!p.ok) { wait++; continue; }
     for (const d in p.days) { if (d >= tk) continue; const m = num(p.days[d][0]), n = num(p.days[d][1]); if (d >= k7) { a[2] += m; a[3] += n; } if (d >= k30) { a[4] += m; a[5] += n; } }
     a[6] += num(p.st.gw) - num(p.st.gl); a[7] += num(p.st.n);
   }
-  return { a: a, open: open, wait: wait, n: P0.length, off: P0.filter((p) => p.off).length };
+  return { a: a, open: open, no: no, pc: pc, wait: wait, n: P0.length, off: P0.filter((p) => p.off).length };
 }
 function ttSumH(P0) { const q = ttNow(P0); return "today " + money(q.a[0]) + " &middot; open " + money(q.open) + " &middot; " + N(q.n) + (q.n === 1 ? " bar" : " bars") + (q.off ? " &middot; " + N(q.off) + " not running" : "") + (q.wait ? " &middot; loading" : ""); }
 function ttCal(R, md) {                                              // the month calendar of the sum, as in the other cards
@@ -5296,11 +5313,11 @@ function ttFit() {                                                   // every fi
     dyFit("vTT");
     const b = [...document.querySelectorAll("#vTT .st5 b")]; b.forEach((x) => { x.style.fontSize = ""; });
     let g = b.length ? parseFloat(getComputedStyle(b[0]).fontSize) || 12.5 : 0; while (g > 8 && b.some(fitOver)) { g -= 0.5; b.forEach((x) => { x.style.fontSize = g + "px"; }); }
-    const t = document.querySelector("#vTT .tbl.ttt"); if (!t) return; t.style.fontSize = "";
+    for (const t of document.querySelectorAll("#vTT .tbl.tto, #vTT .tbl.ttt")) { t.style.fontSize = "";
     const hs = [...t.children].filter((c) => c.classList.contains("h")); hs.forEach((x) => { x.style.fontSize = ""; x.style.letterSpacing = ""; });   // the head words have their own size
     let fh = hs.length ? parseFloat(getComputedStyle(hs[0]).fontSize) || 11.5 : 0; while (fh > 7 && hs.some(fitOver)) { fh -= 0.5; hs.forEach((x) => { x.style.fontSize = fh + "px"; x.style.letterSpacing = "0"; }); }
     const cs = [...t.children].filter((c) => !c.classList.contains("x") && !c.classList.contains("h")); let f = parseFloat(getComputedStyle(t).fontSize) || 12.5;
-    while (f > 8 && cs.some(fitOver)) { f -= 0.5; t.style.fontSize = f + "px"; }
+    while (f > 8 && cs.some(fitOver)) { f -= 0.5; t.style.fontSize = f + "px"; } }
   } catch (e) {}
 }
 function ttTable(P, R) {                                             // one row a bar: what it adds in this tab, or why it is not in
@@ -5314,12 +5331,20 @@ function ttTable(P, R) {                                             // one row 
   }
   return h + '<div class="n tot">TOTAL</div><div class="tot">' + N(fmt(R.n, 0)) + '</div><div class="tot">' + N(R.n > 0 ? Math.round(100 * R.won / R.n) + "%" : "-") + '</div><div class="tot">' + pf(R.gw, R.gl) + '</div><div class="tot">' + net(R.gw - R.gl) + "</div></div>";
 }
+function ttOpenT(P0, q) {                                            // v89: OPEN NOW, bar by bar - which bar the box "open" comes from (its sum is the box)
+  const L = P0.filter((p) => num(p.no) > 0 || Math.abs(num(p.open)) > 0.004); let h = '<div class="lyh2">OPEN NOW, BAR BY BAR</div>';
+  if (!L.length) return h + '<p class="small tton">No bar has an open trade now.</p>';
+  h += '<div class="tbl tto"><div class="h n">BAR</div><div class="h">OPEN TRADES</div><div class="h">MONEY NOW</div>';
+  for (const p of L) h += '<div class="n">' + p.nm + "</div><div>" + N(fmt(num(p.no), 0)) + "</div><div>" + money(p.open) + "</div>";
+  h += '<div class="n tot">TOTAL</div><div class="tot">' + N(fmt(q.no, 0)) + '</div><div class="tot">' + money(q.open) + "</div></div>";
+  return h + (Math.abs(q.pc) > 0.004 ? '<p class="small tton">MT5 shows ' + money(q.open - q.pc) + " as open: " + money(q.pc) + " of this is already closed (trades that close in parts).</p>" : "");
+}
 function ttCardH(P0) {
   const md = ttMode, q = ttNow(P0), cu = ttCur();
   const tr = (n) => N(fmt(n, 0)) + (n === 1 ? " trade" : " trades");
   const kpi = (k, v, sub, cls) => '<div class="kpi' + (cls ? " " + cls : "") + '"><div class="k">' + k + '</div><div class="v">' + money(v) + '</div><div class="k">' + sub + "</div></div>";
   let h = '<div class="mrc lyc ttc"><div class="mrh"><b>TOTAL</b><span>' + N(q.n) + (q.n === 1 ? " bar" : " bars") + " added up" + (cu ? " &middot; " + esc(cu) : "") + "</span></div>";
-  h += '<div class="rcard lyb"><div class="grid4 g5 lyg5 tt5">' + kpi("today", q.a[0], tr(q.a[1])) + kpi("7 days", q.a[2], tr(q.a[3])) + kpi("30 days", q.a[4], tr(q.a[5])) + kpi("total", q.a[6], tr(q.a[7])) + kpi("open", q.open, "all bars now", "kop") + "</div></div>";
+  h += '<div class="rcard lyb"><div class="grid4 g5 lyg5 tt5">' + kpi("today", q.a[0], tr(q.a[1])) + kpi("7 days", q.a[2], tr(q.a[3])) + kpi("30 days", q.a[4], tr(q.a[5])) + kpi("total", q.a[6], tr(q.a[7])) + kpi("open", q.open, tr(q.no), "kop") + "</div></div>" + ttOpenT(P0, q);
   if (q.wait) h += '<p class="small lyw">Still loading: ' + P0.filter((p) => !p.ok).map((p) => p.nm).join(", ") + ". The boxes count the others.</p>";
   h += '<div class="seg">' + [0, 4, 1, 2, 3].map((k) => '<button class="sg m' + k + (k === md ? " on" : "") + '" data-ttm="' + k + '"><span class="sgt"><span class="sd"></span>' + T("cmt" + k) + "</span><b>" + T("cmb" + k) + "</b></button>").join("") + "</div>";
   const P = md === 0 ? P0 : ttParts(md), R = ttSum(P), inn = P.filter((p) => p.ok), out = P.filter((p) => !p.ok);
