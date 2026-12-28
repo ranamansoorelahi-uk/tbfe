@@ -870,7 +870,7 @@ const TX = {
     btnoff: "The buttons are OFF: type a control code in the EA's Mobile inputs on the PC.", locked: "The buttons are locked after 5 wrong codes - restart the EA on the PC.",
     a_wrong: "Wrong control code", a_pause: "PAUSED: no new trades. Open trades keep their SL / TP.", a_run: "RUNNING: new trades are allowed again.", a_none: "There was no open trade", a_closed: "{n} trades closed", a_part: "Some did not close - tap again",
     a_off: "The buttons are OFF - type a control code in the EA's Mobile inputs on the PC", a_lock: "Locked after 5 wrong codes - restart the EA on the PC", a_old: "Check the clock of the phone and of the PC",
-    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v100.", set_skin: "Look", set_code: "Forget the control code on this phone",
+    set_t: "Settings", set_db: "Database address", set_key: "Key", set_hint: "The same database address and key as on your Compact1000 page. Page v101.", set_skin: "Look", set_code: "Forget the control code on this phone",
     e_ref: "The database refused the request - check the key (and the database Rules).", e_net: "No connection to the database.", e_none: "No Zone ALL-IN EA has written here yet. Start ZoneOne_EA in MT5 (one chart, nothing else needed) (Mobile inputs filled in).",
     e_cfg: "Tap the gear and type the database address and the key.", acc: "Account"
   }
@@ -2006,8 +2006,16 @@ try { if (window.matchMedia && matchMedia("(hover: none)").matches) document.doc
 const LWF = '-apple-system,"Segoe UI",Roboto,Arial,sans-serif', UPC = "#26A69A", DNC = "#EF5350", ZBC = "#2ECC8F", ZSC = "#FF5C5C", AMBC = "#F0B90B";
 //--- v98 (job #353): THE CLEAN CHART. Every time the page opens the chart shows three things only: the snake line, the zones of the M5 candles and
 // the arrows of high volume. The button ALL in the chart's line shows everything else, a second tap hides it again. No setting is changed by it.
+// v101 (job #357), his order: EFFORT & RESULT under the candles, the volume at the right edge and the stars of the snake belong to the clean chart too.
 let cln = true;
-const fpA = () => fpOn && !cln, erA = () => erOn && !cln;                // FOOTPRINT and EFFORT & RESULT: on AND shown
+const fpA = () => fpOn && !cln, erA = () => erOn, vpA = () => !!fpO.prof;   // FOOTPRINT: on AND shown; EFFORT & RESULT and the volume at the right edge: on
+if (LS.get("zt.m101", "") !== "1") {                                    // once, at the first start of page v101: the three are switched on, whatever the phone remembers
+  LS.set("zt.m101", "1"); LS.set("zt.er", "1");
+  const a = LS.get("zt.fpo", null), b = LS.get("zt.snk", null);
+  if (a && typeof a === "object") LS.set("zt.fpo", Object.assign({}, a, { prof: 1 })); if (b && typeof b === "object") LS.set("zt.snk", Object.assign({}, b, { star: 1, clx: 1 }));
+}
+// the arrows at the zones: cf 1 = only after a candle has closed back out of the zone (his rule), 0 = at once at the touch with high volume (as the EA's ZONE system goes in); ea 1 = EARLY arrows
+let zqO = ((o) => ({ cf: o && +o.cf === 0 ? 0 : 1, ea: o && +o.ea === 0 ? 0 : 1 }))(LS.get("zt.zqo", null));
 let LWOFF = 4; const LWBS0 = 5;                                         // candles of room at the right of the newest one (v70: prediction candles + 1); the normal width of a candle
 let lwTgt = null, lwTgtT = 0, lwLMT = 0, lwPend = null, lwBsLock = false, lw = null, lwEl = null, lwReq = null, lwM = null, lwHd = "", lwMs = "", lwKeep = null, lwOldT = 0, lwBsT = 0, lwRT = 0, lwDown = false, lwUpT = 0, lwMoveT = 0, lwWantR = false;
 let lwBs = Math.min(120, Math.max(0.6, num(LS.get("zt.bs", "")) || LWBS0));         // the width of a candle (two fingers change it; the phone remembers it)
@@ -2372,7 +2380,7 @@ const lwPaint = () => { if (lwReq) { try { lwReq(); } catch (e) {} } };
 //    v49: the LINE that is drawn is smooth - an EMA of the snake line ("Line smoothing", start 10), started again at every colour
 //    change, so each green / red piece begins where the snake begins. Display only: the colours and the minute each colour starts
 //    are the snake's own (val / st unchanged); 0 = the line as before.
-const SNK0 = { on: 1, method: "pa", win: 1, ma: 100, req3: 1, size: 1, ema: 20, shift: 3, lw: 2, ribbon: 1, rscale: 0.5, rtr: 75, msrc: "Both", smooth: 5, m2: 1, lw2: 1, vol: 1, sm: 10, star: 1, stmin: 3, clx: 1, clxmin: 2.5 };
+const SNK0 = { on: 1, method: "pa", win: 1, ma: 100, req3: 1, size: 1, ema: 20, shift: 3, lw: 2, ribbon: 1, rscale: 0.5, rtr: 75, msrc: "Both", smooth: 5, m2: 1, lw2: 1, vol: 1, sm: 10, star: 1, stmin: 3, clx: 1, clxmin: 2.5, clxc: 1 };
 const SNK_UP = "#00E676", SNK_DN = "#F23645", SNK_WARM = 300;      // TradingView's lime and red; the first 300 candles only warm the snake up
 function snkFix(o) {
   o = o && typeof o === "object" ? o : {};
@@ -2382,7 +2390,7 @@ function snkFix(o) {
   return { on: B(o.on, 1), method: o.method === "ob" ? "ob" : "pa", win: I(o.win, 1, 240, 1), ma: I(o.ma, 1, 500, 100), req3: B(o.req3, 1),
     size: F(o.size, 0, 10, 1), ema: I(o.ema, 1, 500, 20), shift: F(o.shift, 0, 20, 3), lw: I(o.lw, 1, 4, 2), ribbon: B(o.ribbon, 1),
     rscale: F(o.rscale, 0, 5, 0.5), rtr: I(o.rtr, 0, 100, 75), msrc: ["Price", "Delta", "Both"].indexOf(o.msrc) >= 0 ? o.msrc : "Both",
-    smooth: I(o.smooth, 1, 100, 5), m2: B(o.m2, 1), lw2: I(o.lw2, 1, 3, 1), vol: B(o.vol, 1), sm: I(o.sm, 0, 50, 10), star: B(o.star, 1), stmin: I(o.stmin, 3, 5, 3), clx: B(o.clx, 1), clxmin: o.clxmin !== "" && o.clxmin != null && [0, 1.5, 2, 2.5, 3, 3.5, 4].indexOf(+o.clxmin) >= 0 ? +o.clxmin : 2.5 };
+    smooth: I(o.smooth, 1, 100, 5), m2: B(o.m2, 1), lw2: I(o.lw2, 1, 3, 1), vol: B(o.vol, 1), sm: I(o.sm, 0, 50, 10), star: B(o.star, 1), stmin: I(o.stmin, 3, 5, 3), clx: B(o.clx, 1), clxc: B(o.clxc, 1), clxmin: o.clxmin !== "" && o.clxmin != null && [0, 1.5, 2, 2.5, 3, 3.5, 4].indexOf(+o.clxmin) >= 0 ? +o.clxmin : 2.5 };
 }
 // one run of the script on bars B ({o,h,l,c}) with the requested 1-minute values IN[i] = [o, h, l, c, v, close two back] (NaN = na)
 function snkRun(B, IN, P) {
@@ -2549,7 +2557,7 @@ function strStars(S, st, a0, a1, minLevel, Q) {
     }
     if (k >= minLevel) {
       const lab = !prev || prev.i !== i - 1 || prev.d !== d || prev.n !== k || prev.bits !== bits;
-      const z = { i: i, d: d, n: k, bits: bits, lab: lab }; out.push(z); prev = z;
+      const z = { i: i, d: d, n: k, bits: bits, lab: lab, ln: !prev || prev.i !== i - 1 || prev.d !== d || prev.n !== k }; out.push(z); prev = z;
     } else prev = null;
   }
   return out;
@@ -2596,7 +2604,7 @@ function snkDraw(sc) {
   };
   lines(R.st, R.sv, snk.lw);
   if (R.sv2 && !cln) lines(R.s2, R.sv2, snk.lw2);
-  if (R.stars && R.stars.length && !cln) {                                   // v50: the strength stars next to the smooth line; v51: a star on every candle of a row
+  if (R.stars && R.stars.length) {                                   // v50: the strength stars next to the smooth line; v51: a star on every candle of a row
     ctx.textBaseline = "middle"; ctx.textAlign = "left"; const LB = [];   // LB: the labels drawn this time (left, right, y)
     for (const s of R.stars) {
       if (s.i < a0 || s.i > b0) continue;
@@ -2604,8 +2612,8 @@ function snkDraw(sc) {
       const y0 = Y(yv); if (y0 == null) continue;
       const y = y0 + (s.d === 1 ? 11 : -11);
       ctx.font = "bold 11px sans-serif"; ctx.fillStyle = s.d === 1 ? SNK_UP : SNK_DN; ctx.fillText("\u2605", x - 5, y);
-      if (s.lab) {                                                   // v51: label where a row starts / changes, never on top of another label
-        const tx = strLabel(s), lx = x + 7, ly = y + (s.d === 1 ? 11 : -11), tw = tx.length * 5;
+      if (cln ? s.ln : s.lab) {                                      // v101: the clean chart shows how many of the 5 methods agree; v51: label where a row starts / changes, never on top of another label
+        const tx = cln ? String(s.n) : strLabel(s), lx = x + 7, ly = y + (s.d === 1 ? 11 : -11), tw = tx.length * 5;
         let free = true;
         for (let q = LB.length - 1; q >= 0 && LB[q][0] > lx - 90; q--) { const b = LB[q]; if (lx < b[1] + 3 && lx + tw > b[0] - 3 && Math.abs(ly - b[2]) < 11) { free = false; break; } }
         if (free) { LB.push([lx, lx + tw, ly]); ctx.font = "9px sans-serif"; ctx.fillStyle = "rgba(230,236,245,0.92)"; ctx.fillText(tx, lx, ly); }
@@ -2617,6 +2625,8 @@ function snkDraw(sc) {
       if (c.i < a0 || c.i > b0) continue;
       if (fpO.zones && fpO.z1 && zqAt[c.i + ":" + -c.s]) continue;          // v98: the bigger ZONE arrow stands there
       const top = c.s === 1, b = run.B[c.i], x = X(c.i), y = b ? Y(top ? b.h : b.l) : null; if (x == null || y == null) continue;
+      let by = false; if (c.x && fpO.zones && fpO.z1) for (let d = -5; d <= 5; d++) if (zqAt[(c.i + d) + ":" + -c.s]) by = true;      // v101: a ZONE / EARLY arrow with its word stands beside it
+      if (c.x && !by) snkWord(ctx, x, top ? y - 25 : y + 25, "EXHAUST", !top);       // v101
       snkArrow(ctx, x, top ? y - 4 : y + 4, top ? SNK_DN : SNK_UP, !top);   // v69: green snake = RED arrow on top (down), red snake = GREEN arrow under (up)
     }
   }
@@ -2627,9 +2637,12 @@ function snkDraw(sc) {
 // (the pane's setting) x 2; before that many candles: the tick volume itself. Equal: the first. One arrow per snake, a REVERSAL mark (v69):
 // a GREEN snake's climax = a possible top -> a RED arrow over the candle's high pointing down; a RED snake's climax = a possible bottom
 // (exhaustion) -> a GREEN arrow under the candle's low pointing up.
+// v101 (job #357), his rule: exhaustion = the climax candle has the snake's OWN colour (a green candle in a green snake, a red candle in a red one). A big candle of
+// the other colour is stop hunting (the shakeout of the volume readers), not exhaustion: no arrow. Only closed candles count. History 2011 - 2026, 5 points the arrow's way
+// first (a coin = 50): own colour 50.9 of 100, other colour 49.8; own colour with all 5 star methods agreeing 52.5 (the word EXHAUST), without a star 49.9.
 const SNK_CLX_SKIP = 3;                                              // v69: the first 3 candles of a snake are not looked at
-function snkClx(B, st, w0, mn) {                                    // v69: mn = the grey bar must reach -mn (2.50) or deeper
-  const n = B.length, V = new Float64Array(n), L = Math.max(1, Math.round(num(erO && erO.ma) || 20)), W = new Float64Array(n);
+function snkClx(B, st, w0, mn, own, last) {                         // v69: mn = the grey bar must reach -mn (2.50) or deeper; own = 1: only the snake's colour; last = the newest closed candle
+  const n = Math.min(B.length, last + 1), V = new Float64Array(n), L = Math.max(1, Math.round(num(erO && erO.ma) || 20)), W = new Float64Array(n);
   for (let i = 0; i < n; i++) V[i] = num(B[i].v);
   for (let i = 0; i < n; i++) { const a = erSma(V, i, L); W[i] = a === a && a !== 0 ? (V[i] / a) * 2 : -1; }   // v69: no average yet = no climax
   const out = []; let i = Math.max(0, w0);
@@ -2637,13 +2650,14 @@ function snkClx(B, st, w0, mn) {                                    // v69: mn =
     const s = st[i]; if (s !== 1 && s !== -1) { i++; continue; }
     let j = i; while (j + 1 < n && st[j + 1] === s) j++;
     if (j - i + 1 > SNK_CLX_SKIP) {                                  // v69: from the 4th candle of the snake on; 3 or fewer candles: no arrow
-      let k = i + SNK_CLX_SKIP; for (let q = k + 1; q <= j; q++) if (W[q] > W[k]) k = q;
-      if (W[k] >= 0 && W[k] >= (num(mn) || 0)) out.push({ i: k, s: s, a: i, b: j, v: V[k], w: W[k] });   // v69: only at -2.50 or deeper
+      let k = -1; for (let q = i + SNK_CLX_SKIP; q <= j; q++) if ((!own || s * (B[q].c - B[q].o) > 0) && (k < 0 || W[q] > W[k])) k = q;
+      if (k >= 0 && W[k] >= 0 && W[k] >= (num(mn) || 0)) out.push({ i: k, s: s, a: i, b: j, v: V[k], w: W[k] });   // v69: only at -2.50 or deeper
     }
     i = j + 1;
   }
   return out;
 }
+function snkWord(g, x, y, t, up) { g.save(); g.font = "800 8px " + LWF; g.textAlign = "center"; g.textBaseline = up ? "top" : "bottom"; g.lineJoin = "round"; g.lineWidth = 3; g.strokeStyle = "rgba(8,12,22,.85)"; g.strokeText(t, x, y); g.fillStyle = "#FFFFFF"; g.fillText(t, x, y); g.restore(); }   // v101
 function snkArrow(ctx, x, y, col, up) {                              // the tip at (x, y); the head 14 px wide, the whole arrow 19 px long
   const hw = 7, hh = 9, sw = 2.6, sh = 10, d = up ? -1 : 1;            // v68: up = the tip on top (the arrow under the candle, pointing up)
   ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - hw, y - d * hh); ctx.lineTo(x - sw, y - d * hh); ctx.lineTo(x - sw, y - d * (hh + sh)); ctx.lineTo(x + sw, y - d * (hh + sh)); ctx.lineTo(x + sw, y - d * hh); ctx.lineTo(x + hw, y - d * hh); ctx.closePath();
@@ -2661,9 +2675,19 @@ const snkPrim = {
       const x = R.sv[k]; if ((R.st[k] === 1 || R.st[k] === -1) && x === x) { if (x < lo) lo = x; if (x > hi) hi = x; }
       if (R.sv2 && !cln) { const y = R.sv2[k]; if ((R.s2[k] === 1 || R.s2[k] === -1) && y === y) { if (y < lo) lo = y; if (y > hi) hi = y; } }
     }
-    return lo <= hi ? { priceRange: { minValue: lo, maxValue: hi } } : null;
+    return lo <= hi ? { priceRange: { minValue: lo, maxValue: hi }, margins: snkRoom(Math.max(0, Math.ceil(a)), Math.min(run.B.length - 1, Math.floor(b)), lo, hi) } : null;
   },
 };
+// v101: how many dots an arrow with its word needs over the highest / under the lowest price of the screen
+function snkRoom(iA, iB, lo, hi) {
+  const B = run.B, m = { above: 0, below: 0 }, L = []; let H = 400; try { H = lw.chart.panes()[0].getHeight(); } catch (e) {}
+  for (let k = iA; k <= iB; k++) { if (B[k].l < lo) lo = B[k].l; if (B[k].h > hi) hi = B[k].h; }
+  if (!(hi > lo)) return m; const ppx = 0.84 * H / (hi - lo);
+  for (const c of snkRes.clx || []) if (c.i >= iA && c.i <= iB) L.push([c.i, c.s === 1, c.x ? 36 : 24]);
+  if (fpO.zones && fpO.z1 && fpMC && fpMC.V) for (const q of fpMC.V) if (q[0] >= iA && q[0] <= iB) L.push([q[0], q[1] < 0, 41]);
+  for (const q of L) { const d = (q[1] ? hi - B[q[0]].h : B[q[0]].l - lo) * ppx, w = q[2] - d - (q[1] ? 0 : 0.04 * H); if (q[1]) m.above = Math.max(m.above, w); else m.below = Math.max(m.below, w); }
+  return m;
+}
 function snkSync() {                                                   // after new candles, another row, new settings: the snake again
   try {
     if (!lw) return;
@@ -2674,8 +2698,10 @@ function snkSync() {                                                   // after 
     if (B === snkRB && sig === snkSig) return;
     snkSig = sig; snkRB = B; snkRes = snkCalc(B, snk, !!run.live);
     snkRes.stars = [];                                                  // v50: the strength stars of the closed candles
-    if (snk.star && B.length > SNK_WARM + 2) snkRes.stars = strStars(strScores(B, !!snkRes.vol), snkRes.st, SNK_WARM, B.length - 1 - (run.live ? 1 : 0), snk.stmin);
-    snkRes.clx = snk.clx && snkHasV(B) ? snkClx(B, snkRes.st, SNK_WARM, snk.clxmin) : [];   // v67: the climax candle of every snake
+    const lc = B.length - 1 - (run.live ? 1 : 0), sc = (snk.star || snk.clx) && B.length > SNK_WARM + 2 ? strScores(B, !!snkRes.vol) : null;
+    if (snk.star && sc) snkRes.stars = strStars(sc, snkRes.st, SNK_WARM, lc, snk.stmin);
+    snkRes.clx = snk.clx && snkHasV(B) ? snkClx(B, snkRes.st, SNK_WARM, snk.clxmin, snk.clxc, lc) : [];   // v67: the climax candle of every snake
+    if (sc && snkRes.clx.length) { const f = {}; for (const z of strStars(sc, snkRes.st, SNK_WARM, lc, 5)) f[z.i] = 1; for (const c of snkRes.clx) c.x = f[c.i] && c.s * (B[c.i].c - B[c.i].o) > 0 ? 1 : 0; }   // v101: all 5 methods agree
     if (snkReq) snkReq();
   } catch (e) {}
 }
@@ -2689,7 +2715,7 @@ function snkForm() {
   const vn = !s.vol ? "Volume: off &ndash; every candle counts as 1." : !snkRes ? "Volume: shown on the M1 chart." :
     snkRes.vol ? "Volume now: the EA&rsquo;s tick volume &#10003;" : "Volume now: not in the candles yet (needs Zone All-In EA v1.25) &ndash; 1 used.";
   return '<h4 class="snh">SNAKE &middot; M1 chart</h4><p class="snv" id="sn_vnote">' + vn + '</p><div class="sng">' +
-    f("Snake", sel("sn_on", s.on, YN)) + f("Line smoothing (0 = off)", inp("sn_sm", s.sm, 1, 0, 50)) + f("Strength stars", sel("sn_star", s.star, YN)) + f("Climax arrow (highest volume of each snake from its 4th candle: green snake = red arrow on top, red snake = green arrow under)", sel("sn_clx", s.clx, YN)) + f("Climax: the grey volume bar at least", sel("sn_clxmin", s.clxmin, [[0, "any"], [1.5, "-1.50"], [2, "-2.00"], [2.5, "-2.50"], [3, "-3.00"], [3.5, "-3.50"], [4, "-4.00"]])) + f("Stars from", sel("sn_stmin", s.stmin, [[3, "3 of 5 methods"], [4, "4 of 5 methods"], [5, "5 of 5 methods"]])) + f("Delta method", sel("sn_method", s.method, [["pa", "Price Action &amp; OHLC"], ["ob", "Order Book Sim. &amp; Polarity"]])) +
+    f("Snake", sel("sn_on", s.on, YN)) + f("Line smoothing (0 = off)", inp("sn_sm", s.sm, 1, 0, 50)) + f("Strength stars", sel("sn_star", s.star, YN)) + f("Exhaustion arrow (highest volume of each snake from its 4th candle: green snake = red arrow on top, red snake = green arrow under)", sel("sn_clx", s.clx, YN)) + f("Exhaustion: which candles", sel("sn_clxc", s.clxc, [[1, "only the snake\u2019s own colour"], [0, "every candle"]])) + f("Exhaustion: the grey volume bar at least", sel("sn_clxmin", s.clxmin, [[0, "any"], [1.5, "-1.50"], [2, "-2.00"], [2.5, "-2.50"], [3, "-3.00"], [3.5, "-3.50"], [4, "-4.00"]])) + f("Stars from", sel("sn_stmin", s.stmin, [[3, "3 of 5 methods"], [4, "4 of 5 methods"], [5, "5 of 5 methods"]])) + f("Delta method", sel("sn_method", s.method, [["pa", "Price Action &amp; OHLC"], ["ob", "Order Book Sim. &amp; Polarity"]])) +
     f("Rolling window (min)", inp("sn_win", s.win, 1, 1, 240)) + f("Moving avg window", inp("sn_ma", s.ma, 1, 1, 500)) +
     f("3 candles to change", sel("sn_req3", s.req3, [[1, "yes"], [0, "no"]])) + f("Snake size", inp("sn_size", s.size, 0.1, 0, 10)) +
     f("EMA length", inp("sn_ema", s.ema, 1, 1, 500)) + f("Distance (shift)", inp("sn_shift", s.shift, 0.5, 0, 20)) +
@@ -2700,7 +2726,7 @@ function snkForm() {
     f("Volume", sel("sn_vol", s.vol, [[1, "from the EA"], [0, "off (1 a candle)"]])) +
     '</div><button type="button" class="btn snd" onclick="snkDef()">Snake: back to the start settings</button>';
 }
-const SNK_ID = ["on", "sm", "star", "clx", "clxmin", "stmin", "method", "win", "ma", "req3", "size", "ema", "shift", "lw", "ribbon", "rscale", "rtr", "msrc", "smooth", "m2", "lw2", "vol"];
+const SNK_ID = ["on", "sm", "star", "clx", "clxc", "clxmin", "stmin", "method", "win", "ma", "req3", "size", "ema", "shift", "lw", "ribbon", "rscale", "rtr", "msrc", "smooth", "m2", "lw2", "vol"];
 function snkGet() { const o = {}; for (const k of SNK_ID) { const e = $("sn_" + k); if (e) o[k] = e.value; } return snkFix(o); }
 function snkDef() { for (const k of SNK_ID) { const e = $("sn_" + k); if (e) e.value = String(SNK0[k]); } }
 // the old name of the drawing's result (the tests and the buttons read it): the candles on the screen and what is drawn on them
@@ -2898,14 +2924,17 @@ function fpMarks1(v) {
   let e1 = G.length - 1; while (e1 > 0 && G[e1].t > te) e1--;
   let s1 = e1; while (s1 > 0 && G[s1].t >= tv) s1--;
   s1 = Math.max(0, s1 - 349);
-  const V = [], zR = zqR(), zT = zqThr(), gB = fpO.zones ? zqGrey(A) : null;       // v98: V = the signs [row, side]
+  const V = [], zR = zqR(), zT = zqThr(), gB = fpO.zones ? zqGrey(A) : null, lst = A.length - 1 - (run.live ? 1 : 0);       // v98: V = the signs [row, side]; v101: + 1 = EARLY
+  const put = (k, sd, lo, hi, t, e) => { if (k < off) return; const h = V.find((x) => x[0] === k - off && x[1] === sd); if (!h) V.push([k - off, sd, lo, hi, t, e]); else if (!e && h[5]) { h[2] = lo; h[3] = hi; h[4] = t; h[5] = 0; } };
   const Z = [], P = [], endOf = (i, f) => { for (let q = i + 1; q < G.length && q <= i + 3000; q++) if (f(G[q])) { for (let k = G[q].a; k <= G[q].b; k++) if (f(A[k])) return k; return G[q].b; } return -1; };   // the candle as on the M5 / M15 chart, then its minute
   for (let i = s1; i <= e1; i++) {
     const e = fpBar(G[i].t, zs); if (!e.F) continue;
     const R = fpRw(e, s0), S = fpSt(e, s0, ra), x0 = Math.max(0, G[i].a - off);
     if (fpO.zones) for (const q of S.st) {
       const lo = (R.r0 + q[0]) * s0 / 1000, hi = (R.r0 + q[1] + 1) * s0 / 1000, end = endOf(i, q[2] > 0 ? (m) => m.l < lo : (m) => m.h > hi);
-      const y = zqRun(A, G[i].b + 1, q[2], lo, hi, A[G[i].b].c, zR, gB, zT); for (const k of y.sg) if (k >= off && !V.some((x) => x[0] === k - off && x[1] === q[2])) V.push([k - off, q[2], lo, hi, G[i].t]);
+      const y = zqRun(A, G[i].b + 1, q[2], lo, hi, A[G[i].b].c, zR, gB, zT, lst);
+      for (const k of y.sg) { const j = zqO.cf ? zqConf(A, k, q[2], q[2] > 0 ? lo : hi, lst) : k; if (j >= 0) put(j, q[2], lo, hi, G[i].t, 0); }
+      if (zqO.ea) for (const k of y.es) put(k, q[2], lo, hi, G[i].t, 1);
       if (end < 0 || end >= off) Z.push({ i: x0, end: end < 0 ? -1 : end - off, lo: lo, hi: hi, side: q[2], t: G[i].t, q: y.q });
     }
     if (fpO.npoc) {
@@ -2932,28 +2961,57 @@ function fpScreen(v, step) {
 // 0.15 R or more away from its near edge since it was made / since the last touch; a new touch counts after 0.05 R. The SIGN = the first candle within 5
 // minutes from the touch of a good zone that touches it with the grey volume bar at the setting of the climax arrow (2.50) or deeper and does not close
 // through it. Of 100 such signs 53 (2011-2019) and 52 (2020-2026) went 5 points their way first, 50 without the volume: a small help, not a system.
-const ZQ = { away: 0.05, good: 0.15, win: 5 };
+// v101 (job #357), his rule: an arrow only when the zone is RESPECTED. After the touch candle T (the SIGN of above) a closed candle of the zone's side must close beyond T:
+// a red candle under the low of T at a red zone, a green candle above the high of T at a green zone, within 15 minutes; a later candle that goes deeper into the zone
+// becomes T; a candle that closes through the zone ends it (buyers / sellers are stronger = no arrow). The arrow stands at the candle that closed back.
+// EARLY = the orders were filled before the zone ("front running"): the price came within 0.02 R of a good zone without touching it and closed back in the same way.
+// History 2011 - 2026: 38 of 100 touches with volume get no closing candle, and only 25 of 100 of those went 5 points the zone's way first: these arrows are gone now. The others (70 of 100)
+// get their arrow 3 minutes later and 0.034 R further on, so from the arrow itself 50.8 of 100 (EARLY 51.0). The EA's ZONE system still goes in at once at the touch (better in its test).
+const ZQ = { away: 0.05, good: 0.15, win: 5, wait: 15, early: 0.02, turn: 30 };
+function zqConf(A, k, side, far, last) {                              // T = A[k]: the place of the candle that closed back, or -1
+  let x = side > 0 ? A[k].h : A[k].l, dp = side > 0 ? A[k].l : A[k].h; if (side > 0 ? A[k].c < far : A[k].c > far) return -1;
+  for (let i = k + 1; i <= last && i <= k + ZQ.wait; i++) {
+    const m = A[i]; if (m.t - A[i - 1].t > 1800 || (side > 0 ? m.c < far : m.c > far)) return -1;
+    if (side * (m.c - m.o) > 0 && side * (m.c - x) > 0) return i;
+    if (side > 0 ? m.l < dp : m.h > dp) { dp = side > 0 ? m.l : m.h; x = side > 0 ? m.h : m.l; }
+  }
+  return -1;
+}
+function zqTurn(A, k, side, near, last) {                             // the price came near at A[k]: [the candle that closed back without a touch, how near it had been], or null
+  let r = k, dp = side > 0 ? A[k].l : A[k].h;
+  for (let i = k; i <= last && i <= k + ZQ.turn; i++) {
+    const m = A[i]; if ((i > k && m.t - A[i - 1].t > 1800) || (side > 0 ? m.l <= near : m.h >= near)) return null;
+    if (i > r && side * (m.c - m.o) > 0 && side * (m.c - (side > 0 ? A[r].h : A[r].l)) > 0) return [i, side * (dp - near)];
+    if (i > k && (side > 0 ? m.l < dp : m.h > dp)) { r = i; dp = side > 0 ? m.l : m.h; }
+  }
+  return null;
+}
 let zqRv = num(LS.get("zt.zqr", 0)), zqAt = {};
 function zqR() {
   try { for (const k of [9, 10, 11, 12, 13, 14, 7, 8, 6, 2]) { const q = dsD[k], r = q && Array.isArray(q.ru) ? num(q.ru[1]) : 0; if (r > 1) { if (Math.abs(r - zqRv) > 1e-6) { zqRv = r; LS.set("zt.zqr", r); } return r; } } } catch (e) {}
   return zqRv > 1 ? zqRv : 85;
 }
-const zqThr = () => num(snk && snk.clxmin) > 0 ? num(snk.clxmin) : 2.5, zqMA = () => Math.max(1, Math.round(num(erO && erO.ma) || 20)), zqKey = () => ":" + fmt(zqR(), 3) + ":" + zqThr() + ":" + zqMA();
+const zqThr = () => num(snk && snk.clxmin) > 0 ? num(snk.clxmin) : 2.5, zqMA = () => 20, zqKey = () => ":" + fmt(zqR(), 3) + ":" + zqThr() + ":" + zqMA() + ":" + zqO.cf + zqO.ea;
 function zqGrey(A) {                                                     // the grey bar of every candle: 2 x volume / its average of the last 20; null = no volumes
   if (!snkHasV(A)) return null; const L = zqMA(), g = new Float64Array(A.length).fill(-1); let s = 0;
   for (let i = 0; i < A.length; i++) { s += A[i].v; if (i >= L) s -= A[i - L].v; if (i >= L - 1 && s > 0) g[i] = 2 * A[i].v / (s / L); }
   return g;
 }
-// the story of one zone: A = the candles, a = the first one after the candle that made it, c0 = the close before -> { q: good now (or at the end), sg: the places of its signs }
-function zqRun(A, a, side, lo, hi, c0, R, g, thr) {
-  const near = side > 0 ? hi : lo, far = side > 0 ? lo : hi, aw = ZQ.away * R, gd = ZQ.good * R, d0 = side * (c0 - near), sg = [];
-  let inz = !(d0 > aw), fr = d0 > 0 ? d0 : 0, q = inz ? 0 : fr, w = null, alive = true;
+// the story of one zone: A = the candles, a = the first one after the candle that made it, c0 = the close before -> { q: good now (or at the end), sg: the places of its signs, es: the EARLY ones (only when last = the newest closed candle is given) }
+function zqRun(A, a, side, lo, hi, c0, R, g, thr, last) {
+  const near = side > 0 ? hi : lo, far = side > 0 ? lo : hi, aw = ZQ.away * R, gd = ZQ.good * R, d0 = side * (c0 - near), sg = [], es = [];
+  let inz = !(d0 > aw), fr = d0 > 0 ? d0 : 0, q = inz ? 0 : fr, w = null, alive = true, nf = fr;
   for (let k = a; k < A.length && (alive || w); k++) {
     const m = A[k];
     if (alive) {
       const t = side > 0 ? m.l <= near : m.h >= near, dw = side > 0 ? m.h - near : near - m.l;
       if (!inz && t && fr >= aw * 0.999) { inz = true; q = fr; w = { n: 0, d: fr }; fr = 0; }           // a touch begins: how far had the price been away?
       else if (inz && side * (m.c - near) >= aw) { inz = false; fr = 0; }
+      if (inz) nf = 0;                                                                                  // v101: nf = how far away since it was last near
+      else if (last >= 0) {
+        if (dw > nf) nf = dw; const gp = side > 0 ? m.l - near : near - m.h;
+        if (gp > 0 && gp <= aw && nf >= gd * 0.9999) { nf = 0; const y = zqTurn(A, k, side, near, last); if (y && y[1] <= ZQ.early * R) es.push(y[0]); }
+      }
       if (!inz) { if (dw > fr) fr = dw; q = fr; }
       if (side > 0 ? m.l < far : m.h > far) alive = false;                                              // broken
     }
@@ -2963,19 +3021,19 @@ function zqRun(A, a, side, lo, hi, c0, R, g, thr) {
       else if (++w.n >= ZQ.win || (k + 1 < A.length && A[k + 1].t - m.t > 1800)) w = null;
     }
   }
-  return { q: q >= gd ? 1 : 0, sg: sg };
+  return { q: q >= gd ? 1 : 0, sg: sg, es: es };
 }
 function fpDrawBack(sc) {                                              // under the candles: zones, naked POC lines, the profile of the screen
-  if ((!fpOn && !fpO.zones) || !lw || !run || run.B.length < 3 || run.acc !== cur) return;
+  if ((!fpOn && !fpO.zones && !vpA()) || !lw || !run || run.B.length < 3 || run.acc !== cur) return;
   const v = lwVis(); if (!v) return;
   const g = sc.context, W = sc.mediaSize.width, H = sc.mediaSize.height, ts = lw.chart.timeScale(), ser = lw.ser, B = run.B, step = run.step, bs = ts.options().barSpacing;
   const X = (i) => ts.logicalToCoordinate(i), Y = (p) => ser.priceToCoordinate(p), s0 = fpS0();
   const pr = B[v[1]].c, ya = Y(pr), yb = Y(pr + 1); if (ya == null || yb == null) return;
   const ppx = Math.abs(ya - yb);
   g.save();
+  let zUp = null, zDn = null;                                             // v98
   if ((step !== 60 || fpO.z1) && (fpO.zones || (fpO.npoc && fpA()))) {               // v87: on M1 the zones of the M5 / M15 candles
     const M = step === 60 ? fpMarks1(v) : fpMarks(v, step, s0, fpO.ratio);
-    let zUp = null, zDn = null;                                           // v98
     for (const z of M.Z) {
       if (z.end < 0 && z.q) { const a = Y(z.lo), b = Y(z.hi); if (a != null && a < 0 && (!zUp || z.lo < zUp.lo)) zUp = z; if (b != null && b > H && (!zDn || z.hi > zDn.hi)) zDn = z; }
       const xa = X(z.i), xe = z.end >= 0 ? X(z.end) : null; if (xa == null) continue;
@@ -2996,8 +3054,6 @@ function fpDrawBack(sc) {                                              // under 
         g.font = "700 8px " + LWF; g.textAlign = "left"; g.textBaseline = "top"; g.fillStyle = "rgba(" + cl + "," + (z.end < 0 ? 0.85 : 0.5) + ")"; g.fillText("M" + fpO.z1, Math.max(x1, 0) + 3, Math.max(yT, 0) + 2);
       }
     }
-    g.font = "700 9.5px " + LWF; g.textAlign = "right"; g.textBaseline = "alphabetic";      // v98: the next good zone above / below, when it is out of the picture
-    for (const [z, y, ar] of [[zUp, 60, "\u2191"], [zDn, H - 6, "\u2193"]]) if (z) { g.fillStyle = z.side > 0 ? "rgba(46,204,143,.95)" : "rgba(255,92,92,.95)"; g.fillText((z.side > 0 ? "GREEN " : "RED ") + "ZONE " + fmt(z.lo, 2) + " - " + fmt(z.hi, 2) + " " + ar, W - 6, y); }
     g.setLineDash([3, 3]); g.lineWidth = 1; g.strokeStyle = "rgba(240,185,11,.7)";
     if (fpA()) for (const q of M.P) {
       const xa = X(q.i), y = Y(q.p); if (xa == null || y == null || y < 0 || y > H) continue;
@@ -3006,7 +3062,7 @@ function fpDrawBack(sc) {                                              // under 
     }
     g.setLineDash([]);
   }
-  if (fpO.prof && fpA()) {
+  if (vpA()) {                                                          // v101: on the clean chart too
     const Q = fpScreen(v, step);
     if (Q.F) {
       const rng = (Q.F.B.length * FPG) / 1000; let sp = fpMul(s0, ppx, 2); while (rng / (sp / 1000) > 70) sp *= 2;
@@ -3027,6 +3083,8 @@ function fpDrawBack(sc) {                                              // under 
       }
     }
   }
+  g.font = "700 9.5px " + LWF; g.textAlign = "right"; g.textBaseline = "alphabetic";      // v98: the next good zone above / below, when it is out of the picture
+  for (const [z, y, ar] of [[zUp, 60, "\u2191"], [zDn, H - 6, "\u2193"]]) if (z) { g.fillStyle = z.side > 0 ? "rgba(46,204,143,.95)" : "rgba(255,92,92,.95)"; const tz = (z.side > 0 ? "GREEN " : "RED ") + "ZONE " + fmt(z.lo, 2) + " - " + fmt(z.hi, 2) + " " + ar; g.lineWidth = 3; g.lineJoin = "round"; g.strokeStyle = "rgba(8,12,22,.85)"; g.strokeText(tz, W - 6, y); g.fillText(tz, W - 6, y); }
   g.restore();
 }
 function fpDrawFront(sc) {                                             // the candles with their rows (zoomed in) or the POC dash (far out), the chosen candle
@@ -3105,7 +3163,7 @@ function fpDrawFront(sc) {                                             // the ca
   }
   g.restore();
 }
-// v98: the SIGN - high volume at a good zone: a bigger arrow with a white edge and the word ZONE, at the candle's low (green zone) or high (red zone)
+// v98: the SIGN - high volume at a good zone: a bigger arrow with a white edge and the word ZONE, at the candle's low (green zone) or high (red zone); v101: at the candle that closed back; EARLY: yellow edge
 function zqFront(sc) {
   if (!fpO.zones || !fpO.z1 || !lw || !run || run.step !== 60 || run.B.length < 3 || run.acc !== cur || !fpMC || !fpMC.V || !fpMC.V.length) return;
   const v = lwVis(); if (!v) return; const g = sc.context, ts = lw.chart.timeScale(), ser = lw.ser;
@@ -3114,14 +3172,14 @@ function zqFront(sc) {
     if (q[0] < v[0] - 1 || q[0] > v[1] + 1) continue; const b = run.B[q[0]], up = q[1] > 0, x = ts.logicalToCoordinate(q[0]), y0 = b ? ser.priceToCoordinate(up ? b.l : b.h) : null; if (x == null || y0 == null) continue;
     const y = up ? y0 + 4 : y0 - 4, d = up ? -1 : 1, hw = 9, hh = 11, sw = 3.6, sh = 12;
     g.beginPath(); g.moveTo(x, y); g.lineTo(x - hw, y - d * hh); g.lineTo(x - sw, y - d * hh); g.lineTo(x - sw, y - d * (hh + sh)); g.lineTo(x + sw, y - d * (hh + sh)); g.lineTo(x + sw, y - d * hh); g.lineTo(x + hw, y - d * hh); g.closePath();
-    g.lineJoin = "round"; g.lineWidth = 3; g.strokeStyle = "rgba(255,255,255,.95)"; g.stroke(); g.fillStyle = up ? SNK_UP : SNK_DN; g.fill();
-    g.font = "800 9px " + LWF; g.textAlign = "center"; g.textBaseline = up ? "top" : "bottom"; g.lineWidth = 3; g.strokeStyle = "rgba(8,12,22,.85)"; const yt = y - d * (hh + sh + 3); g.strokeText("ZONE", x, yt); g.fillStyle = "#FFFFFF"; g.fillText("ZONE", x, yt);
+    g.lineJoin = "round"; g.lineWidth = 3; g.strokeStyle = q[5] ? AMBC : "rgba(255,255,255,.95)"; g.stroke(); g.fillStyle = up ? SNK_UP : SNK_DN; g.fill();
+    g.font = "800 9px " + LWF; g.textAlign = "center"; g.textBaseline = up ? "top" : "bottom"; g.lineWidth = 3; g.strokeStyle = "rgba(8,12,22,.85)"; const yt = y - d * (hh + sh + 3), wd = q[5] ? "EARLY" : "ZONE"; g.strokeText(wd, x, yt); g.fillStyle = q[5] ? AMBC : "#FFFFFF"; g.fillText(wd, x, yt);
   }
   g.restore();
 }
 const fpRenB = { draw(target) { try { target.useMediaCoordinateSpace(fpDrawBack); } catch (e) {} } }, fpRenF = { draw(target) { try { target.useMediaCoordinateSpace(fpDrawFront); } catch (e) {} } };
 const fpPV = [{ zOrder() { return "bottom"; }, renderer() { return fpRenB; } }, { zOrder() { return "normal"; }, renderer() { return fpRenF; } }], fpPV0 = [];
-const fpPrim = { attached(q) { fpReq = q.requestUpdate; }, detached() { fpReq = null; }, updateAllViews() {}, paneViews() { return fpOn || fpO.zones ? fpPV : fpPV0; } };
+const fpPrim = { attached(q) { fpReq = q.requestUpdate; }, detached() { fpReq = null; }, updateAllViews() {}, paneViews() { return fpOn || fpO.zones || vpA() ? fpPV : fpPV0; } };
 // the candle of the card: the one he tapped, or the newest (LIVE) / the last one on the screen
 function fpPick() {
   if (!run || run.B.length < 3) return -1;
@@ -4482,14 +4540,15 @@ function settings() {
     '</label><input type="text" id="ikey" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(cfg.key) + '"><label>' + T("set_skin") + '</label><select id="iskin">' + sk.map((k) => '<option value="' + k + '"' + (k === cfg.skin ? " selected" : "") + ">" + k + "</option>").join("") +
     '</select><label>Light on the bars</label><select id="ibml">' + [["m", "moving"], ["s", "still"], ["o", "off"]].map((x) => '<option value="' + x[0] + '"' + (x[0] === bmMode ? " selected" : "") + ">" + x[1] + "</option>").join("") +
     '</select><label>Light speed</label><select id="ibms">' + [["s", "slow - 12 s a lap"], ["m", "medium - 8 s a lap"], ["f", "fast - 5 s a lap"]].map((x) => '<option value="' + x[0] + '"' + (x[0] === bmSpeed ? " selected" : "") + ">" + x[1] + "</option>").join("") +
-    '</select><h4 class="snh">CLEAN CHART</h4><p class="snv">The chart opens with three things: the snake line, the zones of the M5 candles and the arrows of high volume. <b>ALL</b> under the chart shows the rest.<br><b>Filled zone</b>: the price has gone at least ' + fmt(ZQ.good * zqR(), 0) + ' points away from it (0.15 of the usual daily range) and has not been back since. <b>Thin pale zone</b>: not yet, or already used.<br><b>Arrow with a white edge and ZONE</b>: high volume at a filled zone.<br>History 2011 - 2026, 5 points its way before 5 points against it (a coin = 50): filled zone with high volume <b>52.7</b> of 100, a touch without high volume <b>50.0</b>; 2025 - 26 alone 50.6 and 50.2. A small help for the eye, not a signal to trade alone.</p>' + snkForm() + '<div class="chk"><input type="checkbox" id="ifc"><span>' + T("set_code") + '</span></div><div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">' + T("save") + "</button></div>",
-    () => ({ db: $("idb").value.trim(), key: cleanKey($("ikey").value), skin: $("iskin").value, bml: $("ibml").value, bms: $("ibms").value, snk: snkGet(), fc: $("ifc").checked })).then((v) => {
+    '</select><h4 class="snh">CLEAN CHART</h4><p class="snv">The chart opens with the snake line and its stars, the zones of the M5 candles, the arrows, EFFORT &amp; RESULT under the candles and the volume of the screen at the right edge. <b>ALL</b> under the chart shows the rest.<br><b>Filled zone</b>: the price has gone at least ' + fmt(ZQ.good * zqR(), 0) + ' points away from it (0.15 of the usual daily range) and has not been back since. <b>Thin pale zone</b>: not yet, or already used.<br><b>ZONE</b> (white edge): the zone is respected. A candle of high volume touched the filled zone and within 15 minutes a red candle closed under the low of the touch candle (red zone), or a green candle closed above its high (green zone). No such close = no arrow.<br><b>EARLY</b> (yellow edge): the price turned less than ' + fmt(ZQ.early * zqR(), 1) + ' points before a filled zone without touching it and closed back in the same way: orders were filled before the zone.<br><b>Small arrow</b> = exhaustion: the highest volume of the snake on a candle of its own colour. <b>EXHAUST</b> = the same while all 5 star methods agree. A big candle of the other colour is stop hunting: no arrow.<br>History 2011 - 2026, 5 points its way before 5 points against it (a coin = 50): ZONE <b>50.8</b> of 100, EARLY <b>51.0</b>, small arrow <b>50.9</b>, EXHAUST <b>52.5</b>, stop-hunt candle 49.8. A help for the eye, not a signal to trade alone. The EA&rsquo;s ZONE system does not wait: it goes in at once at the touch.</p><div class="sng"><label>ZONE arrow<select id="zq_cf"><option value="1"' + (zqO.cf ? " selected" : "") + '>after a candle has closed back</option><option value="0"' + (zqO.cf ? "" : " selected") + '>at once at the touch (as the EA)</option></select></label><label>EARLY arrow<select id="zq_ea"><option value="1"' + (zqO.ea ? " selected" : "") + '>on</option><option value="0"' + (zqO.ea ? "" : " selected") + '>off</option></select></label></div>' + snkForm() + '<div class="chk"><input type="checkbox" id="ifc"><span>' + T("set_code") + '</span></div><div class="btns"><button class="btn" data-d="no">' + T("no") + '</button><button class="btn pri" data-d="ok">' + T("save") + "</button></div>",
+    () => ({ db: $("idb").value.trim(), key: cleanKey($("ikey").value), skin: $("iskin").value, bml: $("ibml").value, bms: $("ibms").value, snk: snkGet(), zqo: { cf: +$("zq_cf").value, ea: +$("zq_ea").value }, fc: $("ifc").checked })).then((v) => {
       if (!v) return;
       const ch = v.db !== cfg.db || v.key !== cfg.key;
       cfg = { db: v.db, key: v.key, skin: v.skin }; LS.set("zt1.cfg", cfg); document.documentElement.setAttribute("data-skin", v.skin);
       if (["m", "s", "o"].indexOf(v.bml) >= 0 && v.bml !== bmMode) { bmMode = v.bml; LS.set("zt.bml", bmMode); }   // v43: BAR LIGHT
       if (["s", "m", "f"].indexOf(v.bms) >= 0 && v.bms !== bmSpeed) { bmSpeed = v.bms; LS.set("zt.bms", bmSpeed); }   // v45: LIGHT SPEED
       if (v.snk && JSON.stringify(v.snk) !== JSON.stringify(snk)) { snk = v.snk; LS.set("zt.snk", snk); snkSig = ""; snkRB = null; snkSync(); }   // v47: SNAKE
+      if (v.zqo && (v.zqo.cf !== zqO.cf || v.zqo.ea !== zqO.ea)) { zqO = v.zqo; LS.set("zt.zqo", zqO); fpMC = null; fpPaint(); if (snkReq) snkReq(); }   // v101
       if (v.fc) { ccode = ""; LS.del("zt1.cc"); }
       if (ch) { accs = []; cur = ""; live = null; hist = null; histKey = ""; test = null; testT = -1; conn = { err: "", got: 0, tried: false }; keepLink(); start(); }
       render();
@@ -5910,7 +5969,7 @@ function kdDay() {                                                      // what 
 }
 function kdFoot(d, fresh, ago) {                                        // what they are, in the card's last lines
   const k = dyKd(), r = dyRU(d), R = r && r.ok ? r.R : 0, p1 = (v) => (R > 0 ? " (today " + fmt(v * R, 1) + " points)" : ""), F = {"t8": [8, 13], "ni": [9, 13], "lo": [12, 13], "be": [11, 13], "g4": [8, 13], "zn": [11, 13]};
-  const what = k === 6 ? "ZONE = the big ZONE arrow of the chart as a system. A <b>good zone</b> = a red or green zone of the M5 candles that the price has left by at least 0.15 of the usual daily range" + p1(0.15) + ". When the price comes back to it and within five minutes a candle of high volume (grey bar 2.50) touches it without closing through it: BUY at a green zone, SELL at a red one, 11:00 - 16:30 UK. No target. Stop = 0.15 of the usual daily range" + p1(0.15) + ". A third is closed after 1 hour, a third after 2 hours, the rest after 4 hours. The lot is <b>double when the day goes its way</b> (two of four: the day is up / down its way; the price is on its side of the day's average price; 0.3 of the range away from the day's extreme; more zones of the other side have failed today). At most two trades of a side younger than two hours; no trade while the spread is above 0.35% of the usual daily range. The EA also knows zones of the last ten days, so it can trade a zone that your screen does not show. <b>ACTUAL / VIRTUAL</b> above: VIRTUAL = the same trades, only written down (All-in-One v1.16). " +
+  const what = k === 6 ? "ZONE = the big ZONE arrow of the chart as a system. A <b>good zone</b> = a red or green zone of the M5 candles that the price has left by at least 0.15 of the usual daily range" + p1(0.15) + ". When the price comes back to it and within five minutes a candle of high volume (grey bar 2.50) touches it without closing through it: BUY at a green zone, SELL at a red one, 11:00 - 16:30 UK. No target. Stop = 0.15 of the usual daily range" + p1(0.15) + ". A third is closed after 1 hour, a third after 2 hours, the rest after 4 hours. The lot is <b>double when the day goes its way</b> (two of four: the day is up / down its way; the price is on its side of the day's average price; 0.3 of the range away from the day's extreme; more zones of the other side have failed today). At most two trades of a side younger than two hours; no trade while the spread is above 0.35% of the usual daily range. The EA also knows zones of the last ten days, so it can trade a zone that your screen does not show. It goes in at once at the touch; the ZONE arrow of the chart waits for the candle that closes back (page v101), so a trade can come without an arrow. <b>ACTUAL / VIRTUAL</b> above: VIRTUAL = the same trades, only written down (All-in-One v1.16). " +
       "Found on paper (job #354): about four of ten trades win, a win is about twice a loss, only half of the days end above 0. With the spread of now 15 of 16 years were above 0 (2023 and 2025 about 0). <b>Weak points: before April 2025 the real spread was too big, so the TEST tabs have almost no trade before it; two thirds of the profit of the last 12 months came in January and March 2026, the other months were between -15,000 and +25,000.</b> Lot 0.80 = about 10,000 USC a month on the long average, deepest fall in the tests about 90,000. " :
     k === 4 ? "BELL = the American stock market closes at 16:00 in New York (server time 21:00 in winter, 20:00 in summer). In the last 15 minutes before it gold is often pushed one way, and that push turns back at once. Is the push at least its usual size (the mean of the 60 weekdays before), a trade AGAINST it goes out 6 seconds before the bell; a third is closed 5, 15 and 30 minutes after the bell. Safety stop = 0.15 of the usual daily range" + p1(0.15) + ". About nine trades a month, no trade when the push is small. Found on paper: all 16 years were above 0, about six of ten trades win. Lot 17.10 = a safe size: its own deepest fall in all tests is about 110,000 USC; about 16,000 a month on the long average. <b>Weak point: in the last 12 months it was only about 8,000 - 11,000.</b> " :
     k === 5 ? "GREEN 4 = the first breaks with the big trend, but only after a very quiet day. Two or more of five signs must be there: yesterday stayed inside the day before; the smallest range of 7 days; low volume (under 0.8 of the usual); a range under 0.6 of the usual one; the last two days together under one usual range. Then up to nine entries, each a ninth of the lot, only in the direction of the big trend, 1:00 - 19:00 (server time). Four equal parts at +0.20 / +0.53 / +0.87 / +1.20 of the usual daily range" + (R > 0 ? " (today " + [0.2, 0.5333, 0.8667, 1.2].map((v) => fmt(v * R, 0)).join(" / ") + " points)" : "") + ", stop 0.8 of it" + p1(0.8) + ". After the first part the stop goes to the entry price. The rest is closed on Friday 20:50: <b>trades can stay open for days</b>. Found on paper: all 16 years were above 0, 119 of 177 months. Lot 5.76 = a safe size: its own deepest fall in all tests is about 110,000 USC; about 10,000 a month on the long average. <b>Weak point: all entries go the same way: nine stops on one day cost about four average months" + (R > 0 ? " (" + N("-" + fmt(0.8 * R * dyLot() * 100, 0)) + " at today's range)" : "") + ".</b> " :
